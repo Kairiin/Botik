@@ -1,0 +1,6 @@
+.voog
+preview/img/
+preview/fonts/
+*.v[0-9]*.*
+backup-*/
+original/

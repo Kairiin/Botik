@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kairiin: mida ma Botikus teen · Botik (eelvaade)</title>
+<link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sub.css?28983507">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html"><img src="img/Untitled-5_block.png" alt="Botik, baar ja aed" width="600" height="241"></a>
+  <nav aria-label="Peamenüü"><span><a href="siseruumid.html">Siseruumid</a><a href="aed.html">Aed</a></span><span><a href="sinu-sundmus.html">Sinu sündmus</a><a href="ettevotetele.html">Ettevõtetele</a><a href="sundmused.html">Avalikud sündmused</a></span><span><a href="galerii.html">Galerii</a><a href="lood.html">Botiku lood</a><a href="kontakt.html">Kontakt</a></span><span><a href="en.html" lang="en">EN</a></span></nav>
+  <div class="right">
+    <details class="menu"><summary>Menüü</summary><div><section><b>Ruumid</b><a href="siseruumid.html">Siseruumid</a><a href="aed.html">Aed</a></section><section><b>Sündmused</b><a href="sinu-sundmus.html">Sinu sündmus</a><a href="ettevotetele.html">Ettevõtetele</a><a href="sundmused.html">Avalikud sündmused</a></section><section><b>Botikust</b><a href="galerii.html">Galerii</a><a href="lood.html">Botiku lood</a><a href="kontakt.html">Kontakt</a><a href="en.html" lang="en">EN</a></section></div></details>
+    <a class="btn" href="index.html#paring">Küsi pakkumist</a>
+  </div>
+</header>
+<main class="page">
+<h1>Kairiin: mida ma Botikus teen</h1>
+<div class="text"><p><strong>Mustand, mitte avaldamiseks.</strong></p><h2>Kes ma olen</h2><p>Tere, mina olen Kairiin. [Üks kuni kaks lauset: kust tuled ja kuidas Botikusse jõudsid.]</p><h2>Mida ma teen</h2><p>[Sinu ülesanded Botikus, tavaliste sõnadega.]</p><h2>Üks tavaline päev</h2><p>[Mis hommikul esimesena ette võtad ja millega päev lõpeb.]</p><h2>Minu lemmiknurk</h2><p>[Koht Botikus, mis sulle kõige rohkem meeldib, ja miks.]</p></div>
+<p class="cta"><a class="btn" href="index.html#paring">Küsi pakkumist</a></p>
+</main>
+<footer>
+  <div class="cols">
+    <ul><li>Botik ja aed OÜ</li><li>Marati 5a</li><li>11712 Tallinn</li></ul>
+    <ul><li><a href="siseruumid.html">Siseruumid</a></li><li><a href="aed.html">Aed</a></li><li><a href="sinu-sundmus.html">Sinu sündmus</a></li><li><a href="ettevotetele.html">Ettevõtetele</a></li><li><a href="sundmused.html">Avalikud sündmused</a></li><li><a href="galerii.html">Galerii</a></li><li><a href="lood.html">Botiku lood</a></li><li><a href="kontakt.html">Kontakt</a></li></ul>
+    <ul><li><a href="https://www.instagram.com/botik_bar">Instagram</a></li><li><a href="https://www.facebook.com/botikbar">Facebook</a></li><li><a href="https://open.spotify.com/playlist/0K9u1KE7qdhgULZRkHGKU1">Spotify</a></li></ul>
+    <ul><li><a href="tel:+37259089283">+372 5908 9283</a></li><li><a href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a></li><li><a href="https://botikaed.ee/privaatsus">Privaatsus</a></li></ul>
+  </div>
+  <div></div>
+  <div>
+    <svg viewBox="0 0 500 130" role="img" aria-label="Botik"><text x="0" y="125" textLength="500" lengthAdjust="spacingAndGlyphs" font-family="Intro Alt,Nunito,sans-serif" font-weight="700" font-size="172">BOTIK</text></svg>
+    <p class="legal">© Botik ja aed OÜ, reg 14717492</p>
+  </div>
+</footer>
+<script src="site.js?c9c3953b"></script>
+<script>
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelector('.hero .card')?.classList.add('shutter-card');
+document.querySelector('.hero>img')?.classList.add('drift-img');
+document.querySelectorAll('.page>:not(.hero) h2,.split>img,.split>.gal,.facts li,.cards>li,.logos li,.shots>div,.text>p,.page details.q,.story dl').forEach((el,i)=>{el.classList.add('rise');el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+</script>
+</body>
+</html>

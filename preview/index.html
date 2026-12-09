@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Botik: sala-aed ja sündmuskoht Koplis (eelvaade)</title>
+<link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Intro Alt";src:url(fonts/intro-Regular.otf);font-weight:400;font-display:swap}
+@font-face{font-family:"Intro Alt";src:url(fonts/intro-Bold.otf);font-weight:700;font-display:swap}
+:root{
+  --bg:#efefef;--ink:#2a312d;--tint:#454545;--muted:#676767;--green:#507261;--deepgreen:#3a5547;--blush:#efcfcf;--on:#efefef;
+  --head-font:"Intro Alt",Nunito,sans-serif;--type:"Anonymous Pro",ui-monospace,monospace;--text:Nunito,system-ui,sans-serif;
+  --small:clamp(.8125rem,.79rem + .1vw,.875rem);--body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
+  --lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);--head:clamp(2rem,1.3rem + 3.2vw,4rem);
+  --m:5vw;
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:64px;--s8:96px;--s9:144px;--s10:200px
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 var(--body)/1.4 var(--text);overflow-x:clip}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+a:hover{color:var(--green)}
+:focus-visible{outline:3px solid var(--deepgreen);outline-offset:3px}
+.winter :focus-visible,footer :focus-visible,.menu div :focus-visible,.plan :focus-visible{outline-color:var(--blush)}
+h1,h2{font-family:var(--head-font);font-weight:700;font-size:var(--head);line-height:1.1;letter-spacing:-.014em;color:var(--green);text-wrap:balance}
+figcaption,.rooms,.contact,.plan form,.born .more,footer,header nav,.menu,.btn,.plan label,.plan .answer{font-family:var(--type)}
+main img{filter:saturate(.8) contrast(.92) brightness(.94)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1.6vw;padding-inline:var(--m);align-items:start}
+.btn{display:inline-block;background:var(--green);color:var(--on);border:0;padding:.7em 1.2em;text-decoration:none;font:700 var(--body)/1.2 var(--type);white-space:nowrap;cursor:pointer;transition:background .2s,transform .15s}
+.btn:hover{background:var(--ink);color:var(--on)}
+.btn:active{transform:translateY(2px)}
+figcaption{font-size:var(--small);color:var(--muted);margin-top:var(--s2)}
+.crop{overflow:hidden}
+.crop img{width:100%;height:100%;object-fit:cover}
+.hero .b img{object-position:30% 50%}
+.r11{aspect-ratio:1}.r34{aspect-ratio:3/4}.r45{aspect-ratio:4/5}.r54{aspect-ratio:5/4}.r32{aspect-ratio:3/2}.r1610{aspect-ratio:16/10}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s3) var(--m)}
+header .logo img{width:112px}
+header nav{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s2) 1.1vw;font-size:.875rem}
+header nav a{text-decoration:none}
+.right{display:flex;align-items:center;gap:var(--s3)}
+.menu{display:none}
+.menu summary{cursor:pointer;padding:var(--s2) 0;list-style:none;text-decoration:underline}
+.menu div{position:absolute;left:0;right:0;z-index:5;background:var(--ink);color:var(--on);padding:var(--s2) var(--m) var(--s3);display:grid}
+.menu div a{padding:var(--s2) 0}
+
+.hero{position:relative;min-height:max(640px,86svh);display:flex;justify-content:flex-end;align-items:center;padding:var(--s4) var(--m)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card{position:relative;width:min(440px,100%);min-height:520px;background:url(img/paber.png) center/100% 100% no-repeat;padding:var(--s6) var(--s5) var(--s6) var(--s6);display:flex;flex-direction:column;justify-content:center;gap:var(--s5);color:var(--tint)}
+.card h1{color:var(--deepgreen);font-size:clamp(1.75rem,2.6vw,2.25rem)}
+.card p{font-family:var(--type);margin-bottom:var(--s4)}
+.card .btn{align-self:flex-start}
+.card .firm{display:flex;align-items:center;min-height:44px;width:fit-content;font-family:var(--type)}
+
+.winter{background:var(--ink);color:var(--on);display:grid;grid-template-columns:5fr 7fr;gap:5vw;align-items:center;padding:clamp(var(--s7),9vw,var(--s9)) var(--m)}
+.winter h2{color:var(--blush)}
+.winter p{font-family:var(--type);margin:var(--s4) 0 var(--s5);max-width:34ch}
+.winter .btn{background:var(--blush);color:var(--ink)}
+.winter .pics{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);align-items:end}
+.winter .pics figure:first-child{grid-row:span 2}
+.winter figcaption{color:var(--on)}
+
+.how h2,.day h2,.born h2{margin-bottom:var(--s7)}
+.how,.day,.born{padding-inline:var(--m)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5)}
+.steps li{font-family:var(--head-font);font-weight:700;color:var(--deepgreen);font-size:var(--lead);line-height:1.2}
+.steps li:nth-child(even){margin-top:var(--s7)}
+.steps span{display:block;font:400 var(--body)/1.4 var(--type);color:var(--tint);margin-top:var(--s3)}
+.day{background:var(--ink);color:var(--on)}
+.day h2{color:var(--blush)}
+.day ul,.born ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.day h3,.born h3{font-family:var(--head-font);font-size:var(--lead);margin:var(--s3) 0 var(--s2)}
+.day p{font-family:var(--type)}
+.day .more{margin-top:var(--s6);font-family:var(--type)}
+.born ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+.born h3{color:var(--deepgreen)}
+@media (max-width:1000px){.steps,.born ul{grid-template-columns:repeat(2,minmax(0,1fr))}.day ul{grid-template-columns:minmax(0,1fr)}.steps li:nth-child(even){margin-top:0}}
+@media (max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.how.block{padding-block:var(--s8);background:var(--green)}
+.how h2,.how .steps li,.how .steps span{color:var(--on)}
+
+.born.block,.faq.block{padding-block:var(--s8)}
+
+.block{padding-block:clamp(var(--s8),13vw,var(--s10))}
+.rooms-sec,.plan{padding-inline:var(--m)}
+.rooms-sec h2,.plan h2{margin-bottom:var(--s7)}
+.rooms{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s7) var(--s4)}
+.rooms h3{font-family:var(--head-font);color:var(--deepgreen);font-size:var(--lead);line-height:1.2;margin:var(--s3) 0 var(--s2)}
+.rooms small{display:block;font-size:var(--small);color:var(--muted);margin-top:var(--s2)}
+.rooms .nophoto{display:grid;place-items:center;aspect-ratio:3/2;background:var(--green);color:var(--on)}
+.rooms li.off .crop{opacity:.75}
+.rooms li.off .meta::after{content:", valitud kuul kinni"}
+.plan{background:var(--ink);color:var(--on)}
+.plan h2{color:var(--blush)}
+.plan form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4) 5vw;align-items:start}
+.plan form>div{display:grid;gap:var(--s4)}
+.plan label{display:grid;gap:var(--s2)}
+.plan output.n{font-size:var(--head);line-height:1}
+.plan input[type=range]{width:100%;accent-color:var(--blush);height:44px}
+.plan select,.plan input:not([type=range]),.plan textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:0;border-radius:0;padding:.65em .8em;min-height:48px}
+.plan textarea{resize:vertical}
+.plan .btn{background:var(--blush);color:var(--ink);justify-self:start}
+.plan .answer{display:grid;gap:var(--s2)}
+.plan .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:var(--s4)}
+.plan .sent{font-family:var(--type);color:var(--blush)}
+.clients,.packs{padding:var(--s8) var(--m)}
+.clients h2,.packs h2{margin-bottom:var(--s6)}
+.logos{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s6) var(--s7);align-items:center}
+.logos img{height:64px;object-fit:contain;mix-blend-mode:multiply}
+main .logos img{filter:grayscale(1)}
+.packs{background:var(--green);color:var(--on)}
+.packs h2{color:var(--on)}
+.packs ul.cards{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}
+.cards>li{background:var(--bg);color:var(--tint);padding:var(--s3) var(--s3) var(--s4);display:flex;flex-direction:column;gap:var(--s3)}
+.cards h3{font-family:var(--head-font);color:var(--deepgreen);font-size:var(--lead);line-height:1.2}
+.cards .size{font:700 var(--body)/1.3 var(--type)}
+.cards ol{padding-left:1.4em}
+.cards .btn{margin-top:auto;align-self:start}
+.packs .note{margin-top:var(--s5);font-family:var(--type);max-width:60ch}
+.faq h2{padding-inline:var(--m);font-size:var(--head)}
+.faq .list{grid-column:5/13;margin-top:var(--s7);display:grid;gap:var(--s3)}
+details.q summary{font-family:var(--head-font);color:var(--deepgreen);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:var(--s4);font-size:var(--lead);padding:var(--s3) 0;transition:color .2s}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"";flex:none;width:12px;height:12px;margin-top:.3em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+details.q summary:hover{color:var(--green)}
+details.q[open] summary::after{transform:rotate(225deg)}
+details.q p,.plan .answer{line-height:1.55}
+details.q p{max-width:48ch;padding-bottom:var(--s4)}
+
+.contact .s{grid-column:1/6;font-family:var(--head-font);font-weight:700;color:var(--green);font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.2}
+.contact figure{grid-column:8/10}
+.contact .c{grid-column:10/13;display:grid;gap:var(--s2);overflow-wrap:anywhere}
+.contact small{font-size:var(--small);color:var(--muted)}
+.contact .c a,footer a,.born .more a,.day .more a,.menu div a,header nav a,.menu summary{display:inline-flex;align-items:center;min-height:44px}
+.btn{min-height:44px;align-content:center}
+
+footer{background:var(--ink);color:var(--on);min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:var(--s5) var(--m) var(--s3);gap:var(--s7)}
+footer .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5) 1.6vw;align-content:start}
+footer ul{list-style:none;display:grid;align-content:start;overflow-wrap:anywhere}
+footer li:not(:first-child){color:var(--blush)}
+footer a:hover{color:var(--blush)}
+footer svg{display:block;width:100%;align-self:end;fill:currentColor}
+footer .legal{font-size:var(--small);margin-top:var(--s3)}
+
+.drift img{animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.08)}}
+.shutter-card{animation:enter .8s ease both}
+@keyframes enter{from{opacity:0;transform:translateY(28px)}}
+.drift-img{animation:drift 22s ease-in-out infinite alternate}
+.hero{overflow:hidden}
+.shutter{animation:open 1.1s cubic-bezier(.2,.7,.1,1) both}
+.shutter img{animation:settle 1.1s cubic-bezier(.2,.7,.1,1) both}
+@keyframes open{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes settle{from{transform:scale(1.12)}to{transform:none}}
+.js .rise{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.js .rise.in{opacity:1;transform:none}
+
+@media (max-width:1279px){header nav{display:none}.menu{display:block}}
+@media (max-width:1000px){
+  .grid{display:flex;flex-direction:column;align-items:stretch}
+  .winter{grid-template-columns:minmax(0,1fr);gap:var(--s5)}
+  .hero{display:block;padding:0;min-height:0}
+  .hero>img{position:static;height:44svh}
+  .card{min-height:0;background-size:cover;background-position:left bottom;margin:calc(var(--s7) * -1) auto 0;aspect-ratio:auto;max-height:none;width:min(440px,calc(100% - 32px));padding:var(--s6) var(--s4) var(--s6) var(--s5);gap:var(--s5)}
+  .plan form{grid-template-columns:minmax(0,1fr)}
+  .rooms{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .faq .list{margin-top:var(--s5)}
+  .contact figure{width:128px;margin-block:var(--s5)}
+  footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1100px){.packs ul.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.logos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.packs ul.cards{grid-template-columns:minmax(0,1fr)}.rooms{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){header .logo img{width:84px}header .btn{padding:.6em .7em;font-size:.9rem}.right{gap:var(--s2)}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+  .js .rise{opacity:1;transform:none}
+}
+
+/* Taneli suund: valge, rahulik, vähem elemente */
+:root{--bg:#fff;--text:var(--type)}
+.btn,.plan .btn,.winter .btn,.packs .btn{background:transparent;color:var(--deepgreen);border:1px solid var(--green);font-weight:400}
+.btn:hover,.plan .btn:hover,.winter .btn:hover,.packs .btn:hover{background:var(--green);color:#fff}
+a{text-decoration-color:#d58f8f}
+.winter,.plan,.packs,.how.block,.story,.facts,footer{background:#fff;color:var(--ink)}
+.winter h2,.plan h2,.packs h2,.how h2,.how .steps li,.page .story h2,.facts b,.story dt,.plan .sent{color:var(--green)}
+.how .steps span,.winter figcaption,footer li:not(:first-child){color:var(--tint)}
+.winter :focus-visible,.plan :focus-visible,footer :focus-visible{outline-color:var(--deepgreen)}
+.plan input:not([type=range]),.plan select,.plan textarea{background:#fff;border:1px solid var(--green)}
+.plan input[type=range]{accent-color:var(--green)}
+footer a:hover{color:var(--green)}
+footer{min-height:0}
+footer svg{max-width:420px;fill:var(--green)}
+.cards>li{background:none;padding:0}
+.winter{grid-template-columns:repeat(2,minmax(0,1fr))}
+.brief,.discover,.paths,.public{padding:var(--s9) var(--m)}
+.brief h2,.discover h2,.paths h2,.public h2{margin-bottom:var(--s6)}
+.brief dl{display:grid;grid-template-columns:10em minmax(0,62ch);gap:var(--s3) var(--s5)}
+.brief dt{color:var(--deepgreen);font-weight:700}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s7) 5vw}
+.duo img{aspect-ratio:3/2;object-fit:cover;margin-bottom:var(--s3)}
+.duo h3{font-family:var(--head-font);color:var(--deepgreen);font-size:var(--lead);margin-bottom:var(--s2)}
+.duo a{display:inline-flex;align-items:center;min-height:44px}
+.clients{padding-block:var(--s8)}
+@media (max-width:1000px){.winter,.duo,.brief dl{grid-template-columns:minmax(0,1fr)}.brief dl{gap:var(--s1)}.brief dd{margin-bottom:var(--s3)}.brief,.discover,.paths,.public{padding-block:var(--s8)}}
+
+/* Süsteem: üks kirjaskaala, kolm nupuastet, rühmitatud menüü */
+:root{--small:.875rem;--body:1.0625rem;--lead:1.25rem;--head:clamp(1.75rem,1.35rem + 1.5vw,2.5rem)}
+.card h1{font-size:var(--head)}
+/* peamine: täidetud; päises: raam (Taneli soov); kaartidel: tekstilink */
+.btn,.plan .btn,.winter .btn,.packs .btn{font:700 1rem/1.2 var(--head-font);min-height:48px;padding:0 28px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;border:1px solid var(--deepgreen);background:var(--deepgreen);color:#fff}
+.btn:hover,.plan .btn:hover,.winter .btn:hover,.packs .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+header .btn{background:transparent;color:var(--deepgreen);border-color:var(--green)}
+header .btn:hover{background:var(--deepgreen);color:#fff}
+.packs .cards .btn{border:0;background:none;color:var(--deepgreen);padding:0;min-height:44px;text-decoration:underline;text-decoration-color:#d58f8f;text-underline-offset:.3em}
+.packs .cards .btn:hover{background:none;color:var(--green)}
+.packs .cards .btn::after{content:" \2192"}
+
+header{flex-wrap:wrap;row-gap:0;padding-block:var(--s3) 0;border-bottom:1px solid #e1e7e3}
+header nav{order:3;width:100%;justify-content:flex-start;gap:0;margin-top:var(--s2);font:400 1rem/1.2 var(--head-font)}
+header nav>span{display:flex;gap:var(--s4);padding-inline:var(--s4);border-left:1px solid #d5ddd8}
+header nav>span:first-child{padding-left:0;border-left:0}
+header nav>span:last-child{margin-left:auto;border-left:0;padding-right:0}
+header nav a{color:var(--ink);min-height:48px;border-bottom:3px solid transparent}
+header nav a:hover,header nav a[aria-current]{color:var(--deepgreen);border-bottom-color:var(--green);text-decoration:none!important}
+.menu summary{font:700 1rem/1 var(--head-font);text-decoration:none;min-height:48px;padding:0 16px;color:var(--deepgreen)}
+.menu summary::-webkit-details-marker{display:none}
+.menu[open] summary{background:#eef2ef;border-radius:4px}
+.menu div{background:#fff;color:var(--ink);grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--s4) var(--s5);padding:var(--s4) var(--m) var(--s5);border-bottom:1px solid #d5ddd8;box-shadow:0 18px 30px rgba(42,49,45,.12);max-height:calc(100svh - 90px);overflow:auto}
+.menu div section{display:grid;align-content:start}
+.menu div b{font:700 var(--small)/1 var(--head-font);color:var(--green);padding-bottom:var(--s2);border-bottom:1px solid #d5ddd8}
+.menu div a{font:400 var(--lead)/1.2 var(--head-font);text-decoration:none;padding:0;min-height:48px;color:var(--ink)}
+.menu div a[aria-current]{color:var(--green);font-weight:700;text-decoration:none!important}
+.menu div :focus-visible{outline-color:var(--deepgreen)}
+@media (max-width:1279px){header nav{display:flex}.menu{display:none}}
+@media (max-width:1119px){header{padding-block:var(--s3);flex-wrap:nowrap}header nav{display:none}.menu{display:block}}
+@media (max-width:420px){header .btn{padding:0 12px;font-size:.9rem}.menu summary{padding:0 8px}}
+
+/* jaotus: iga teema oma plokk, sama vahe ja peen eraldusjoon */
+.brief,.discover,.paths,.public,.clients,.winter,.plan,.packs,.how.block,.plan.block{padding-block:var(--s8)}
+main>section+section{border-top:1px solid #e1e7e3}
+.brief h2,.discover h2,.paths h2,.public h2,.clients h2,.plan h2,.packs h2,.how h2{margin-bottom:var(--s5)}
+.brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--s5);align-items:start}
+.steps li:nth-child(even){margin-top:0}
+.plan form{max-width:1100px}
+.plan output.n{font:700 var(--head)/1 var(--head-font)}
+@media (min-width:1100px){.discover .duo{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}}
+@media (max-width:1000px){.brief{grid-template-columns:minmax(0,1fr)}.brief h2{margin:0}.brief,.discover,.paths,.public,.clients,.winter,.plan,.packs,.how.block,.plan.block{padding-block:var(--s7)}}
+footer{border-top:1px solid #e1e7e3}
+footer svg{max-width:200px}
+
+/* galeriid */
+.gal{min-width:0}
+.gal ul,.album ul{list-style:none}
+.gal ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal li{flex:0 0 100%;scroll-snap-align:start}
+.gal button,.album button{border:0;padding:0;background:#eef2ef;display:block;width:100%;cursor:pointer}
+.gal ul img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 35%}
+.gal-nav{display:flex;align-items:center;justify-content:flex-end;gap:var(--s3);margin-top:var(--s2);font-family:var(--type)}
+.gal-nav button,.lightbox button{width:48px;height:48px;border:1px solid var(--green);border-radius:4px;background:#fff;color:var(--deepgreen);font:1.25rem/1 var(--type);cursor:pointer}
+.gal-nav button:hover,.lightbox button:hover{background:var(--deepgreen);color:#fff}
+.album ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:var(--s3)}
+.album img{aspect-ratio:3/2;object-fit:cover}
+.lightbox{margin:auto;border:0;padding:var(--s3);background:#111;color:#fff;width:min(1200px,96vw);max-width:96vw}
+.lightbox::backdrop{background:rgba(0,0,0,.85)}
+.lightbox>img{width:100%;height:min(76svh,800px);object-fit:contain;filter:none}
+.lightbox div{display:flex;justify-content:center;align-items:center;gap:var(--s3);margin-top:var(--s3);font-family:var(--type)}
+/* logokarussell, värvid nagu failides */
+main .logos img{filter:none}
+.marquee{overflow:hidden}
+.marquee .track{display:flex;width:max-content;animation:roll 36s linear infinite}
+.marquee ul.logos{display:flex;gap:var(--s8);padding-right:var(--s8)}
+.marquee .logos li{flex:0 0 auto}
+.marquee .logos img{width:170px;height:56px}
+.marquee:hover .track,.marquee.paused .track{animation-play-state:paused}
+@keyframes roll{to{transform:translateX(-50%)}}
+.pause{margin-top:var(--s3);min-height:44px;border:0;background:none;font:var(--small) var(--type);color:var(--tint);text-decoration:underline;cursor:pointer}
+
+/* näidiskavad: raamitud, keskel */
+.packs h2,.packs .note{text-align:center;margin-inline:auto}
+.packs ul.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s4)}
+.packs .cards>li{flex:0 1 340px;border:1px solid #cfd9d3;border-radius:6px;padding:var(--s3) var(--s3) var(--s4);align-items:center;text-align:center}
+.packs .cards .crop{align-self:stretch}
+.packs .cards ol{text-align:left}
+.packs .cards .btn{display:inline-block;line-height:44px;margin-top:auto;align-self:center}
+
+/* sammud nummerdatud */
+.how .steps{counter-reset:step}
+.how .steps li{counter-increment:step}
+.how .steps li::before{content:counter(step);display:grid;place-items:center;width:40px;height:40px;margin-bottom:var(--s3);border:1px solid var(--green);border-radius:50%;font:700 1.125rem/1 var(--head-font);color:var(--deepgreen)}
+
+/* vormi vastused märkidega */
+.plan .answer{gap:var(--s3)}
+.plan .answer p{position:relative;padding-left:40px;min-height:28px}
+.plan .answer p::before{position:absolute;left:0;top:-2px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font:700 1rem/1 var(--head-font)}
+.plan .answer .yes::before{content:"\2713";background:var(--deepgreen);color:#fff}
+.plan .answer .no::before{content:"\2715";background:#f6e3e3;color:#8c2f2f}
+.plan .answer .ask::before{content:"?";background:#fff;color:var(--deepgreen);box-shadow:inset 0 0 0 1px var(--green)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* valikukasti nool sama kaugel servast kui kuupäeva ikoon */
+.plan select{appearance:none;-webkit-appearance:none;padding-right:52px;background:#fff url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%232a312d%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m6%209%206%206%206-6%27/%3E%3C/svg%3E") no-repeat right 18px center}
+
+/* üks kumerus nuppudel, väljadel ja kaartidel */
+.plan input:not([type=range]),.plan select,.plan textarea,.packs .cards>li,.menu summary{border-radius:4px}
+
+/* Õhk ja kontrast: eraldusjoonte asemel tumedad sektsioonid */
+header,main>section+section,footer{border-top:0}
+header{border-bottom:0}
+main>section+section{border-top:0}
+.map,.plan,.plan.block{background:var(--deepgreen);color:#fff}
+.map{padding:var(--s8) var(--m)}
+.map h2,.plan h2,.plan .sent{color:#fff}
+.map h2{margin-bottom:var(--s3)}
+.map .hint{font-family:var(--type);margin-bottom:var(--s6)}
+.map-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--s6) 4vw;align-items:start}
+.map-pic{position:relative}
+.map-pic>img{display:block;width:100%;height:auto;border-radius:4px}
+.spot{position:absolute;transform:translate(-50%,-50%);width:clamp(24px,3.4vw,44px);aspect-ratio:1;padding:0;border:2px solid #fff;border-radius:50%;background:var(--deepgreen);color:#fff;font:700 clamp(.75rem,1.1vw,1rem)/1 var(--head-font);cursor:pointer}
+.spot:hover,.spot[aria-pressed=true]{background:var(--blush);color:var(--ink)}
+.map-keys{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+.map-keys button{min-height:44px;padding:0 14px;border:1px solid #ffffff80;border-radius:4px;background:transparent;color:#fff;font:1rem/1 var(--type);cursor:pointer}
+.map-keys button:hover,.map-keys button[aria-pressed=true]{background:#fff;color:var(--deepgreen)}
+.map-info{display:grid;gap:var(--s6)}
+.map-info h3{margin-bottom:var(--s3)}
+.map-info p{font-family:var(--type);margin-bottom:var(--s4)}
+.map-info .gal-nav p{margin:0}
+.map :focus-visible,.plan :focus-visible{outline-color:var(--blush)}
+.plan input[type=range]{accent-color:#fff}
+.plan .btn{background:#fff;color:var(--deepgreen);border-color:#fff}
+.plan .btn:hover{background:var(--blush);border-color:var(--blush);color:var(--ink)}
+.plan .answer .yes::before{background:#fff;color:var(--deepgreen)}
+@media (max-width:1000px){.map{padding-block:var(--s7)}.map-grid{grid-template-columns:minmax(0,1fr)}}
+/* päis püsib kerimisel üleval */
+header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 14px rgba(42,49,45,.08)}
+html{scroll-padding-top:128px}
+@media (max-width:1119px){html{scroll-padding-top:92px}}
+
+/* Ikoonid: üks komplekt (Lucide, ISC), värvub teksti järgi */
+:root{--i-check:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M20%206%209%2017l-5-5%27/%3E%3C/svg%3E");--i-x:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M18%206%206%2018M6%206l12%2012%27/%3E%3C/svg%3E");--i-help:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9.09%209a3%203%200%200%201%205.83%201c0%202-3%203-3%203M12%2017h.01%27/%3E%3C/svg%3E");--i-left:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m12%2019-7-7%207-7M19%2012H5%27/%3E%3C/svg%3E");--i-right:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%2012h14m-7-7%207%207-7%207%27/%3E%3C/svg%3E");--i-down:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m6%209%206%206%206-6%27/%3E%3C/svg%3E");--i-cal:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M8%202v4M16%202v4M5%204h14a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2V6a2%202%200%200%201%202-2zM3%2010h18%27/%3E%3C/svg%3E");}
+.ico,.plan .answer p::before,details.q summary::after,.packs .cards .btn::after{content:"";display:inline-block;flex:none;width:20px;height:20px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.ico-left{--i:var(--i-left)}.ico-right{--i:var(--i-right)}.ico-x{--i:var(--i-x)}
+.plan .answer p{padding-left:36px;min-height:0}
+.plan .answer p::before,.plan .answer .yes::before,.plan .answer .no::before,.plan .answer .ask::before{content:"";left:0;top:calc(.775em - 11px);width:22px;height:22px;border-radius:0;box-shadow:none;background:currentColor}
+.plan .answer .yes{--i:var(--i-check)}.plan .answer .no{--i:var(--i-x)}.plan .answer .ask{--i:var(--i-help)}
+details.q summary::after{--i:var(--i-down);border:0;margin-top:.2em;transform:none}
+details.q[open] summary::after{transform:rotate(180deg)}
+.packs .cards .btn::after{--i:var(--i-right);content:"";width:18px;height:18px;margin-left:.4em}
+.gal-nav button,.lightbox button{display:grid;place-items:center}
+.plan input[type=date]::-webkit-calendar-picker-indicator{width:20px;height:20px;background:var(--i-cal) center/contain no-repeat;color:transparent;cursor:pointer}
+/* ruumide faktid ruutudena */
+:root{--i-area:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M8%203H5a2%202%200%200%200-2%202v3m18%200V5a2%202%200%200%200-2-2h-3m0%2018h3a2%202%200%200%200%202-2v-3M3%2016v3a2%202%200%200%200%202%202h3%27/%3E%3C/svg%3E");--i-users:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M16%2021v-2a4%204%200%200%200-4-4H6a4%204%200%200%200-4%204v2M9%2011a4%204%200%201%200%200-8%204%204%200%200%200%200%208M22%2021v-2a4%204%200%200%200-3-3.87M16%203.13a4%204%200%200%201%200%207.75%27/%3E%3C/svg%3E");--i-music:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%2018V5l12-2v13M6%2021a3%203%200%201%200%200-6%203%203%200%200%200%200%206M18%2019a3%203%200%201%200%200-6%203%203%200%200%200%200%206%27/%3E%3C/svg%3E");--i-mic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%202a3%203%200%200%200-3%203v7a3%203%200%200%200%206%200V5a3%203%200%200%200-3-3M19%2010v2a7%207%200%200%201-14%200v-2M12%2019v3%27/%3E%3C/svg%3E");--i-flame:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M8.5%2014.5A2.5%202.5%200%200%200%2011%2012c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05%202-6%20.5%202.5%202%204.9%204%206.5%202%201.6%203%203.5%203%205.5a7%207%200%201%201-14%200c0-1.15.43-2.29%201-3a2.5%202.5%200%200%200%202.5%202.5%27/%3E%3C/svg%3E");--i-sun:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%208a4%204%200%201%200%200%208%204%204%200%200%200%200-8M12%202v2M12%2020v2M4.93%204.93l1.41%201.41M17.66%2017.66l1.41%201.41M2%2012h2M20%2012h2M6.34%2017.66l-1.41%201.41M19.07%204.93l-1.41%201.41%27/%3E%3C/svg%3E");--i-food:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%202v7c0%201.1.9%202%202%202h4a2%202%200%200%200%202-2V2M7%202v20M21%2015V2a5%205%200%200%200-5%205v6c0%201.1.9%202%202%202h3Zm0%200v7%27/%3E%3C/svg%3E");--i-screen:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%203h16a2%202%200%200%201%202%202v10a2%202%200%200%201-2%202H4a2%202%200%200%201-2-2V5a2%202%200%200%201%202-2M8%2021h8M12%2017v4%27/%3E%3C/svg%3E");}
+.ico-area{--i:var(--i-area)}.ico-users{--i:var(--i-users)}.ico-music{--i:var(--i-music)}.ico-mic{--i:var(--i-mic)}.ico-flame{--i:var(--i-flame)}.ico-sun{--i:var(--i-sun)}.ico-food{--i:var(--i-food)}.ico-screen{--i:var(--i-screen)}.ico-cal{--i:var(--i-cal)}.ico-help{--i:var(--i-help)}.ico-check{--i:var(--i-check)}
+.page ul.tiles{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+.page ul.tiles li{display:grid;gap:var(--s3);align-content:start;justify-items:center;text-align:center;padding:var(--s4) var(--s3);background:#eef2ef;border-radius:4px;font:1rem/1.5 var(--type)}
+.tiles .ico{width:32px;height:32px;color:var(--deepgreen)}
+.tiles li:last-child:nth-child(odd){grid-column:1/-1}
+:root{--i-pause:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M7%204h3v16H7zM14%204h3v16h-3z%27/%3E%3C/svg%3E");--i-play:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M6%203l14%209-14%209z%27/%3E%3C/svg%3E")}
+.ico-pause{--i:var(--i-pause)}.ico-play{--i:var(--i-play)}
+/* paberikaart: keskel, servadest eemal (rebitud serv sööb ruumi) */
+.card{width:min(500px,100%);padding:var(--s7) var(--s6);align-items:center;text-align:center}
+.card .btn{align-self:center}
+.card .firm{margin-inline:auto}
+.card h1{text-wrap:balance}
+@media (max-width:640px){.card{width:calc(100% - 24px);padding:var(--s6) var(--s5)}}
+/* vormi vastuse ikoon tumedal taustal */
+.plan .answer p::before,.plan .answer p.yes::before,.plan .answer p.no::before,.plan .answer p.ask::before{color:#fff;background-color:#fff}
+/* pakkumiste kaardid: tumeroheline, ikoonidega kava */
+:root{--i-glass:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M8%2022h8M12%2011v11M19%203l-7%208-7-8Z%27/%3E%3C/svg%3E");--i-coffee:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M10%202v2M14%202v2M6%202v2M16%208a1%201%200%200%201%201%201v8a4%204%200%200%201-4%204H7a4%204%200%200%201-4-4V9a1%201%200%200%201%201-1h14a4%204%200%201%201%200%208h-1%27/%3E%3C/svg%3E");--i-tool:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M14.7%206.3a1%201%200%200%200%200%201.4l1.6%201.6a1%201%200%200%200%201.4%200l3.77-3.77a6%206%200%200%201-7.94%207.94l-6.91%206.91a2.12%202.12%200%200%201-3-3l6.91-6.91a6%206%200%200%201%207.94-7.94z%27/%3E%3C/svg%3E");--i-heart:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M19%2014c1.49-1.46%203-3.21%203-5.5A5.5%205.5%200%200%200%2016.5%203c-1.76%200-3%20.5-4.5%202-1.5-1.5-2.74-2-4.5-2A5.5%205.5%200%200%200%202%208.5c0%202.3%201.5%204.05%203%205.5l7%207Z%27/%3E%3C/svg%3E");--i-chat:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M7.9%2020A9%209%200%201%200%204%2016.1L2%2022Z%27/%3E%3C/svg%3E");}
+.ico-glass{--i:var(--i-glass)}.ico-coffee{--i:var(--i-coffee)}.ico-tool{--i:var(--i-tool)}.ico-heart{--i:var(--i-heart)}.ico-chat{--i:var(--i-chat)}
+.packs .cards>li{background:var(--deepgreen);border-color:var(--deepgreen);color:#fff}
+.packs .cards>li h3,.packs .cards>li p{color:#fff}
+.packs .cards ul.prog{list-style:none;padding:0;align-self:stretch;display:grid;gap:var(--s2);text-align:left}
+.packs .cards ul.prog li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:var(--s3);align-items:start}
+.packs .cards ul.prog li::before{content:"";width:20px;height:20px;margin-top:.15em;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.packs .cards .btn,.packs .cards .btn:hover{color:#fff}
+.packs .cards .btn:hover{text-decoration-color:#fff}
+.packs .cards .btn::after{vertical-align:middle;margin-top:-3px}
+/* valikukasti nool: sama suurus, värv ja koht mis kalendriikoonil (SVG-l pole oma mõõtu) */
+.plan select{background-size:20px 20px;background-position:right .8rem center;padding-right:44px}
+.plan input[type=date]::-webkit-calendar-picker-indicator{opacity:.9;margin:0;padding:0}
+:root{--i-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%203h14a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2V5a2%202%200%200%201%202-2M9%2011a2%202%200%201%200%200-4%202%202%200%200%200%200%204M21%2015l-3.09-3.09a2%202%200%200%200-2.82%200L6%2021%27/%3E%3C/svg%3E")}
+.ico-image{--i:var(--i-image)}
+.page .jump a[aria-pressed=true]{background:var(--deepgreen);border-color:var(--deepgreen);color:#fff}
+[hidden]{display:none!important}
+/* avapildi video: sama mis praegusel saidil; foto jääb alla, kuni video mängib */
+.hero-media{position:absolute;inset:0;overflow:hidden;container-type:size}
+.hero-media>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-media iframe{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);border:0;pointer-events:none}
+.video-toggle{position:absolute;left:var(--s4);bottom:var(--s4);z-index:2;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:4px;background:#fff;color:var(--deepgreen);cursor:pointer}
+@media (max-width:640px){.hero-media{position:relative;height:44svh}.video-toggle{left:auto;right:var(--s3);bottom:auto;top:var(--s3)}}
+.packs .cards .ideas{color:#fff;text-underline-offset:.3em}
+.packs ul.cards:has(>li:nth-child(4):last-child){max-width:calc(680px + var(--s4));margin-inline:auto}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html"><img src="img/Untitled-5_block.png" alt="Botik, baar ja aed" width="600" height="241"></a>
+  <nav aria-label="Peamenüü"><span><a href="siseruumid.html">Siseruumid</a><a href="aed.html">Aed</a></span><span><a href="sinu-sundmus.html">Sinu sündmus</a><a href="ettevotetele.html">Ettevõtetele</a><a href="sundmused.html">Avalikud sündmused</a></span><span><a href="galerii.html">Galerii</a><a href="lood.html">Botiku lood</a><a href="kontakt.html">Kontakt</a></span><span><a href="en.html" lang="en">EN</a></span></nav>
+  <div class="right">
+    <details class="menu"><summary>Menüü</summary><div><section><b>Ruumid</b><a href="siseruumid.html">Siseruumid</a><a href="aed.html">Aed</a></section><section><b>Sündmused</b><a href="sinu-sundmus.html">Sinu sündmus</a><a href="ettevotetele.html">Ettevõtetele</a><a href="sundmused.html">Avalikud sündmused</a></section><section><b>Botikust</b><a href="galerii.html">Galerii</a><a href="lood.html">Botiku lood</a><a href="kontakt.html">Kontakt</a><a href="en.html" lang="en">EN</a></section></div></details>
+    <a class="btn" href="#paring">Küsi pakkumist</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" data-video="bWBVxN-un9Q">
+    <img class="drift-img" src="img/g12.jpg" alt="Õhtupäike paistab läbi Botiku aia puude" width="1600" height="1066">
+    <div class="card shutter-card">
+      <h1>Oma rütm. Oma inimesed. Botik.</h1>
+      <div>
+        <p>Hubane aiabaar Tallinnas Koplis, Marati 5a. Siin saad korraldada oma sündmuse: firmapeo, seminari, pulma või sünnipäeva.</p>
+        <a class="btn" href="sinu-sundmus.html">Sinu sündmus Botikus</a>
+        <a class="firm" href="ettevotetele.html">Korraldad firmaüritust?</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="brief">
+    <h2 class="rise">Botik lühidalt</h2>
+    <dl class="rise">
+      <dt>Asukoht</dt><dd>Marati 5a, Põhjala tehas, Kopli, Tallinn</dd>
+      <dt>Sündmused</dt><dd>firmaüritused, suve- ja jõulupeod, seminarid, sünnipäevad, juubelid, pulmad, kontserdid</dd>
+      <dt>Mahutavus</dt><dd>15–450+ külalist: klaasmajas alates 15, suure peo jaoks saal ja aed; talvel umbes 100; seminar suures saalis kuni 200 istekohta</dd>
+      <dt>Ruumid</dt><dd>suur ja väike saal, sala-aed, klaasmaja, torni terrass, katuseaed juunist septembrini</dd>
+      <dt>Hind</dt><dd>teeme eraldi pakkumise: renditasu või baari minimaalne käive</dd>
+    </dl>
+  </section>
+
+  <section class="discover" id="ruumid">
+    <h2 class="rise">Astu sisse</h2>
+    <div class="duo">
+      <div class="rise"><img src="img/g5.jpg" alt="Õhtupäike läbi tiheda aia" width="1600" height="1066" loading="lazy"><h3>Sala-aed</h3><p>Metsik roheline hoov, kus saab koguneda, süüa ja õhtut lõpetada lõkke ääres.</p><a href="aed.html">Avasta aed</a></div>
+      <div class="rise"><img src="img/ruum-katus.jpg" alt="Roogkatusega paviljon katuseaias" width="1600" height="1066" loading="lazy"><h3>Katuseaed</h3><p>Üllatus tehase katusel: tseremooniaks, esitluseks või väiksemaks peoks. Juunist septembrini, kokkuleppel.</p><a href="aed.html">Vaata katuseaeda</a></div>
+      <div class="rise"><img src="img/ruum-klaas.jpg" alt="Klaasmaja lumises aias, ees lõke" width="1600" height="1066" loading="lazy"><h3>Klaasmaja</h3><p>Kamin ja aiavaade. Õhtusöögiks või tiimiõhtuks ka talvel.</p><a href="aed.html">Vaata klaasmaja</a></div>
+      <div class="rise"><img src="img/g4.jpg" alt="Valgustatud sisesaal" width="1600" height="1066" loading="lazy"><h3>Baar ja saalid</h3><p>Tehaseruumid, kus saab pidada seminari, kontserti või tantsida.</p><a href="siseruumid.html">Vaata siseruume</a></div>
+    </div>
+  </section>
+  <section class="map" id="plaan">
+    <h2>Vaata ringi</h2>
+    <p class="hint">Vajuta numbrile ja näed ruumi kirjeldust ja pilte.</p>
+    <div class="map-grid">
+      <div><div class="map-pic"><img src="img/plaan.jpg" alt="Botiku skeem: baar, kasvuhoone, katuseaed, aiatorn, aiaköök, terrass, saal, WC ja suur saal" width="1600" height="1131" loading="lazy"><button type="button" class="spot" data-room="1" style="left:33.5%;top:54.0%" aria-label="1. Baar">1</button><button type="button" class="spot" data-room="2" style="left:46.0%;top:80.5%" aria-label="2. Kasvuhoone">2</button><button type="button" class="spot" data-room="3" style="left:73.9%;top:16.4%" aria-label="3. Katuseaed">3</button><button type="button" class="spot" data-room="4" style="left:59.9%;top:33.9%" aria-label="4. Aiatorn">4</button><button type="button" class="spot" data-room="5" style="left:68.3%;top:53.2%" aria-label="5. Aiaköök">5</button><button type="button" class="spot" data-room="6" style="left:43.7%;top:54.1%" aria-label="6. Terrass">6</button><button type="button" class="spot" data-room="7" style="left:38.5%;top:43.4%" aria-label="7. Saal">7</button><button type="button" class="spot" data-room="8" style="left:19.1%;top:57.3%" aria-label="8. WC">8</button><button type="button" class="spot" data-room="9" style="left:82.6%;top:40.1%" aria-label="9. Suur saal">9</button></div>
+        <div class="map-keys"><button type="button" data-room="1">1. Baar</button><button type="button" data-room="2">2. Kasvuhoone</button><button type="button" data-room="3">3. Katuseaed</button><button type="button" data-room="4">4. Aiatorn</button><button type="button" data-room="5">5. Aiaköök</button><button type="button" data-room="6">6. Terrass</button><button type="button" data-room="7">7. Saal</button><button type="button" data-room="8">8. WC</button><button type="button" data-room="9">9. Suur saal</button></div></div>
+      <div class="map-info"><article id="ruum-1"><h3>1. Baar</h3><p>Kokteilid, veinid, õlu ja alkoholivabad joogid. Joogi saab ka otse aknabaarist aeda.</p><div class="gal"><ul><li><img src="img/g/big_baar1.jpg" alt="Baar, foto 1" loading="lazy"></li><li><img src="img/g/B14.jpg" alt="Baar, foto 2" loading="lazy"></li><li><img src="img/g/B09.jpg" alt="Baar, foto 3" loading="lazy"></li><li><img src="img/g/0-05_Baar2.jpg" alt="Baar, foto 4" loading="lazy"></li><li><img src="img/g/h23-04.jpg" alt="Baar, foto 5" loading="lazy"></li><li><img src="img/g/h23-11.jpg" alt="Baar, foto 6" loading="lazy"></li><li><img src="img/g/h22-16.jpg" alt="Baar, foto 7" loading="lazy"></li><li><img src="img/g/h24-01.jpg" alt="Baar, foto 8" loading="lazy"></li><li><img src="img/g/h12-09.jpg" alt="Baar, foto 9" loading="lazy"></li></ul></div></article><article id="ruum-2"><h3>2. Kasvuhoone</h3><p>20 m², kaminaga, ka talvel. Õhtusöögiks või tiimisündmuseks.</p><div class="gal"><ul><li><img src="img/g/3-1_Kasvuhoone2.jpg" alt="Kasvuhoone, foto 1" loading="lazy"></li><li><img src="img/g/3-2_Kasvuhoone4.jpg" alt="Kasvuhoone, foto 2" loading="lazy"></li><li><img src="img/g/3-3_Kasvuhoone7.jpg" alt="Kasvuhoone, foto 3" loading="lazy"></li><li><img src="img/g/3-4_Pikklaud8.jpg" alt="Kasvuhoone, foto 4" loading="lazy"></li><li><img src="img/g/h27-00.jpg" alt="Kasvuhoone, foto 5" loading="lazy"></li><li><img src="img/g/h27-01.jpg" alt="Kasvuhoone, foto 6" loading="lazy"></li><li><img src="img/g/h06-00.jpg" alt="Kasvuhoone, foto 7" loading="lazy"></li><li><img src="img/g/h06-08.jpg" alt="Kasvuhoone, foto 8" loading="lazy"></li><li><img src="img/g/h06-09.jpg" alt="Kasvuhoone, foto 9" loading="lazy"></li><li><img src="img/g/h05-00.jpg" alt="Kasvuhoone, foto 10" loading="lazy"></li><li><img src="img/g/h05-04.jpg" alt="Kasvuhoone, foto 11" loading="lazy"></li><li><img src="img/g/h27-12.jpg" alt="Kasvuhoone, foto 12" loading="lazy"></li></ul></div></article><article id="ruum-3"><h3>3. Katuseaed</h3><p>200 m², juunist septembri lõpuni. Lepime eraldi kokku.</p><div class="gal"><ul><li><img src="img/g/4-1_Katus4.jpg" alt="Katuseaed, foto 1" loading="lazy"></li><li><img src="img/g/4-2_Katus5.jpg" alt="Katuseaed, foto 2" loading="lazy"></li><li><img src="img/g/4-3_Katus3.jpg" alt="Katuseaed, foto 3" loading="lazy"></li><li><img src="img/g/4-4_Katus2.jpg" alt="Katuseaed, foto 4" loading="lazy"></li><li><img src="img/g/h13-00.jpg" alt="Katuseaed, foto 5" loading="lazy"></li><li><img src="img/g/h13-01.jpg" alt="Katuseaed, foto 6" loading="lazy"></li><li><img src="img/g/h13-02.jpg" alt="Katuseaed, foto 7" loading="lazy"></li><li><img src="img/g/h13-04.jpg" alt="Katuseaed, foto 8" loading="lazy"></li><li><img src="img/g/h13-07.jpg" alt="Katuseaed, foto 9" loading="lazy"></li><li><img src="img/g/h13-09.jpg" alt="Katuseaed, foto 10" loading="lazy"></li><li><img src="img/g/h13-14.jpg" alt="Katuseaed, foto 11" loading="lazy"></li><li><img src="img/g/h14-00.jpg" alt="Katuseaed, foto 12" loading="lazy"></li><li><img src="img/g/h14-03.jpg" alt="Katuseaed, foto 13" loading="lazy"></li><li><img src="img/g/h14-07.jpg" alt="Katuseaed, foto 14" loading="lazy"></li><li><img src="img/g/h14-11.jpg" alt="Katuseaed, foto 15" loading="lazy"></li><li><img src="img/g/h14-23.jpg" alt="Katuseaed, foto 16" loading="lazy"></li><li><img src="img/g/h15-03.jpg" alt="Katuseaed, foto 17" loading="lazy"></li><li><img src="img/g/h15-04.jpg" alt="Katuseaed, foto 18" loading="lazy"></li><li><img src="img/g/h15-05.jpg" alt="Katuseaed, foto 19" loading="lazy"></li><li><img src="img/g/h15-09.jpg" alt="Katuseaed, foto 20" loading="lazy"></li></ul></div></article><article id="ruum-4"><h3>4. Aiatorn</h3><p>Torn keset aeda.</p><div class="gal"><ul><li><img src="img/g/B25.jpg" alt="Aiatorn, foto 1" loading="lazy"></li><li><img src="img/g/B28.jpg" alt="Aiatorn, foto 2" loading="lazy"></li><li><img src="img/g/h17-03.jpg" alt="Aiatorn, foto 3" loading="lazy"></li><li><img src="img/g/h17-05.jpg" alt="Aiatorn, foto 4" loading="lazy"></li><li><img src="img/g/h17-08.jpg" alt="Aiatorn, foto 5" loading="lazy"></li></ul></div></article><article id="ruum-5"><h3>5. Aiaköök</h3><p>Õueköök popup-köögiks või cateringile.</p><div class="gal"><ul><li><img src="img/g/2-4_Toit.jpg" alt="Aiaköök, foto 1" loading="lazy"></li><li><img src="img/g/2-3_Aed_paev4.jpg" alt="Aiaköök, foto 2" loading="lazy"></li><li><img src="img/g/h16-08.jpg" alt="Aiaköök, foto 3" loading="lazy"></li><li><img src="img/g/h16-10.jpg" alt="Aiaköök, foto 4" loading="lazy"></li><li><img src="img/g/h04-04.jpg" alt="Aiaköök, foto 5" loading="lazy"></li><li><img src="img/g/h04-06.jpg" alt="Aiaköök, foto 6" loading="lazy"></li><li><img src="img/g/h24-02.jpg" alt="Aiaköök, foto 7" loading="lazy"></li><li><img src="img/g/h24-11.jpg" alt="Aiaköök, foto 8" loading="lazy"></li></ul></div></article><article id="ruum-6"><h3>6. Terrass</h3><p>Istumiskoht baari ja aia vahel.</p><div class="gal"><ul><li><img src="img/g/B15.jpg" alt="Terrass, foto 1" loading="lazy"></li><li><img src="img/g/B16.jpg" alt="Terrass, foto 2" loading="lazy"></li></ul></div></article><article id="ruum-7"><h3>7. Saal</h3><p>Väike saal: 45 m², hubane, väiksemale seltskonnale. Soe ka talvel.</p><div class="gal"><ul><li><img src="img/g/g3.jpg" alt="Saal, foto 1" loading="lazy"></li><li><img src="img/g/B01.jpg" alt="Saal, foto 2" loading="lazy"></li><li><img src="img/g/B02.jpg" alt="Saal, foto 3" loading="lazy"></li><li><img src="img/g/B03.jpg" alt="Saal, foto 4" loading="lazy"></li><li><img src="img/g/B10.jpg" alt="Saal, foto 5" loading="lazy"></li><li><img src="img/g/B11.jpg" alt="Saal, foto 6" loading="lazy"></li><li><img src="img/g/h23-03.jpg" alt="Saal, foto 7" loading="lazy"></li><li><img src="img/g/h23-05.jpg" alt="Saal, foto 8" loading="lazy"></li><li><img src="img/g/h23-10.jpg" alt="Saal, foto 9" loading="lazy"></li><li><img src="img/g/h22-05.jpg" alt="Saal, foto 10" loading="lazy"></li><li><img src="img/g/h22-18.jpg" alt="Saal, foto 11" loading="lazy"></li><li><img src="img/g/h16-02.jpg" alt="Saal, foto 12" loading="lazy"></li><li><img src="img/g/h11-06.jpg" alt="Saal, foto 13" loading="lazy"></li><li><img src="img/g/h11-14.jpg" alt="Saal, foto 14" loading="lazy"></li></ul></div></article><article id="ruum-8"><h3>8. WC</h3><p>Tualetid asuvad sissepääsu lähedal.</p></article><article id="ruum-9"><h3>9. Suur saal</h3><p>200 m², lagi 4 m. Kontserdid, peod ja seminarid; helisüsteem, mikrofon ja projektor.</p><div class="gal"><ul><li><img src="img/g/0-09_kontsert10.jpg" alt="Suur saal, foto 1" loading="lazy"></li><li><img src="img/g/6-3_kontsert9.jpg" alt="Suur saal, foto 2" loading="lazy"></li><li><img src="img/g/6-6_Linamae47_laserid.jpg" alt="Suur saal, foto 3" loading="lazy"></li><li><img src="img/g/6-0b_Linamae102_esineja.jpg" alt="Suur saal, foto 4" loading="lazy"></li><li><img src="img/g/h00-04.jpg" alt="Suur saal, foto 5" loading="lazy"></li><li><img src="img/g/h00-06.jpg" alt="Suur saal, foto 6" loading="lazy"></li><li><img src="img/g/h00-08.jpg" alt="Suur saal, foto 7" loading="lazy"></li><li><img src="img/g/h00-12.jpg" alt="Suur saal, foto 8" loading="lazy"></li><li><img src="img/g/h00-13.jpg" alt="Suur saal, foto 9" loading="lazy"></li><li><img src="img/g/h00-15.jpg" alt="Suur saal, foto 10" loading="lazy"></li><li><img src="img/g/h00-18.jpg" alt="Suur saal, foto 11" loading="lazy"></li><li><img src="img/g/h00-19.jpg" alt="Suur saal, foto 12" loading="lazy"></li><li><img src="img/g/h00-21.jpg" alt="Suur saal, foto 13" loading="lazy"></li><li><img src="img/g/h02-12.jpg" alt="Suur saal, foto 14" loading="lazy"></li><li><img src="img/g/h02-13.jpg" alt="Suur saal, foto 15" loading="lazy"></li><li><img src="img/g/h02-16.jpg" alt="Suur saal, foto 16" loading="lazy"></li><li><img src="img/g/h02-18.jpg" alt="Suur saal, foto 17" loading="lazy"></li></ul></div></article></div>
+    </div>
+  </section>
+
+  <section class="winter">
+    <div class="rise">
+      <h2>Jõulupidu Botikus</h2>
+      <p>Kamin toas, lõke õues, baaris glögi ja kuum punš. Talvel mahub umbes sada inimest.</p>
+      <a class="btn" href="#paring" data-month="12">Küsi pakkumist</a>
+    </div>
+    <figure class="rise"><div class="crop r32"><img src="img/g27.jpg" alt="Lõkkease aias" width="1600" height="1074" loading="lazy"></div></figure>
+  </section>
+
+  <section class="paths">
+    <h2 class="rise">Sinu inimesed. Sinu sündmus.</h2>
+    <div class="duo">
+      <div class="rise"><img src="img/g15.jpg" alt="Seltskond laua ümber ülalt vaadatuna" width="1600" height="1066" loading="lazy"><h3>Sinu sündmus</h3><p>Sünnipäevad, juubelid, pulmad ja muud erapeod.</p><a href="sinu-sundmus.html">Vaata, kuidas õhtu võiks kulgeda</a></div>
+      <div class="rise"><img src="img/g55.jpg" alt="DJ mängib aias õhtuvalguses" width="1600" height="1066" loading="lazy"><h3>Ettevõtetele</h3><p>Suvepäevad, firmaõhtud, tiimipäevad ja jõulupeod.</p><a href="ettevotetele.html">Vaata võimalusi tiimile</a></div>
+    </div>
+  </section>
+
+  <section class="clients">
+    <h2 class="rise">Meie juures on käinud</h2>
+    <ul class="logos rise"><li><img src="img/klient/2.webp" alt="Pipedrive" loading="lazy" width="200" height="64"></li><li><img src="img/klient/4.webp" alt="Swissôtel" loading="lazy" width="200" height="64"></li><li><img src="img/klient/1.webp" alt="Õhtuleht" loading="lazy" width="200" height="64"></li><li><img src="img/klient/0.svg" alt="Wedia" loading="lazy" width="200" height="64"></li><li><img src="img/klient/3.webp" alt="Sofar Sounds" loading="lazy" width="200" height="64"></li><li><img src="img/klient/6.webp" alt="World Class" loading="lazy" width="200" height="64"></li><li><img src="img/klient/5.webp" alt="ERKI moeshow" loading="lazy" width="200" height="64"></li><li><img src="img/klient/7.webp" alt="Jolos" loading="lazy" width="200" height="64"></li></ul>
+  </section>
+
+  <section class="public">
+    <h2 class="rise">Botikus toimub</h2>
+    <div class="duo">
+      <div class="rise"><img src="img/g13.jpg" alt="Rahvarohke kontsert saalis" width="1600" height="1066" loading="lazy"><h3>Muusika, mängud ja kunst</h3><p>Avalik programm ja koht sinu ideele: sina tood sisu, meie ruumi.</p><a href="sundmused.html">Avalikud sündmused</a></div>
+      <div class="rise"><img src="img/g44.jpg" alt="Valgustatud õhtune aed" width="1600" height="1066" loading="lazy"><h3>Botiku lood</h3><p>Inimesed, aed ja nõu sündmuse planeerimiseks.</p><a href="lood.html">Loe lugusid</a></div>
+    </div>
+  </section>
+
+  <section class="plan block" id="paring">
+    <h2 class="rise">Milline sündmus sul mõttes on?</h2>
+    <form class="rise" id="planner">
+      <div>
+        <label for="guests">Külalisi <output class="n" id="count" for="guests">50</output>
+          <input id="guests" name="guests" type="range" min="50" max="500" step="10" value="50">
+        </label>
+        <label for="month">Kuu <select id="month" name="month"></select></label>
+        <div class="answer" aria-live="polite" id="answer"></div>
+      </div>
+      <div>
+        <label for="kava">Sündmus <select id="kava" name="kava"><option value="">Muu või veel otsustamata</option><option value="suvepaev">Firma suvepäev</option><option value="joulupidu">Firma jõulu- või tänupidu</option><option value="seminar">Seminar ja õhtu</option><option value="tiimipaev">Päevane tiimipäev</option><option value="naisteohtu">Naisteõhtu või väike seltskond</option>
+<option value="pidu">Sünnipäev tantsuga</option><option value="pulm">Pulm või tervitusõhtu</option><option value="pikklaud">Pika laua õhtu</option><option value="teema">Teemapidu</option><option value="djpidu">DJ-pidu</option><option value="yhispidu">Ühispidu sõbraga</option><option value="lopupidu">Lõpupidu</option><option value="piletiohtu">Piletiõhtu korraldajale</option></select></label>
+        <div class="pair"><label for="food">Toit <select id="food" name="food"><option>Veel ei tea</option><option>Soovime partnerilt</option><option>Toome ise</option></select></label>
+        <label for="date">Kuupäev, kui on teada <input id="date" name="date" type="date"></label></div>
+        <div class="pair"><label for="company">Ettevõte, kui on <input id="company" name="company" autocomplete="organization"></label>
+        <label for="phone">Telefon <input id="phone" name="phone" type="tel" autocomplete="tel"></label></div>
+        <label for="name">Nimi (kohustuslik) <input id="name" name="name" autocomplete="name" required></label>
+        <label for="email">E-post (kohustuslik) <input id="email" name="email" type="email" autocomplete="email" required></label>
+        <label for="idea">Mida plaanid? <textarea id="idea" name="idea" rows="4"></textarea></label>
+        <button class="btn" type="submit">Küsi pakkumist</button>
+        <p class="sent" id="sent" role="status"></p>
+        <p>Võid ka otse kirjutada <a id="ask" href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a> või helistada <a href="tel:+37259089283">+372 5908 9283</a>.</p>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="cols">
+    <ul><li>Botik ja aed OÜ</li><li>Marati 5a</li><li>11712 Tallinn</li></ul>
+    <ul><li><a href="siseruumid.html">Siseruumid</a></li><li><a href="aed.html">Aed</a></li><li><a href="sinu-sundmus.html">Sinu sündmus</a></li><li><a href="ettevotetele.html">Ettevõtetele</a></li><li><a href="sundmused.html">Avalikud sündmused</a></li><li><a href="galerii.html">Galerii</a></li><li><a href="lood.html">Botiku lood</a></li><li><a href="kontakt.html">Kontakt</a></li></ul>
+    <ul><li><a href="https://www.instagram.com/botik_bar">Instagram</a></li><li><a href="https://www.facebook.com/botikbar">Facebook</a></li><li><a href="https://open.spotify.com/playlist/0K9u1KE7qdhgULZRkHGKU1">Spotify</a></li></ul>
+    <ul><li><a href="tel:+37259089283">+372 5908 9283</a></li><li><a href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a></li><li><a href="https://botikaed.ee/privaatsus">Privaatsus</a></li></ul>
+  </div>
+  <div></div>
+  <div>
+    <svg viewBox="0 0 500 130" role="img" aria-label="Botik"><text x="0" y="125" textLength="500" lengthAdjust="spacingAndGlyphs" font-family="Intro Alt,Nunito,sans-serif" font-weight="700" font-size="172">BOTIK</text></svg>
+    <p class="legal">© Botik ja aed OÜ, reg 14717492</p>
+  </div>
+</footer>
+
+<script src="site.js?c9c3953b"></script>
+<script>
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rise').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+
+// Planner: only facts from botikaed.ee's own FAQ. No per-room capacities are published.
+const months='jaanuar veebruar märts aprill mai juuni juuli august september oktoober november detsember'.split(' ');
+const $=id=>document.getElementById(id);
+const isWinter=m=>m===12||m<=3;
+function advice(n,m,kava){
+  // [status, text]: yes = saab, no = ei saa, ask = lepime kokku
+  // Answer for the whole house first (halls and garden together), room limits only where they apply.
+  const out=[];
+  if(isWinter(m)) out.push(n<=100?['yes','Talvel mahub umbes sada inimest, sinu seltskond sobib.']:['no','Talvel mahub umbes sada inimest. Suurema seltskonnaga vaata aprilli kuni novembrit või kirjuta meile.']);
+  else if(n>450) out.push(['ask','Üle 450 külalise puhul lepime lahenduse koos kokku.']);
+  else out.push(['yes',n>200?`${n} külalist mahub: suur saal, väike saal ja aed koos.`:`${n} külalist mahub ära.`]);
+  if(kava==='seminar'&&n>200) out.push(['ask','Istudes seminariks on suures saalis kuni 200 kohta, suurema puhul räägime.']);
+  if(m>=6&&m<=9) out.push(['ask','Katuseaed on sel kuul hooajal, lepime eraldi kokku.']);
+  return out;
+}
+const states=(n,m,k)=>advice(n,m,k).map(a=>a[0]).join();
+console.assert(states(390,8,'teema')==='yes,ask'&&states(300,5,'seminar')==='yes,ask'&&states(300,5)==='yes'&&states(500,7)==='ask,ask'&&states(100,12)==='yes'&&states(110,3)==='no','planner');
+const WORD={yes:'Saab: ',no:'Ei saa: ',ask:'Lepime kokku: '};
+months.forEach((name,i)=>$('month').add(new Option(name,i+1)));
+$('month').value=new Date().getMonth()+1;
+function update(){
+  const n=+$('guests').value,m=+$('month').value;
+  $('count').value=n>450?'450+':n;
+  $('answer').replaceChildren(...advice(n,m,$('kava').value).map(([k,t])=>{const p=Object.assign(document.createElement('p'),{className:k,textContent:t});p.prepend(Object.assign(document.createElement('span'),{className:'sr',textContent:WORD[k]}));return p}));
+  document.querySelectorAll('[data-season]').forEach(li=>{const[a,b]=li.dataset.season.split(',').map(Number);li.classList.toggle('off',m<a||m>b)});
+  $('ask').href='mailto:botik@pohjalatehas.ee?subject='+encodeURIComponent(`Hinnapäring: ${n>450?'450+':n} külalist, ${months[m-1]}`)+'&body='+encodeURIComponent(`Tere!\n\nPlaanime sündmust: ${n>450?'450+':n} külalist, kuu: ${months[m-1]}.\nSündmus: ${$('kava').selectedOptions[0].text}\nToit: ${$('food').value}\nKuupäev: ${$('date').value}\nSisu: ${$('idea').value}\n${$('name').value} ${$('company').value} ${$('phone').value}`);
+}
+$('date').addEventListener('input',()=>{const m=+$('date').value.slice(5,7);if(m)$('month').value=m});
+$('planner').addEventListener('input',()=>{$('sent').textContent='';update()});
+// shortcut: preview sends nothing, replace with a Voog form when moving to Voog
+$('planner').addEventListener('submit',e=>{e.preventDefault();$('sent').textContent='See on eelvaade: päringut ei saadetud. Kirjuta või helista meile.'});
+const pick=k=>{$('kava').value=k;if(k==='joulupidu')$('month').value=12;update()};
+document.querySelectorAll('[data-kava]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();pick(a.dataset.kava);$('paring').scrollIntoView()}));
+const wanted=new URLSearchParams(location.search).get('kava');
+if([...$('kava').options].some(o=>o.value===wanted))pick(wanted);
+document.querySelectorAll('[data-month]').forEach(a=>a.addEventListener('click',()=>{$('month').value=a.dataset.month;$('date').value='';update()}));
+update();
+</script>
+</body>
+</html>
