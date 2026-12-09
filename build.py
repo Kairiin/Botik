@@ -16,6 +16,15 @@ index = index.replace('<a class="logo" href="#">', '<a class="logo" href="index.
 css = re.search(r'<style>(.*?)</style>', index, re.S).group(1)
 (out / 'sub.css').write_text(css.replace('url(', 'url(') + '''
 header nav a[aria-current],.menu a[aria-current]{text-decoration:underline}
+.tbl{width:100%;border-collapse:collapse;margin:var(--s4) 0}
+.tbl th{text-align:left;font-weight:700;padding:.4rem 1rem .6rem 0;color:var(--deepgreen)}
+.tbl td{padding:.7rem 1rem .7rem 0;vertical-align:top}
+.tbl tbody tr:nth-child(odd){background:rgba(0,0,0,.03)}
+@media(max-width:700px){.tbl,.tbl tbody,.tbl tr,.tbl td{display:block}.tbl thead{display:none}.tbl tr{padding:.6rem .4rem}.tbl td{padding:.1rem 0}.tbl td:first-child{font-weight:700}}
+blockquote{margin:var(--s4) 0;padding:0}
+blockquote p{font-size:1.15em}
+blockquote .by{margin-top:.5rem;color:var(--tint);font-size:var(--small)}
+
 .page{padding:0 var(--m) var(--s8)}
 .page>.hero,.page>.clients,.page>.packs,.page>.facts,.page>.story{margin-inline:calc(var(--m) * -1)}
 .page>.hero{min-height:620px;margin-bottom:var(--s7)}
@@ -95,7 +104,7 @@ FORM = re.search(r'<section class="plan block" id="paring">.*?</section>', index
 FORM_JS = '<script>\n' + index[index.index('// Planner'):index.rindex('</script>')] + '</script>'
 
 # practical facts: only what the owners confirmed (wheelchair yes, dogs yes, viewing by agreement). Unknowns live in TANEL.md, not on the site.
-SEASON = ('<h2>Ruumid ja hooajad</h2><table class="tbl"><thead><tr><th>Ruum</th><th>Suurus</th><th>Millal</th><th>Sobib</th></tr></thead><tbody>'
+SEASON = ('<h2>Ruumid ja hooajad</h2><table class="tbl"><thead><tr><th scope="col">Ruum</th><th scope="col">Suurus</th><th scope="col">Millal</th><th scope="col">Sobib</th></tr></thead><tbody>'
   '<tr><td>Suur saal</td><td>200 m², lagi 4 m</td><td>aastaringselt</td><td>seminar kuni 200 istekohta, peod, kontserdid (450+ aprillist novembrini)</td></tr>'
   '<tr><td>Väike saal</td><td>45 m²</td><td>aastaringselt, soe</td><td>väiksem seltskond, koosolek, vestlusõhtu</td></tr>'
   '<tr><td>Klaasmaja</td><td>20 m², kamin</td><td>aastaringselt</td><td>alates 15 inimesest: tiimiüritus, naisteõhtu, õhtusöök</td></tr>'
@@ -107,7 +116,7 @@ GOOD2 = ('<h2>Hea teada</h2>' + tiles([('check', 'ratastooliga pääseb ligi'), 
          ('food', 'toit: Kopli Köök üle ukse, suvel aiaköök või kokkuleppel oma toitlustaja'), ('mic', 'saal, tehnika ja baar ühes kohas'),
          ('help', 'vaatama tulemiseks kirjuta või helista, lepime aja kokku')]))
 QUOTE = ('<h2>Mida kliendid ütlevad</h2><blockquote><p>„Õhtuleht Kirjastuse suvepäev sujus tänu professionaalsele ja vastutulelikule korraldustiimile väga ladusalt.“</p>'
-         '<footer>Õhtuleht Kirjastus</footer></blockquote>')
+         '<p class="by">Õhtuleht Kirjastus</p></blockquote>')
 EXTRA = {'sinu-sundmus': '<div class="text">' + SEASON + GOOD2 + '</div>', 'ettevotetele': '<div class="text">' + QUOTE + SEASON + GOOD2 + '</div>'}
 
 def page(slug, title, body, form=False):
@@ -119,7 +128,7 @@ def page(slug, title, body, form=False):
         top = f'<section class="hero"><img src="img/{img}" alt=""><div class="card"><h1>{title}</h1><p>{lead}</p><a class="btn" href="index.html#paring">Küsi pakkumist</a></div></section>'
     doc = head.replace(re.search(r'<title>.*?</title>', head).group(0), f'<title>{title} · Botik (eelvaade)</title>')
     extra = EXTRA.get(slug, '')
-    doc += f'<link rel="stylesheet" href="sub.css?{ver}">\n</head>\n<body>\n{h}\n<main class="page">\n{top}\n{body}{extra}\n<p class="cta"><a class="btn" href="index.html#paring">Küsi pakkumist</a></p>\n</main>\n{footer}\n{MOTION.replace("site.js", "site.js?" + stamp("site.js"))}\n</body>\n</html>\n'
+    doc += f'<link rel="stylesheet" href="sub.css?{ver}">\n</head>\n<body>\n{h}\n<main class="page" id="main" tabindex="-1">\n{top}\n{body}{extra}\n<p class="cta"><a class="btn" href="index.html#paring">Küsi pakkumist</a></p>\n</main>\n{footer}\n{MOTION.replace("site.js", "site.js?" + stamp("site.js"))}\n</body>\n</html>\n'
     if form:  # ask on this page instead of sending the visitor to the home page
         doc = doc.replace(f'<p class="cta"><a class="btn" href="index.html#paring">Küsi pakkumist</a></p>', FORM)
         doc = doc.replace('index.html?kava=', '?kava=').replace('index.html#paring', '#paring').replace('</body>', FORM_JS + '\n</body>')
@@ -287,7 +296,7 @@ EN = ('<div class="text" lang="en"><p><strong>Botik is a hidden garden bar and e
  '<li>On site: bar, sound system, microphone, projector, mood lighting. Food from our partner Kopli Köök across the door, from the garden kitchen in summer, or from your own caterer by agreement.</li>'
  '<li>Parties can run until 2 a.m. (longer by agreement). Wheelchair access. Dogs are welcome.</li>'
  '<li>Price: we make an individual offer (rental fee or a minimum bar spend).</li></ul>'
- '<h2>Spaces and seasons</h2><table class="tbl"><thead><tr><th>Space</th><th>Size</th><th>When</th><th>Good for</th></tr></thead><tbody>'
+ '<h2>Spaces and seasons</h2><table class="tbl"><thead><tr><th scope="col">Space</th><th scope="col">Size</th><th scope="col">When</th><th scope="col">Good for</th></tr></thead><tbody>'
  '<tr><td>Large hall</td><td>200 m², 4 m ceiling</td><td>all year</td><td>seminars up to 200 seats, parties, concerts (450+ April to November)</td></tr>'
  '<tr><td>Small hall</td><td>45 m²</td><td>all year, heated</td><td>small groups, meetings, talks</td></tr>'
  '<tr><td>Glasshouse</td><td>20 m², fireplace</td><td>all year</td><td>from 15 people: team events, ladies’ nights, dinners</td></tr>'
@@ -296,7 +305,7 @@ EN = ('<div class="text" lang="en"><p><strong>Botik is a hidden garden bar and e
  '<tr><td>Garden kitchen</td><td>outdoor kitchen</td><td>summer</td><td>food in the garden; the other option is Kopli Köök</td></tr></tbody></table>'
  '<h2>What people ask us for</h2><ul><li>Company parties and Christmas parties (about 100 in winter)</li><li>Summer days and team days, from 15 people</li><li>Birthdays with dancing, weddings and welcome evenings</li>'
  '<li>DJ nights, concerts, stand-up and ticketed shows by outside organisers</li></ul>'
- '<blockquote><p>“Our garden, rooms and team are designed to let events unfold naturally, without excessive staging or forced formats. You simply show up. The rest comes to life with us.”</p><footer>Botik</footer></blockquote>'
+ '<blockquote><p>“Our garden, rooms and team are designed to let events unfold naturally, without excessive staging or forced formats. You simply show up. The rest comes to life with us.”</p><p class="by">Botik</p></blockquote>'
  '<h2>Come and see</h2><p>Write or call and we will agree a time when you can visit.</p>'
  '<p>Juula<br><a href="tel:+37259089283">+372 5908 9283</a><br><a href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a><br>Marati 5a, 11712 Tallinn. Trams 1 and 2, buses 32 and 72.</p>'
  '<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Marati+5a+Tallinn">Open the map</a> · <a href="index.html">Eesti keeles</a></p></div>')

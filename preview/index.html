@@ -9,7 +9,7 @@
 <style>
 @font-face{font-family:"Intro Alt";src:url(fonts/intro-Regular.otf);font-weight:400;font-display:swap}
 @font-face{font-family:"Intro Alt";src:url(fonts/intro-Bold.otf);font-weight:700;font-display:swap}
-:root{
+:root{--white:#fff;--mist1:#eef2ef;--mist2:#e1e7e3;--mist3:#d5ddd8;--mist4:#cfd9d3;--pink:#a8505a;--pink-soft:#f6e3e3;--error:#8c2f2f;--black:#111;
   --bg:#efefef;--ink:#2a312d;--tint:#454545;--muted:#676767;--green:#507261;--deepgreen:#3a5547;--blush:#efcfcf;--on:#efefef;
   --head-font:"Intro Alt",Nunito,sans-serif;--type:"Anonymous Pro",ui-monospace,monospace;--text:Nunito,system-ui,sans-serif;
   --small:clamp(.8125rem,.79rem + .1vw,.875rem);--body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
@@ -182,15 +182,15 @@ footer .legal{font-size:var(--small);margin-top:var(--s3)}
 }
 
 /* Taneli suund: valge, rahulik, vähem elemente */
-:root{--bg:#fff;--text:var(--type)}
+:root{--bg:var(--white);--text:var(--type)}
 .btn,.plan .btn,.winter .btn,.packs .btn{background:transparent;color:var(--deepgreen);border:1px solid var(--green);font-weight:400}
-.btn:hover,.plan .btn:hover,.winter .btn:hover,.packs .btn:hover{background:var(--green);color:#fff}
-a{text-decoration-color:#d58f8f}
-.winter,.plan,.packs,.how.block,.story,.facts,footer{background:#fff;color:var(--ink)}
+.btn:hover,.plan .btn:hover,.winter .btn:hover,.packs .btn:hover{background:var(--green);color:var(--white)}
+a{text-decoration-color:var(--pink)}
+.winter,.plan,.packs,.how.block,.story,.facts,footer{background:var(--white);color:var(--ink)}
 .winter h2,.plan h2,.packs h2,.how h2,.how .steps li,.page .story h2,.facts b,.story dt,.plan .sent{color:var(--green)}
 .how .steps span,.winter figcaption,footer li:not(:first-child){color:var(--tint)}
 .winter :focus-visible,.plan :focus-visible,footer :focus-visible{outline-color:var(--deepgreen)}
-.plan input:not([type=range]),.plan select,.plan textarea{background:#fff;border:1px solid var(--green)}
+.plan input:not([type=range]),.plan select,.plan textarea{background:var(--white);border:1px solid var(--green)}
 .plan input[type=range]{accent-color:var(--green)}
 footer a:hover{color:var(--green)}
 footer{min-height:0}
@@ -212,27 +212,27 @@ footer svg{max-width:420px;fill:var(--green)}
 :root{--small:.875rem;--body:1.0625rem;--lead:1.25rem;--head:clamp(1.75rem,1.35rem + 1.5vw,2.5rem)}
 .card h1{font-size:var(--head)}
 /* peamine: täidetud; päises: raam (Taneli soov); kaartidel: tekstilink */
-.btn,.plan .btn,.winter .btn,.packs .btn{font:700 1rem/1.2 var(--head-font);min-height:48px;padding:0 28px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;border:1px solid var(--deepgreen);background:var(--deepgreen);color:#fff}
-.btn:hover,.plan .btn:hover,.winter .btn:hover,.packs .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn,.plan .btn,.winter .btn,.packs .btn{font:700 1rem/1.2 var(--head-font);min-height:48px;padding:0 28px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;border:1px solid var(--deepgreen);background:var(--deepgreen);color:var(--white)}
+.btn:hover,.plan .btn:hover,.winter .btn:hover,.packs .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
 header .btn{background:transparent;color:var(--deepgreen);border-color:var(--green)}
-header .btn:hover{background:var(--deepgreen);color:#fff}
-.packs .cards .btn{border:0;background:none;color:var(--deepgreen);padding:0;min-height:44px;text-decoration:underline;text-decoration-color:#d58f8f;text-underline-offset:.3em}
+header .btn:hover{background:var(--deepgreen);color:var(--white)}
+.packs .cards .btn{border:0;background:none;color:var(--deepgreen);padding:0;min-height:44px;text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:.3em}
 .packs .cards .btn:hover{background:none;color:var(--green)}
 .packs .cards .btn::after{content:" \2192"}
 
-header{flex-wrap:wrap;row-gap:0;padding-block:var(--s3) 0;border-bottom:1px solid #e1e7e3}
+header{flex-wrap:wrap;row-gap:0;padding-block:var(--s3) 0;border-bottom:1px solid var(--mist2)}
 header nav{order:3;width:100%;justify-content:flex-start;gap:0;margin-top:var(--s2);font:400 1rem/1.2 var(--head-font)}
-header nav>span{display:flex;gap:var(--s4);padding-inline:var(--s4);border-left:1px solid #d5ddd8}
+header nav>span{display:flex;gap:var(--s4);padding-inline:var(--s4);border-left:1px solid var(--mist3)}
 header nav>span:first-child{padding-left:0;border-left:0}
 header nav>span:last-child{margin-left:auto;border-left:0;padding-right:0}
 header nav a{color:var(--ink);min-height:48px;border-bottom:3px solid transparent}
 header nav a:hover,header nav a[aria-current]{color:var(--deepgreen);border-bottom-color:var(--green);text-decoration:none!important}
 .menu summary{font:700 1rem/1 var(--head-font);text-decoration:none;min-height:48px;padding:0 16px;color:var(--deepgreen)}
 .menu summary::-webkit-details-marker{display:none}
-.menu[open] summary{background:#eef2ef;border-radius:4px}
-.menu div{background:#fff;color:var(--ink);grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--s4) var(--s5);padding:var(--s4) var(--m) var(--s5);border-bottom:1px solid #d5ddd8;box-shadow:0 18px 30px rgba(42,49,45,.12);max-height:calc(100svh - 90px);overflow:auto}
+.menu[open] summary{background:var(--mist1);border-radius:4px}
+.menu div{background:var(--white);color:var(--ink);grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--s4) var(--s5);padding:var(--s4) var(--m) var(--s5);border-bottom:1px solid var(--mist3);box-shadow:0 18px 30px rgba(42,49,45,.12);max-height:calc(100svh - 90px);overflow:auto}
 .menu div section{display:grid;align-content:start}
-.menu div b{font:700 var(--small)/1 var(--head-font);color:var(--green);padding-bottom:var(--s2);border-bottom:1px solid #d5ddd8}
+.menu div b{font:700 var(--small)/1 var(--head-font);color:var(--green);padding-bottom:var(--s2);border-bottom:1px solid var(--mist3)}
 .menu div a{font:400 var(--lead)/1.2 var(--head-font);text-decoration:none;padding:0;min-height:48px;color:var(--ink)}
 .menu div a[aria-current]{color:var(--green);font-weight:700;text-decoration:none!important}
 .menu div :focus-visible{outline-color:var(--deepgreen)}
@@ -242,7 +242,7 @@ header nav a:hover,header nav a[aria-current]{color:var(--deepgreen);border-bott
 
 /* jaotus: iga teema oma plokk, sama vahe ja peen eraldusjoon */
 .brief,.discover,.paths,.public,.clients,.winter,.plan,.packs,.how.block,.plan.block{padding-block:var(--s8)}
-main>section+section{border-top:1px solid #e1e7e3}
+main>section+section{border-top:1px solid var(--mist2)}
 .brief h2,.discover h2,.paths h2,.public h2,.clients h2,.plan h2,.packs h2,.how h2{margin-bottom:var(--s5)}
 .brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--s5);align-items:start}
 .steps li:nth-child(even){margin-top:0}
@@ -250,7 +250,7 @@ main>section+section{border-top:1px solid #e1e7e3}
 .plan output.n{font:700 var(--head)/1 var(--head-font)}
 @media (min-width:1100px){.discover .duo{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}}
 @media (max-width:1000px){.brief{grid-template-columns:minmax(0,1fr)}.brief h2{margin:0}.brief,.discover,.paths,.public,.clients,.winter,.plan,.packs,.how.block,.plan.block{padding-block:var(--s7)}}
-footer{border-top:1px solid #e1e7e3}
+footer{border-top:1px solid var(--mist2)}
 footer svg{max-width:200px}
 
 /* galeriid */
@@ -258,14 +258,14 @@ footer svg{max-width:200px}
 .gal ul,.album ul{list-style:none}
 .gal ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .gal li{flex:0 0 100%;scroll-snap-align:start}
-.gal button,.album button{border:0;padding:0;background:#eef2ef;display:block;width:100%;cursor:pointer}
+.gal button,.album button{border:0;padding:0;background:var(--mist1);display:block;width:100%;cursor:pointer}
 .gal ul img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 35%}
 .gal-nav{display:flex;align-items:center;justify-content:flex-end;gap:var(--s3);margin-top:var(--s2);font-family:var(--type)}
-.gal-nav button,.lightbox button{width:48px;height:48px;border:1px solid var(--green);border-radius:4px;background:#fff;color:var(--deepgreen);font:1.25rem/1 var(--type);cursor:pointer}
-.gal-nav button:hover,.lightbox button:hover{background:var(--deepgreen);color:#fff}
+.gal-nav button,.lightbox button{width:48px;height:48px;border:1px solid var(--green);border-radius:4px;background:var(--white);color:var(--deepgreen);font:1.25rem/1 var(--type);cursor:pointer}
+.gal-nav button:hover,.lightbox button:hover{background:var(--deepgreen);color:var(--white)}
 .album ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:var(--s3)}
 .album img{aspect-ratio:3/2;object-fit:cover}
-.lightbox{margin:auto;border:0;padding:var(--s3);background:#111;color:#fff;width:min(1200px,96vw);max-width:96vw}
+.lightbox{margin:auto;border:0;padding:var(--s3);background:var(--black);color:var(--white);width:min(1200px,96vw);max-width:96vw}
 .lightbox::backdrop{background:rgba(0,0,0,.85)}
 .lightbox>img{width:100%;height:min(76svh,800px);object-fit:contain;filter:none}
 .lightbox div{display:flex;justify-content:center;align-items:center;gap:var(--s3);margin-top:var(--s3);font-family:var(--type)}
@@ -283,7 +283,7 @@ main .logos img{filter:none}
 /* näidiskavad: raamitud, keskel */
 .packs h2,.packs .note{text-align:center;margin-inline:auto}
 .packs ul.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s4)}
-.packs .cards>li{flex:0 1 340px;border:1px solid #cfd9d3;border-radius:6px;padding:var(--s3) var(--s3) var(--s4);align-items:center;text-align:center}
+.packs .cards>li{flex:0 1 340px;border:1px solid var(--mist4);border-radius:6px;padding:var(--s3) var(--s3) var(--s4);align-items:center;text-align:center}
 .packs .cards .crop{align-self:stretch}
 .packs .cards ol{text-align:left}
 .packs .cards .btn{display:inline-block;line-height:44px;margin-top:auto;align-self:center}
@@ -297,12 +297,12 @@ main .logos img{filter:none}
 .plan .answer{gap:var(--s3)}
 .plan .answer p{position:relative;padding-left:40px;min-height:28px}
 .plan .answer p::before{position:absolute;left:0;top:-2px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font:700 1rem/1 var(--head-font)}
-.plan .answer .yes::before{content:"\2713";background:var(--deepgreen);color:#fff}
-.plan .answer .no::before{content:"\2715";background:#f6e3e3;color:#8c2f2f}
-.plan .answer .ask::before{content:"?";background:#fff;color:var(--deepgreen);box-shadow:inset 0 0 0 1px var(--green)}
+.plan .answer .yes::before{content:"\2713";background:var(--deepgreen);color:var(--white)}
+.plan .answer .no::before{content:"\2715";background:var(--pink-soft);color:var(--error)}
+.plan .answer .ask::before{content:"?";background:var(--white);color:var(--deepgreen);box-shadow:inset 0 0 0 1px var(--green)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* valikukasti nool sama kaugel servast kui kuupäeva ikoon */
-.plan select{appearance:none;-webkit-appearance:none;padding-right:52px;background:#fff url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%232a312d%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m6%209%206%206%206-6%27/%3E%3C/svg%3E") no-repeat right 18px center}
+.plan select{appearance:none;-webkit-appearance:none;padding-right:52px;background:var(--white) url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%232a312d%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m6%209%206%206%206-6%27/%3E%3C/svg%3E") no-repeat right 18px center}
 
 /* üks kumerus nuppudel, väljadel ja kaartidel */
 .plan input:not([type=range]),.plan select,.plan textarea,.packs .cards>li,.menu summary{border-radius:4px}
@@ -311,31 +311,31 @@ main .logos img{filter:none}
 header,main>section+section,footer{border-top:0}
 header{border-bottom:0}
 main>section+section{border-top:0}
-.map,.plan,.plan.block{background:var(--deepgreen);color:#fff}
+.map,.plan,.plan.block{background:var(--deepgreen);color:var(--white)}
 .map{padding:var(--s8) var(--m)}
-.map h2,.plan h2,.plan .sent{color:#fff}
+.map h2,.plan h2,.plan .sent{color:var(--white)}
 .map h2{margin-bottom:var(--s3)}
 .map .hint{font-family:var(--type);margin-bottom:var(--s6)}
 .map-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--s6) 4vw;align-items:start}
 .map-pic{position:relative}
 .map-pic>img{display:block;width:100%;height:auto;border-radius:4px}
-.spot{position:absolute;transform:translate(-50%,-50%);width:clamp(24px,3.4vw,44px);aspect-ratio:1;padding:0;border:2px solid #fff;border-radius:50%;background:var(--deepgreen);color:#fff;font:700 clamp(.75rem,1.1vw,1rem)/1 var(--head-font);cursor:pointer}
+.spot{position:absolute;transform:translate(-50%,-50%);width:clamp(32px,3.4vw,44px);aspect-ratio:1;padding:0;border:2px solid var(--white);border-radius:50%;background:var(--deepgreen);color:var(--white);font:700 clamp(.75rem,1.1vw,1rem)/1 var(--head-font);cursor:pointer}
 .spot:hover,.spot[aria-pressed=true]{background:var(--blush);color:var(--ink)}
 .map-keys{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
-.map-keys button{min-height:44px;padding:0 14px;border:1px solid #ffffff80;border-radius:4px;background:transparent;color:#fff;font:1rem/1 var(--type);cursor:pointer}
-.map-keys button:hover,.map-keys button[aria-pressed=true]{background:#fff;color:var(--deepgreen)}
+.map-keys button{min-height:44px;padding:0 14px;border:1px solid #ffffff80;border-radius:4px;background:transparent;color:var(--white);font:1rem/1 var(--type);cursor:pointer}
+.map-keys button:hover,.map-keys button[aria-pressed=true]{background:var(--white);color:var(--deepgreen)}
 .map-info{display:grid;gap:var(--s6)}
 .map-info h3{margin-bottom:var(--s3)}
 .map-info p{font-family:var(--type);margin-bottom:var(--s4)}
 .map-info .gal-nav p{margin:0}
 .map :focus-visible,.plan :focus-visible{outline-color:var(--blush)}
-.plan input[type=range]{accent-color:#fff}
-.plan .btn{background:#fff;color:var(--deepgreen);border-color:#fff}
+.plan input[type=range]{accent-color:var(--white)}
+.plan .btn{background:var(--white);color:var(--deepgreen);border-color:var(--white)}
 .plan .btn:hover{background:var(--blush);border-color:var(--blush);color:var(--ink)}
-.plan .answer .yes::before{background:#fff;color:var(--deepgreen)}
+.plan .answer .yes::before{background:var(--white);color:var(--deepgreen)}
 @media (max-width:1000px){.map{padding-block:var(--s7)}.map-grid{grid-template-columns:minmax(0,1fr)}}
 /* päis püsib kerimisel üleval */
-header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 14px rgba(42,49,45,.08)}
+header{position:sticky;top:0;z-index:20;background:var(--white);box-shadow:0 2px 14px rgba(42,49,45,.08)}
 html{scroll-padding-top:128px}
 @media (max-width:1119px){html{scroll-padding-top:92px}}
 
@@ -355,7 +355,7 @@ details.q[open] summary::after{transform:rotate(180deg)}
 :root{--i-area:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M8%203H5a2%202%200%200%200-2%202v3m18%200V5a2%202%200%200%200-2-2h-3m0%2018h3a2%202%200%200%200%202-2v-3M3%2016v3a2%202%200%200%200%202%202h3%27/%3E%3C/svg%3E");--i-users:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M16%2021v-2a4%204%200%200%200-4-4H6a4%204%200%200%200-4%204v2M9%2011a4%204%200%201%200%200-8%204%204%200%200%200%200%208M22%2021v-2a4%204%200%200%200-3-3.87M16%203.13a4%204%200%200%201%200%207.75%27/%3E%3C/svg%3E");--i-music:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%2018V5l12-2v13M6%2021a3%203%200%201%200%200-6%203%203%200%200%200%200%206M18%2019a3%203%200%201%200%200-6%203%203%200%200%200%200%206%27/%3E%3C/svg%3E");--i-mic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%202a3%203%200%200%200-3%203v7a3%203%200%200%200%206%200V5a3%203%200%200%200-3-3M19%2010v2a7%207%200%200%201-14%200v-2M12%2019v3%27/%3E%3C/svg%3E");--i-flame:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M8.5%2014.5A2.5%202.5%200%200%200%2011%2012c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05%202-6%20.5%202.5%202%204.9%204%206.5%202%201.6%203%203.5%203%205.5a7%207%200%201%201-14%200c0-1.15.43-2.29%201-3a2.5%202.5%200%200%200%202.5%202.5%27/%3E%3C/svg%3E");--i-sun:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%208a4%204%200%201%200%200%208%204%204%200%200%200%200-8M12%202v2M12%2020v2M4.93%204.93l1.41%201.41M17.66%2017.66l1.41%201.41M2%2012h2M20%2012h2M6.34%2017.66l-1.41%201.41M19.07%204.93l-1.41%201.41%27/%3E%3C/svg%3E");--i-food:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%202v7c0%201.1.9%202%202%202h4a2%202%200%200%200%202-2V2M7%202v20M21%2015V2a5%205%200%200%200-5%205v6c0%201.1.9%202%202%202h3Zm0%200v7%27/%3E%3C/svg%3E");--i-screen:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%203h16a2%202%200%200%201%202%202v10a2%202%200%200%201-2%202H4a2%202%200%200%201-2-2V5a2%202%200%200%201%202-2M8%2021h8M12%2017v4%27/%3E%3C/svg%3E");}
 .ico-area{--i:var(--i-area)}.ico-users{--i:var(--i-users)}.ico-music{--i:var(--i-music)}.ico-mic{--i:var(--i-mic)}.ico-flame{--i:var(--i-flame)}.ico-sun{--i:var(--i-sun)}.ico-food{--i:var(--i-food)}.ico-screen{--i:var(--i-screen)}.ico-cal{--i:var(--i-cal)}.ico-help{--i:var(--i-help)}.ico-check{--i:var(--i-check)}
 .page ul.tiles{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
-.page ul.tiles li{display:grid;gap:var(--s3);align-content:start;justify-items:center;text-align:center;padding:var(--s4) var(--s3);background:#eef2ef;border-radius:4px;font:1rem/1.5 var(--type)}
+.page ul.tiles li{display:grid;gap:var(--s3);align-content:start;justify-items:center;text-align:center;padding:var(--s4) var(--s3);background:var(--mist1);border-radius:4px;font:1rem/1.5 var(--type)}
 .tiles .ico{width:32px;height:32px;color:var(--deepgreen)}
 .tiles li:last-child:nth-child(odd){grid-column:1/-1}
 :root{--i-pause:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M7%204h3v16H7zM14%204h3v16h-3z%27/%3E%3C/svg%3E");--i-play:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M6%203l14%209-14%209z%27/%3E%3C/svg%3E")}
@@ -367,46 +367,51 @@ details.q[open] summary::after{transform:rotate(180deg)}
 .card h1{text-wrap:balance}
 @media (max-width:640px){.card{width:calc(100% - 24px);padding:var(--s6) var(--s5)}}
 /* vormi vastuse ikoon tumedal taustal */
-.plan .answer p::before,.plan .answer p.yes::before,.plan .answer p.no::before,.plan .answer p.ask::before{color:#fff;background-color:#fff}
+.plan .answer p::before,.plan .answer p.yes::before,.plan .answer p.no::before,.plan .answer p.ask::before{color:var(--white);background-color:var(--white)}
 /* pakkumiste kaardid: tumeroheline, ikoonidega kava */
 :root{--i-glass:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M8%2022h8M12%2011v11M19%203l-7%208-7-8Z%27/%3E%3C/svg%3E");--i-coffee:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M10%202v2M14%202v2M6%202v2M16%208a1%201%200%200%201%201%201v8a4%204%200%200%201-4%204H7a4%204%200%200%201-4-4V9a1%201%200%200%201%201-1h14a4%204%200%201%201%200%208h-1%27/%3E%3C/svg%3E");--i-tool:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M14.7%206.3a1%201%200%200%200%200%201.4l1.6%201.6a1%201%200%200%200%201.4%200l3.77-3.77a6%206%200%200%201-7.94%207.94l-6.91%206.91a2.12%202.12%200%200%201-3-3l6.91-6.91a6%206%200%200%201%207.94-7.94z%27/%3E%3C/svg%3E");--i-heart:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M19%2014c1.49-1.46%203-3.21%203-5.5A5.5%205.5%200%200%200%2016.5%203c-1.76%200-3%20.5-4.5%202-1.5-1.5-2.74-2-4.5-2A5.5%205.5%200%200%200%202%208.5c0%202.3%201.5%204.05%203%205.5l7%207Z%27/%3E%3C/svg%3E");--i-chat:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M7.9%2020A9%209%200%201%200%204%2016.1L2%2022Z%27/%3E%3C/svg%3E");}
 .ico-glass{--i:var(--i-glass)}.ico-coffee{--i:var(--i-coffee)}.ico-tool{--i:var(--i-tool)}.ico-heart{--i:var(--i-heart)}.ico-chat{--i:var(--i-chat)}
-.packs .cards>li{background:var(--deepgreen);border-color:var(--deepgreen);color:#fff}
-.packs .cards>li h3,.packs .cards>li p{color:#fff}
+.packs .cards>li{background:var(--deepgreen);border-color:var(--deepgreen);color:var(--white)}
+.packs .cards>li h3,.packs .cards>li p{color:var(--white)}
 .packs .cards ul.prog{list-style:none;padding:0;align-self:stretch;display:grid;gap:var(--s2);text-align:left}
 .packs .cards ul.prog li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:var(--s3);align-items:start}
 .packs .cards ul.prog li::before{content:"";width:20px;height:20px;margin-top:.15em;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
-.packs .cards .btn,.packs .cards .btn:hover{color:#fff}
-.packs .cards .btn:hover{text-decoration-color:#fff}
+.packs .cards .btn,.packs .cards .btn:hover{color:var(--white)}
+.packs .cards .btn:hover{text-decoration-color:var(--white)}
 .packs .cards .btn::after{vertical-align:middle;margin-top:-3px}
 /* valikukasti nool: sama suurus, värv ja koht mis kalendriikoonil (SVG-l pole oma mõõtu) */
 .plan select{background-size:20px 20px;background-position:right .8rem center;padding-right:44px}
 .plan input[type=date]::-webkit-calendar-picker-indicator{opacity:.9;margin:0;padding:0}
 :root{--i-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%203h14a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2V5a2%202%200%200%201%202-2M9%2011a2%202%200%201%200%200-4%202%202%200%200%200%200%204M21%2015l-3.09-3.09a2%202%200%200%200-2.82%200L6%2021%27/%3E%3C/svg%3E")}
 .ico-image{--i:var(--i-image)}
-.page .jump a[aria-pressed=true]{background:var(--deepgreen);border-color:var(--deepgreen);color:#fff}
+.page .jump a[aria-pressed=true]{background:var(--deepgreen);border-color:var(--deepgreen);color:var(--white)}
 [hidden]{display:none!important}
 /* avapildi video: sama mis praegusel saidil; foto jääb alla, kuni video mängib */
 .hero-media{position:absolute;inset:0;overflow:hidden;container-type:size}
 .hero-media>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero-media iframe{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);border:0;pointer-events:none}
-.video-toggle{position:absolute;left:var(--s4);bottom:var(--s4);z-index:2;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:4px;background:#fff;color:var(--deepgreen);cursor:pointer}
+.video-toggle{position:absolute;left:var(--s4);bottom:var(--s4);z-index:2;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:4px;background:var(--white);color:var(--deepgreen);cursor:pointer}
 @media (max-width:640px){.hero-media{position:relative;height:44svh}.video-toggle{left:auto;right:var(--s3);bottom:auto;top:var(--s3)}}
-.packs .cards .ideas{color:#fff;text-underline-offset:.3em}
+.packs .cards .ideas{color:var(--white);text-underline-offset:.3em}
 .packs ul.cards:has(>li:nth-child(4):last-child){max-width:calc(680px + var(--s4));margin-inline:auto}
+
+.skip{position:absolute;left:var(--s3);top:-100px;z-index:100;background:var(--ink);color:var(--white);padding:var(--s2) var(--s3);min-height:44px;display:inline-flex;align-items:center}
+.skip:focus{top:var(--s3)}
+main:focus{outline:none}
 </style>
 </head>
 <body>
 <header>
+  <a class="skip" href="#main">Mine põhisisu juurde</a>
   <a class="logo" href="index.html"><img src="img/Untitled-5_block.png" alt="Botik, baar ja aed" width="600" height="241"></a>
-  <nav aria-label="Peamenüü"><span><a href="siseruumid.html">Siseruumid</a><a href="aed.html">Aed</a></span><span><a href="sinu-sundmus.html">Sinu sündmus</a><a href="ettevotetele.html">Ettevõtetele</a><a href="sundmused.html">Avalikud sündmused</a></span><span><a href="galerii.html">Galerii</a><a href="lood.html">Botiku lood</a><a href="kontakt.html">Kontakt</a></span><span><a href="en.html" lang="en">EN</a></span></nav>
+  <nav aria-label="Peamenüü"><span><a href="siseruumid.html">Siseruumid</a><a href="aed.html">Aed</a></span><span><a href="sinu-sundmus.html">Sinu sündmus</a><a href="ettevotetele.html">Ettevõtetele</a><a href="sundmused.html">Avalikud sündmused</a></span><span><a href="galerii.html">Galerii</a><a href="lood.html">Botiku lood</a><a href="kontakt.html">Kontakt</a></span><span><a href="en.html" lang="en" hreflang="en" lang="en">EN</a></span></nav>
   <div class="right">
-    <details class="menu"><summary>Menüü</summary><div><section><b>Ruumid</b><a href="siseruumid.html">Siseruumid</a><a href="aed.html">Aed</a></section><section><b>Sündmused</b><a href="sinu-sundmus.html">Sinu sündmus</a><a href="ettevotetele.html">Ettevõtetele</a><a href="sundmused.html">Avalikud sündmused</a></section><section><b>Botikust</b><a href="galerii.html">Galerii</a><a href="lood.html">Botiku lood</a><a href="kontakt.html">Kontakt</a><a href="en.html" lang="en">EN</a></section></div></details>
+    <details class="menu"><summary>Menüü</summary><div><section><b>Ruumid</b><a href="siseruumid.html">Siseruumid</a><a href="aed.html">Aed</a></section><section><b>Sündmused</b><a href="sinu-sundmus.html">Sinu sündmus</a><a href="ettevotetele.html">Ettevõtetele</a><a href="sundmused.html">Avalikud sündmused</a></section><section><b>Botikust</b><a href="galerii.html">Galerii</a><a href="lood.html">Botiku lood</a><a href="kontakt.html">Kontakt</a><a href="en.html" lang="en" hreflang="en" lang="en">EN</a></section></div></details>
     <a class="btn" href="#paring">Küsi pakkumist</a>
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <section class="hero" data-video="bWBVxN-un9Q">
     <img class="drift-img" src="img/g12.jpg" alt="Õhtupäike paistab läbi Botiku aia puude" width="1600" height="1066">
     <div class="card shutter-card">
@@ -484,7 +489,7 @@ details.q[open] summary::after{transform:rotate(180deg)}
     <form class="rise" id="planner">
       <div>
         <label for="guests">Külalisi <output class="n" id="count" for="guests">50</output>
-          <input id="guests" name="guests" type="range" min="50" max="500" step="10" value="50">
+          <input id="guests" name="guests" type="range" min="15" max="500" step="5" value="50">
         </label>
         <label for="month">Kuu <select id="month" name="month"></select></label>
         <div class="answer" aria-live="polite" id="answer"></div>
@@ -537,6 +542,7 @@ function advice(n,m,kava){
   const out=[];
   if(isWinter(m)) out.push(n<=100?['yes','Talvel mahub umbes sada inimest, sinu seltskond sobib.']:['no','Talvel mahub umbes sada inimest. Suurema seltskonnaga vaata aprilli kuni novembrit või kirjuta meile.']);
   else if(n>450) out.push(['ask','Üle 450 külalise puhul lepime lahenduse koos kokku.']);
+  else if(n<50) out.push(['yes','Väiksemale seltskonnale sobivad klaasmaja, väike saal ja aed.']);
   else out.push(['yes',n>200?`${n} külalist mahub: suur saal, väike saal ja aed koos.`:`${n} külalist mahub ära.`]);
   if(kava==='seminar'&&n>200) out.push(['ask','Istudes seminariks on suures saalis kuni 200 kohta, suurema puhul räägime.']);
   if(m>=6&&m<=9) out.push(['ask','Katuseaed on sel kuul hooajal, lepime eraldi kokku.']);
