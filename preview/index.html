@@ -411,6 +411,27 @@ main:focus{outline:none}
 .ico-pin{--i:var(--i-pin)}.ico-tag{--i:var(--i-tag)}.ico-house{--i:var(--i-house)}
 .brief .glance dt{display:grid;gap:var(--s3);justify-items:start;font-size:var(--small);text-transform:none;letter-spacing:0}
 .brief .glance dt .ico{width:40px;height:40px;color:var(--deepgreen)}
+.packs .cards .size{display:inline-block;padding:.15rem .9rem;border:1px solid rgba(255,255,255,.45);border-radius:999px;font:400 var(--small)/1.6 var(--type);margin:0}
+.packs .cards ul.prog{font-size:1rem;gap:var(--s3);margin:var(--s3) 0}
+.packs .cards details.more{align-self:stretch;text-align:center;margin-top:auto}
+.packs .cards details.more summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;font-size:var(--small);list-style:none;opacity:.85}
+.packs .cards details.more summary::-webkit-details-marker{display:none}
+.packs .cards details.more[open] summary{opacity:1}
+.packs .cards details.more p{font-size:var(--small);margin:0 0 var(--s3)}
+.packs .cards details.more+.btn{margin-top:0}
+.packs ul.cards{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--m);gap:var(--s4);max-width:none!important;margin-inline:calc(var(--m)*-1)!important;padding:0 var(--m) var(--s4);scrollbar-width:none}
+.packs ul.cards::-webkit-scrollbar{display:none}
+.packs ul.cards>li{flex:0 0 min(340px,82vw);scroll-snap-align:start}
+.packs ul.cards:focus-visible{outline:2px solid var(--white);outline-offset:-4px}
+.packs .rail{display:flex;gap:var(--s3);justify-content:flex-end;margin-top:var(--s3)}
+.packs .rail button{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--white);border-radius:4px;background:transparent;color:var(--white);cursor:pointer}
+.packs .rail button:hover:not(:disabled){background:var(--white);color:var(--deepgreen)}
+.packs .rail button:disabled{opacity:.35;cursor:default}
+.brief .glance>div{padding:var(--s4) var(--s3);background:var(--mist1);border-radius:4px;justify-items:center;text-align:center}
+.brief .glance dt{justify-items:center}
+.brief .glance dt .ico{width:32px;height:32px}
+.brief .glance{gap:var(--s3)}
+.brief .glance dd strong{font-size:1.5rem}
 </style>
 </head>
 <body>
@@ -539,7 +560,7 @@ main:focus{outline:none}
   </div>
 </footer>
 
-<script src="site.js?c9c3953b"></script>
+<script src="site.js?f0fa9c77"></script>
 <script>
 document.documentElement.classList.add('js');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});

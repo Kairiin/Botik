@@ -90,4 +90,14 @@ document.querySelectorAll('ul.logos').forEach(list=>{
   stop.addEventListener('click',()=>{const p=m.classList.toggle('paused');stop.textContent=p?'Jätka liikumist':'Peata liikumine'});
   m.after(stop);
 });
+
+// Offer cards: edge-to-edge strip you swipe or step with arrows. Without JS it is still a scrolling strip.
+document.querySelectorAll('.packs ul.cards').forEach(list=>{
+  list.tabIndex=0;list.setAttribute('role','region');list.setAttribute('aria-label','Näidiskavad, kerides vasakule ja paremale');
+  const step=dir=>{const li=list.querySelector('li');const gap=parseFloat(getComputedStyle(list).columnGap)||0;list.scrollBy({left:dir*(li.offsetWidth+gap),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+  const prev=btn('Eelmised kavad','left',()=>step(-1)), next=btn('Järgmised kavad','right',()=>step(1));
+  const rail=el('div',{className:'rail'});rail.append(prev,next);list.after(rail);
+  const sync=()=>{prev.disabled=list.scrollLeft<4;next.disabled=list.scrollLeft+list.clientWidth>=list.scrollWidth-4};
+  list.addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);sync();
+});
 })();
