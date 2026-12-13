@@ -17,30 +17,30 @@ css = re.search(r'<style>(.*?)</style>', index, re.S).group(1)
 (out / 'sub.css').write_text(css.replace('url(', 'url(') + '''
 header nav a[aria-current],.menu a[aria-current]{text-decoration:underline}
 .tbl{width:100%;border-collapse:collapse;margin:var(--s4) 0}
-.tbl th{text-align:left;font-weight:700;padding:.4rem 1rem .6rem 0;color:var(--deepgreen)}
-.tbl td{padding:.7rem 1rem .7rem 0;vertical-align:top}
-.tbl tbody tr:nth-child(odd){background:rgba(0,0,0,.03)}
-@media(max-width:700px){.tbl,.tbl tbody,.tbl tr,.tbl td{display:block}.tbl thead{display:none}.tbl tr{padding:.6rem .4rem}.tbl td{padding:.1rem 0}.tbl td:first-child{font-weight:700}}
+.tbl th{text-align:left;font-weight:700;padding:var(--s2) var(--s3) var(--s2) 0;color:var(--deepgreen)}
+.tbl td{padding:var(--s2) var(--s3) var(--s2) 0;vertical-align:top}
+.tbl tbody tr:nth-child(odd){background:var(--mist1)}
+@media(max-width:700px){.tbl,.tbl tbody,.tbl tr,.tbl td{display:block}.tbl thead{display:none}.tbl tr{padding:var(--s2)}.tbl td{padding:0}.tbl td:first-child{font-weight:700}}
 blockquote{margin:var(--s4) 0;padding:0}
-blockquote p{font-size:1.15em}
-blockquote .by{margin-top:.5rem;color:var(--tint);font-size:var(--small)}
+blockquote p{font-size:var(--lead);line-height:var(--lh-lead)}
+blockquote .by{margin-top:var(--s2);color:var(--tint);font-size:var(--small)}
 
 .page{padding:0 var(--m) var(--s8)}
 .page>.hero,.page>.clients,.page>.packs,.page>.facts,.page>.story{margin-inline:calc(var(--m) * -1)}
-.page>.hero{min-height:620px;margin-bottom:var(--s7)}
+.page>.hero{min-height:624px;margin-bottom:var(--s7)}
 .page>.clients,.page>.packs{padding-inline:var(--m);margin-block:var(--s8) 0}
 .page>.plan{margin:var(--s8) calc(var(--m) * -1) 0}
-.hero .card{min-height:420px}
+.hero .card{min-height:424px}
 .facts{background:var(--green);color:var(--on);list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--s5);padding:var(--s6) var(--m);margin-block:var(--s7)}
-.facts b{display:block;font:700 var(--head)/1.1 var(--head-font)}
+.facts b{display:block;font:700 var(--head)/var(--lh-head) var(--head-font)}
 .facts span{font-family:var(--type)}
 .story{background:var(--ink);color:var(--on);padding:var(--s8) var(--m);margin-top:var(--s8);display:grid;gap:var(--s4)}
 .page .story h2{color:var(--blush);margin:0}
 .story dl{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:var(--s2) var(--s4);max-width:62ch;font-family:var(--type)}
 .story dt{color:var(--blush)}
-.page .text{font-size:var(--body);line-height:1.6}
+.page .text{font-size:var(--body);line-height:var(--lh)}
 .page .text ul{columns:2 16em}
-.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5vw;align-items:center;margin-top:var(--s8)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s7);align-items:center;margin-top:var(--s8)}
 .split h2{margin:0}
 .split>img{aspect-ratio:4/3;object-fit:cover}
 .split:nth-of-type(even)>:is(img,.gal){order:-1}
@@ -48,14 +48,14 @@ blockquote .by{margin-top:.5rem;color:var(--tint);font-size:var(--small)}
 .page h2{margin:var(--s7) 0 var(--s4);font-size:var(--head)}
 .page .cards h3,.page .steps li{font-size:var(--lead)}
 .text{max-width:62ch;display:grid;gap:var(--s4)}
-.text ul{padding-left:1.2em}
+.text ul{padding-left:var(--s4)}
 .text a,.q a{display:inline-block;padding-block:var(--s2)}
 .page .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:var(--s4);margin-top:var(--s7)}
 .shots img{aspect-ratio:3/2;object-fit:cover}
 .page details.q{max-width:62ch}
 .cta{margin-top:var(--s7)}
 .jump{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s6);font-family:var(--type)}
-.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--green);border-radius:4px;text-decoration:none}
+.jump a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border:1px solid var(--green);border-radius:var(--r);text-decoration:none}
 ''')
 stamp = lambda f: hashlib.md5((out / f).read_bytes()).hexdigest()[:8]
 ver = stamp('sub.css')
