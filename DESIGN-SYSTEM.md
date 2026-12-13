@@ -5,7 +5,7 @@ Allikas: `preview/index.html` (tokenid `:root`, lõpus plokk "8-süsteem"), `bui
 - **Vahed** `--s1..--s10`: 8, 8, 16, 24, 32, 48, 64, 96, 144, 192 px. Ühtegi muud px/em/rem/vw vahet ei kasutata.
 - **Kirjasuurused** `--small`/`--body` 16, `--lead` 24, `--head` 32 (mobiil) / 40 (≥1000px). Kaks fonti: Intro Alt (pealkirjad, nupud, nav), Anonymous Pro (tekst).
 - **Joonekõrgus** `--lh` 24, `--lh-lead` 32, `--lh-head` 40 / 48.
-- **Raadius** `--r` 8 (kaardid, nupud, väljad, pildid), `--r-pill` 999 (külaliste arvu silt), ring 50% (numbrid, hotspotid).
+- **Raadius** `--r` 8 (kaardid, nupud, väljad, pildid), ring 50% (numbrid, hotspotid).
 - **Ikoonid**: Lucide, `--ico` 24 (reas), `--ico-l` 32 (kaartidel). Üks komplekt, värv `currentColor`.
 - **Värvid** ainult tokenitest: `--white --mist1..4 --ink --tint --muted --green --deepgreen --blush --pink --pink-soft --error --black`, joon tumedal `--line-on-dark`, varjud `--shadow`, `--shadow-s`, taustakate `--scrim`.
 - **Ruudustik**: 12 veergu, vahe 24, äär `--m` 24 / 40 (≥640) / 64 (≥1000) / 96 (≥1600). Puudutusala vähemalt 48.
