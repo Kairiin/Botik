@@ -16,7 +16,7 @@ POSTS = [
   [('Mis juhtus',
     '15. veebruaril kl 14–18 täitus Botik koertest ja nende omanikest. Üks külaline kirjutas hiljem, et peol sai uusi tuttavaid ja võidu auhindu.'),
    ('Miks see sobis',
-    'Päevane, vabas tempos aeg, kus kohtuvad nii inimesed kui koerad. [Täida: mis tegevused olid, kui palju külalisi, kes korraldas.]'),
+    'Päevane, vabas tempos aeg, kus kohtuvad nii inimesed kui koerad. Programmis oli koerte harjutuste näitamine, lõbusad võistlused, parima peremehe ja koera foto valimine ning jutustamine. [Täida: kui palju külalisi, kes korraldas, mis harjutused täpselt olid.]'),
    ('Oma sündmus',
     'Kui tahad korraldada oma avaliku sündmuse (koertepäev, laat, tantsuõhtu), vaata kaarti <a href="sinu-sundmus.html">Korralda oma piletiõhtu</a>.')]),
  ('blogi-botik-paeval-ja-ohtul', 'Botik päeval ja õhtul: kaks nägu', ['3-1_Kasvuhoone2', '5-2_Aed_paev5', '6-5_Aed_ohtu'],
