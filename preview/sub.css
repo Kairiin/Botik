@@ -463,6 +463,10 @@ details.q summary::after{margin-top:0}
 .duo>div,.brief .glance>div,.page ul.tiles li{align-items:flex-start;justify-items:start;text-align:left;padding:var(--s4)}
 .brief .glance dt{justify-items:start}
 .how .steps li::before,.spot{border-radius:var(--r)}
+.packs .cards details.more{margin-top:0}
+.packs .cards .btn{margin-top:0}
+.packs .cards ul.prog{margin:0}
+.packs .cards h3{min-height:64px}
 
 header nav a[aria-current],.menu a[aria-current]{text-decoration:underline}
 .tbl{width:100%;border-collapse:collapse;margin:var(--s4) 0}
