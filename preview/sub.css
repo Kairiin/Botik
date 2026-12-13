@@ -451,6 +451,19 @@ details.q summary::after{margin-top:0}
 .menu summary .ico{display:none}
 @media (max-width:480px){.menu summary .ico{display:block}.menu summary .t{display:none}.menu summary{padding:0 var(--s2)}header .btn{padding:0 var(--s3)}}
 
+/* Üks loogika: vasakjoondus, välja arvatud hero paberikaart. Kõik kaardid: sisevahe 24, raadius 8, järjekord pilt/ikoon > pealkiri > tekst > link */
+.packs h2,.packs .note{text-align:left;margin-inline:0}
+.packs ul.cards{justify-content:flex-start}
+.packs .cards>li{align-items:flex-start;text-align:left;padding:var(--s4)}
+.packs .cards>li>.crop{align-self:stretch}
+.packs .cards .size{align-self:flex-start}
+.packs .cards details.more{align-self:flex-start;text-align:left}
+.packs .cards .btn{align-self:flex-start}
+.packs .rail{justify-content:flex-start}
+.duo>div,.brief .glance>div,.page ul.tiles li{align-items:flex-start;justify-items:start;text-align:left;padding:var(--s4)}
+.brief .glance dt{justify-items:start}
+.how .steps li::before,.spot{border-radius:var(--r)}
+
 header nav a[aria-current],.menu a[aria-current]{text-decoration:underline}
 .tbl{width:100%;border-collapse:collapse;margin:var(--s4) 0}
 .tbl th{text-align:left;font-weight:700;padding:var(--s2) var(--s3) var(--s2) 0;color:var(--deepgreen)}
