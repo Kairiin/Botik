@@ -398,16 +398,13 @@ details.q[open] summary::after{transform:rotate(180deg)}
 .skip{position:absolute;left:var(--s3);top:-100px;z-index:100;background:var(--ink);color:var(--white);padding:var(--s2) var(--s3);min-height:44px;display:inline-flex;align-items:center}
 .skip:focus{top:var(--s3)}
 main:focus{outline:none}
-:root{--i-pin:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http://www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M20%2010c0%206-8%2012-8%2012s-8-6-8-12a8%208%200%200%201%2016%200Z%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2710%27%20r%3D%273%27/%3E%3C/svg%3E");--i-tag:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http://www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12.586%202.586A2%202%200%200%200%2011.172%202H4a2%202%200%200%200-2%202v7.172a2%202%200%200%200%20.586%201.414l8.704%208.704a2.426%202.426%200%200%200%203.42%200l6.58-6.58a2.426%202.426%200%200%200%200-3.42z%27/%3E%3Ccircle%20cx%3D%277.5%27%20cy%3D%277.5%27%20r%3D%27.5%27/%3E%3C/svg%3E");--i-house:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http://www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M15%2021v-8a1%201%200%200%200-1-1h-4a1%201%200%200%200-1%201v8%27/%3E%3Cpath%20d%3D%27M3%2010a2%202%200%200%201%20.709-1.528l7-5.999a2%202%200%200%201%202.582%200l7%205.999A2%202%200%200%201%2021%2010v9a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2z%27/%3E%3C/svg%3E");}
-.ico-pin{--i:var(--i-pin)}.ico-tag{--i:var(--i-tag)}.ico-house{--i:var(--i-house)}
 .brief{grid-template-columns:minmax(0,1fr)}
 .brief h2{margin-bottom:var(--s5)}
-.brief .glance{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s3)}
-.brief .glance>div{grid-column:span 2;display:grid;align-content:start;gap:var(--s2);padding:var(--s5) var(--s4);background:var(--mist1);border-radius:4px}
+.brief .glance{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s7) var(--s5)}
+.brief .glance>div{grid-column:span 2;display:grid;align-content:start;gap:var(--s2);padding:0}
 .brief .glance>div:nth-child(n+4){grid-column:span 3}
 .brief .glance dt{display:flex;align-items:center;gap:var(--s2);color:var(--deepgreen);font-size:var(--small);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
-.brief .glance dt .ico{width:24px;height:24px;flex:none}
-.brief .glance dd strong{display:block;font:700 var(--lead)/1.2 var(--head-font);color:var(--ink);margin-bottom:var(--s2)}
+.brief .glance dd strong{display:block;font:700 var(--head)/1.1 var(--head-font);color:var(--ink);margin-bottom:var(--s2)}
 .brief .glance dd{color:var(--tint);margin:0}
 @media(max-width:1000px){.brief .glance{grid-template-columns:minmax(0,1fr);gap:var(--s3)}.brief .glance>div,.brief .glance>div:nth-child(n+4){grid-column:auto}.brief dd{margin-bottom:0}}
 </style>
@@ -439,11 +436,11 @@ main:focus{outline:none}
   <section class="brief">
     <h2 class="rise">Botik lühidalt</h2>
     <dl class="glance rise">
-      <div><dt><span class="ico ico-pin" aria-hidden="true"></span>Asukoht</dt><dd><strong>Marati 5a</strong>Põhjala tehas, Kopli, Tallinn</dd></div>
-      <div><dt><span class="ico ico-users" aria-hidden="true"></span>Mahutavus</dt><dd><strong>15–450+ külalist</strong>Klaasmajas alates 15, suure peo jaoks saal ja aed. Talvel umbes 100, seminar suures saalis kuni 200 istekohta.</dd></div>
-      <div><dt><span class="ico ico-house" aria-hidden="true"></span>Ruumid</dt><dd><strong>Saalid, aed ja klaasmaja</strong>Suur ja väike saal, sala-aed, klaasmaja, torni terrass ning katuseaed juunist septembrini.</dd></div>
-      <div><dt><span class="ico ico-cal" aria-hidden="true"></span>Sündmused</dt><dd><strong>Firmast pulmani</strong>Firmaüritused, suve- ja jõulupeod, seminarid, sünnipäevad, juubelid, pulmad ja kontserdid.</dd></div>
-      <div><dt><span class="ico ico-tag" aria-hidden="true"></span>Hind</dt><dd><strong>Eraldi pakkumine</strong>Renditasu või baari minimaalne käive.</dd></div>
+      <div><dt>Asukoht</dt><dd><strong>Marati 5a</strong>Põhjala tehas, Kopli, Tallinn</dd></div>
+      <div><dt>Mahutavus</dt><dd><strong>15–450+ külalist</strong>Klaasmajas alates 15, suure peo jaoks saal ja aed. Talvel umbes 100, seminar suures saalis kuni 200 istekohta.</dd></div>
+      <div><dt>Ruumid</dt><dd><strong>Saalid, aed ja klaasmaja</strong>Suur ja väike saal, sala-aed, klaasmaja, torni terrass ning katuseaed juunist septembrini.</dd></div>
+      <div><dt>Sündmused</dt><dd><strong>Firmast pulmani</strong>Firmaüritused, suve- ja jõulupeod, seminarid, sünnipäevad, juubelid, pulmad ja kontserdid.</dd></div>
+      <div><dt>Hind</dt><dd><strong>Eraldi pakkumine</strong>Renditasu või baari minimaalne käive.</dd></div>
     </dl>
   </section>
 
