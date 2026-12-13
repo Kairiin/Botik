@@ -268,7 +268,7 @@ page('lugu-kairiin', 'Kairiin: mida ma Botikus teen', '<div class="text"><p><str
 from posts import POSTS, DRAFT
 LINKS.update({slug: slug + '.html' for slug, *_ in POSTS})
 for slug, title, pics, lead, secs in POSTS:
-    page(slug, title, '<div class="text">' + DRAFT + f'<p>{lead}</p>' + ''.join(f'<h2>{h}</h2><p>{t}</p>' for h, t in secs) + '</div>' + gal(title, pics))
+    page(slug, title, '<div class="text">' + DRAFT + f'<p>{lead}</p>' + ''.join(f'<h2>{h}</h2>' + (t if t.startswith('<') else f'<p>{t}</p>') for h, t in secs) + '</div>' + gal(title, pics))
 
 stories = [('Firmasuvepäevad Tallinnas: kuidas korraldada päev, mida meenutatakse soojusega veel aastaid hiljem?', 'Igal sügisel', 'firmasuvepaevad-tallinnas-kuidas-korraldada-paev-mida-meenutatakse-soojusega-veel-aastaid-hiljem'),
            ('Loodus, rohelus ja rahu linnamelu keskel', 'Eestlased on', 'loodus-rohelus-ja-rahu-linnamelu-keskel'),
