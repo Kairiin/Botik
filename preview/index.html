@@ -41,7 +41,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:var(--s
 header .logo img{width:112px}
 header nav{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s2) var(--s3)}
 header nav a{text-decoration:none}
-.right{display:flex;align-items:center;gap:var(--s3)}
+.right{display:flex;align-items:center;gap:var(--s2)}
 .menu{display:none}
 .menu summary{cursor:pointer;padding:var(--s2) 0;list-style:none;text-decoration:underline}
 .menu div{position:absolute;left:0;right:0;z-index:5;background:var(--ink);color:var(--on);padding:var(--s2) var(--m) var(--s3);display:grid}
@@ -445,6 +445,19 @@ h3,h4{font-size:var(--lead);line-height:var(--lh-lead)}
 .packs .cards ul.prog li{align-items:center}
 details.q summary{align-items:center}
 details.q summary::after{margin-top:0}
+:root{--i-phone:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M22%2016.92v3a2%202%200%200%201-2.18%202%2019.79%2019.79%200%200%201-8.63-3.07%2019.5%2019.5%200%200%201-6-6%2019.79%2019.79%200%200%201-3.07-8.67A2%202%200%200%201%204.11%202h3a2%202%200%200%201%202%201.72%2012.84%2012.84%200%200%200%20.7%202.81%202%202%200%200%201-.45%202.11L8.09%209.91a16%2016%200%200%200%206%206l1.27-1.27a2%202%200%200%201%202.11-.45%2012.84%2012.84%200%200%200%202.81.7A2%202%200%200%201%2022%2016.92z%27/%3E%3C/svg%3E")}
+.ico-phone{--i:var(--i-phone)}
+.call{display:inline-flex;align-items:center;gap:var(--s2);min-height:48px;padding:0 var(--s3);color:var(--deepgreen);font:700 1rem/var(--lh) var(--head-font);text-decoration:none;border-radius:var(--r)}
+.call:hover{background:var(--mist1);color:var(--deepgreen)}
+@media (max-width:1119px){.call{padding:0;width:48px;justify-content:center}.call .t{display:none}}
+.duo>div{display:flex;flex-direction:column;align-items:center;gap:var(--s2);padding:var(--s3) var(--s3) var(--s4);background:var(--mist1);border-radius:var(--r);text-align:center}
+.duo>div img{margin-bottom:var(--s2)}
+.duo>div a{margin-top:auto;color:var(--deepgreen);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:.3em}
+.duo>div a::after{content:"";width:var(--ico);height:var(--ico);margin-left:var(--s2);background:currentColor;-webkit-mask:var(--i-right) center/contain no-repeat;mask:var(--i-right) center/contain no-repeat}
+:root{--i-menu:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%2012h16M4%206h16M4%2018h16%27/%3E%3C/svg%3E")}
+.ico-menu{--i:var(--i-menu)}
+.menu summary .ico{display:none}
+@media (max-width:480px){.menu summary .ico{display:block}.menu summary .t{display:none}.menu summary{padding:0 var(--s2)}header .btn{padding:0 var(--s3)}}
 </style>
 </head>
 <body>
@@ -453,7 +466,8 @@ details.q summary::after{margin-top:0}
   <a class="logo" href="index.html"><img src="img/Untitled-5_block.png" alt="Botik, baar ja aed" width="600" height="241"></a>
   <nav aria-label="Peamenüü"><span><a href="siseruumid.html">Siseruumid</a><a href="aed.html">Aed</a></span><span><a href="sinu-sundmus.html">Sinu sündmus</a><a href="ettevotetele.html">Ettevõtetele</a><a href="sundmused.html">Avalikud sündmused</a></span><span><a href="galerii.html">Galerii</a><a href="lood.html">Botiku lood</a><a href="kontakt.html">Kontakt</a></span><span><a href="en.html" lang="en" hreflang="en" lang="en">EN</a></span></nav>
   <div class="right">
-    <details class="menu"><summary>Menüü</summary><div><section><b>Ruumid</b><a href="siseruumid.html">Siseruumid</a><a href="aed.html">Aed</a></section><section><b>Sündmused</b><a href="sinu-sundmus.html">Sinu sündmus</a><a href="ettevotetele.html">Ettevõtetele</a><a href="sundmused.html">Avalikud sündmused</a></section><section><b>Botikust</b><a href="galerii.html">Galerii</a><a href="lood.html">Botiku lood</a><a href="kontakt.html">Kontakt</a><a href="en.html" lang="en" hreflang="en" lang="en">EN</a></section></div></details>
+    <details class="menu"><summary aria-label="Menüü"><span class="ico ico-menu" aria-hidden="true"></span><span class="t">Menüü</span></summary><div><section><b>Ruumid</b><a href="siseruumid.html">Siseruumid</a><a href="aed.html">Aed</a></section><section><b>Sündmused</b><a href="sinu-sundmus.html">Sinu sündmus</a><a href="ettevotetele.html">Ettevõtetele</a><a href="sundmused.html">Avalikud sündmused</a></section><section><b>Botikust</b><a href="galerii.html">Galerii</a><a href="lood.html">Botiku lood</a><a href="kontakt.html">Kontakt</a><a href="en.html" lang="en" hreflang="en" lang="en">EN</a></section></div></details>
+    <a class="call" href="tel:+37259089283" aria-label="Helista +372 5908 9283"><span class="ico ico-phone" aria-hidden="true"></span><span class="t">Helista</span></a>
     <a class="btn" href="#paring">Küsi pakkumist</a>
   </div>
 </header>
