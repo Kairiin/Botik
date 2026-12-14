@@ -128,8 +128,10 @@ SEASON = ('<h2>Ruumid ja hooajad</h2><table class="tbl"><thead><tr><th scope="co
 GOOD2 = ('<h2>Hea teada</h2>' + tiles([('check', 'ratastooliga pääseb ligi'), ('check', 'koerad on lubatud'), ('cal', 'pidu kuni kella 2-ni, erikokkuleppel kauem'),
          ('food', 'toit: Kopli Köök üle ukse, suvel aiaköök või kokkuleppel oma toitlustaja'), ('mic', 'saal, tehnika ja baar ühes kohas'),
          ('help', 'vaatama tulemiseks kirjuta või helista, lepime aja kokku')]))
-QUOTE = ('<h2>Mida kliendid ütlevad</h2><blockquote><p>„Õhtuleht Kirjastuse suvepäev sujus tänu professionaalsele ja vastutulelikule korraldustiimile väga ladusalt.“</p>'
-         '<p class="by">Õhtuleht Kirjastus</p></blockquote>')
+QUOTE = ('<h2>Mida kliendid ütlevad</h2>'
+         '<blockquote><p>„Botik on justkui roheline oaas, kuhu argisest saginast ja linnamürast peitu minna. Ühtlasi on Botikus super heatujuline ja abivalmis tiim, kes oma „kõike saab“ suhtumisega loob igal sammul tunde, et oled seal oodatud.“</p><p class="by">Pipedrive</p></blockquote>'
+         '<blockquote><p>„Botik oli meie meeleolukale suvepeole suurepärane toimumispaik – hubane ja ruumikas. Ei oskaks soovida paremat kohta, mis sobiks nii hästi loovuse ja sõpruse tähistamiseks!“</p><p class="by">Wedia</p></blockquote>'
+         '<blockquote><p>„Õhtuleht Kirjastuse suvepäev sujus tänu professionaalsele ja vastutulelikule korraldustiimile väga ladusalt. Tanel ja Juula Botikust mõtlevad kaasa ja leiavad just sinu ettevõttele kõige sobilikuma variandi, et päev oleks meeleolukas ja põnevate tegevustega sisustatud.“</p><p class="by">Õhtuleht Kirjastus</p></blockquote>')
 EXTRA = {'sinu-sundmus': '<div class="text">' + SEASON + GOOD2 + '</div>', 'ettevotetele': '<div class="text">' + QUOTE + SEASON + GOOD2 + '</div>'}
 
 def page(slug, title, body, form=False):
