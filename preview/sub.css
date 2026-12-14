@@ -1,7 +1,7 @@
 
 @font-face{font-family:"Intro Alt";src:url(fonts/intro-Regular.otf);font-weight:400;font-display:swap}
 @font-face{font-family:"Intro Alt";src:url(fonts/intro-Bold.otf);font-weight:700;font-display:swap}
-:root{--white:#fff;--mist1:#eef2ef;--mist2:#e1e7e3;--mist3:#d5ddd8;--mist4:#cfd9d3;--pink:#a8505a;--pink-soft:#f6e3e3;--error:#8c2f2f;--black:#111;--r:8px;--line-on-dark:rgba(255,255,255,.5);--scrim:var(--scrim);--shadow:0 16px 32px rgba(42,49,45,.12);--shadow-s:0 0 16px rgba(42,49,45,.08);--ico:24px;--ico-l:32px;--lh:24px;--lh-lead:32px;--lh-head:40px;
+:root{--white:#fff;--mist1:#eef2ef;--mist2:#e1e7e3;--mist3:#d5ddd8;--mist4:#cfd9d3;--pink:#a8505a;--pink-soft:#f6e3e3;--error:#8c2f2f;--black:#111;--r:4px;--line-on-dark:rgba(255,255,255,.5);--scrim:var(--scrim);--shadow:0 16px 32px rgba(42,49,45,.12);--shadow-s:0 0 16px rgba(42,49,45,.08);--ico:24px;--ico-l:32px;--lh:24px;--lh-lead:32px;--lh-head:40px;
   --bg:#efefef;--ink:#2a312d;--tint:#454545;--muted:#676767;--green:#507261;--deepgreen:#3a5547;--blush:#efcfcf;--on:#efefef;
   --head-font:"Intro Alt",sans-serif;--type:"Anonymous Pro",ui-monospace,monospace;--text:Nunito,system-ui,sans-serif;
   --small:1rem;--body:1rem;--lead:1.5rem;--head:2rem;
