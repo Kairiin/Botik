@@ -20,6 +20,13 @@ header nav a[aria-current],.menu a[aria-current]{text-decoration:underline}
 .tbl th{text-align:left;font-weight:700;padding:var(--s2) var(--s3) var(--s2) 0;color:var(--deepgreen)}
 .tbl td{padding:var(--s2) var(--s3) var(--s2) 0;vertical-align:top}
 .tbl tbody tr:nth-child(odd){background:var(--mist1)}
+.text:has(>.tbl){max-width:none}
+.text:has(>.tbl)>:not(.tbl){max-width:66ch}
+.tbl th,.tbl td{padding-right:var(--s5)}
+.tbl th:first-child,.tbl td:first-child{padding-left:var(--s3)}
+.shots a{display:block}
+.page .how.block,.page .packs,.page .clients{padding-inline:0}
+.docs{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s4)}
 @media(max-width:700px){.tbl,.tbl tbody,.tbl tr,.tbl td{display:block}.tbl thead{display:none}.tbl tr{padding:var(--s2)}.tbl td{padding:0}.tbl td:first-child{font-weight:700}}
 blockquote{margin:var(--s4) 0;padding:0}
 blockquote p{font-size:var(--lead);line-height:var(--lh-lead)}
@@ -70,7 +77,13 @@ def texts(slug, tags=('p', 'h3', 'h4', 'li', 'h2')):
     return [(t, v) for t, v in data[slug][1:] if t in tags]  # [0] is the browser title
 def paras(items):
     return ''.join(f'<p>{e(v)}</p>' for v in items)
+CAT = 'https://media.voog.com/0000/0046/7833/files/BOTIK%20KATALOOG.pdf'
 def photos(slug):
+    if slug == 'sinu-sundmus':  # plaan ja kollaaž on katalooogi lehed: klõps avab kataloogi
+        alts = ['Botiku skeem: baar, klaasmaja, katuseaed, aiatorn, saalid', 'Botiku kataloogi kollaaž: katuseaed, klaasmaja, pop-up aiaköök']
+        imgs = [u for t, u in data[slug] if t == 'img']
+        return ('<div class="shots">' + ''.join(f'<div><a href="{CAT}" target="_blank" rel="noopener" aria-label="Ava Botiku kataloog (PDF)"><img src="https:{u}" alt="{a}" loading="lazy"></a></div>' for u, a in zip(imgs, alts)) + '</div>'
+                '<p class="docs"><a class="btn" href="' + CAT + '" target="_blank" rel="noopener">Ava kataloog (PDF, 26 MB)</a> <a class="btn" href="' + CAT + '" download="BOTIK KATALOOG.pdf">Laadi alla</a></p>')
     return '<div class="shots">' + ''.join(f'<div><img src="https:{u}" alt="Foto Botikust" loading="lazy"></div>'
                                            for t, u in data[slug] if t == 'img') + '</div>'
 def ul(items):
