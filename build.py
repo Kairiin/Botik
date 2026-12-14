@@ -308,7 +308,7 @@ EN = ('<div class="text" lang="en"><p><strong>Botik is a hidden garden bar and e
  '<blockquote><p>“Our garden, rooms and team are designed to let events unfold naturally, without excessive staging or forced formats. You simply show up. The rest comes to life with us.”</p><p class="by">Botik</p></blockquote>'
  '<h2>Come and see</h2><p>Write or call and we will agree a time when you can visit.</p>'
  '<p>Juula<br><a href="tel:+37259089283">+372 5908 9283</a><br><a href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a><br>Marati 5a, 11712 Tallinn. Trams 1 and 2, buses 32 and 72.</p>'
- '<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Marati+5a+Tallinn">Open the map</a> · <a href="index.html">Eesti keeles</a></p></div>')
+ '<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Marati+5a+Tallinn">Open map</a> · <a href="index.html">Eesti keeles (Estonian)</a></p></div>')
 page('en', 'Botik: garden bar and event venue in Tallinn', EN)
 
 # self-check: every card's button has a matching option in the enquiry form

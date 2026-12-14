@@ -477,6 +477,13 @@ details.q summary::after{margin-top:0}
 .packs .cards h3{min-height:64px}
 .packs h2{margin-bottom:var(--s3)}
 .packs .note{margin:0 0 var(--s5)}
+/* puhastus: hero video ilma YouTube'i äärteta, vahed 64, ilma navigatsiooni joonteta */
+.hero-media iframe{width:max(125cqw,222.2cqh);height:max(125cqh,70.3cqw)}
+@media (max-width:640px){.hero>img{height:56svh}}
+.brief,.discover,.paths,.public,.clients,.winter,.plan,.packs,.how.block,.plan.block,.born.block,.faq.block{padding-block:var(--s7)}
+header nav>span{border-left:0}
+.menu div b{border-bottom:0}
+.plan input:user-invalid,.plan select:user-invalid,.plan textarea:user-invalid{outline:2px solid var(--error);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -568,22 +575,22 @@ details.q summary::after{margin-top:0}
     <h2 class="rise">Milline sündmus sul mõttes on?</h2>
     <form class="rise" id="planner">
       <div>
-        <label for="guests">Külalisi <output class="n" id="count" for="guests">50</output>
+        <label for="guests">Külaliste arv <output class="n" id="count" for="guests">50</output>
           <input id="guests" name="guests" type="range" min="15" max="500" step="5" value="50">
         </label>
-        <label for="month">Kuu <select id="month" name="month"></select></label>
+        <label for="month">Millal toimub <select id="month" name="month"></select></label>
         <div class="answer" aria-live="polite" id="answer"></div>
       </div>
       <div>
-        <label for="kava">Sündmus <select id="kava" name="kava"><option value="">Muu või veel otsustamata</option><option value="suvepaev">Firma suvepäev</option><option value="joulupidu">Firma jõulu- või tänupidu</option><option value="seminar">Seminar ja õhtu</option><option value="tiimipaev">Päevane tiimipäev</option><option value="naisteohtu">Naisteõhtu või väike seltskond</option>
+        <label for="kava">Sündmuse liik <select id="kava" name="kava"><option value="">Muu või veel otsustamata</option><option value="suvepaev">Firma suvepäev</option><option value="joulupidu">Firma jõulu- või tänupidu</option><option value="seminar">Seminar ja õhtu</option><option value="tiimipaev">Päevane tiimipäev</option><option value="naisteohtu">Naisteõhtu või väike seltskond</option>
 <option value="pidu">Sünnipäev tantsuga</option><option value="pulm">Pulm või tervitusõhtu</option><option value="pikklaud">Pika laua õhtu</option><option value="teema">Teemapidu</option><option value="djpidu">DJ-pidu</option><option value="yhispidu">Ühispidu sõbraga</option><option value="lopupidu">Lõpupidu</option><option value="piletiohtu">Piletiõhtu korraldajale</option></select></label>
         <div class="pair"><label for="food">Toit <select id="food" name="food"><option>Veel ei tea</option><option>Soovime partnerilt</option><option>Toome ise</option></select></label>
         <label for="date">Kuupäev, kui on teada <input id="date" name="date" type="date"></label></div>
-        <div class="pair"><label for="company">Ettevõte, kui on <input id="company" name="company" autocomplete="organization"></label>
+        <div class="pair"><label for="company">Ettevõte (kui on) <input id="company" name="company" autocomplete="organization"></label>
         <label for="phone">Telefon <input id="phone" name="phone" type="tel" autocomplete="tel"></label></div>
-        <label for="name">Nimi (kohustuslik) <input id="name" name="name" autocomplete="name" required></label>
-        <label for="email">E-post (kohustuslik) <input id="email" name="email" type="email" autocomplete="email" required></label>
-        <label for="idea">Mida plaanid? <textarea id="idea" name="idea" rows="4"></textarea></label>
+        <label for="name">Nimi <input id="name" name="name" autocomplete="name" required></label>
+        <label for="email">E-post <input id="email" name="email" type="email" autocomplete="email" required></label>
+        <label for="idea">Räägi oma plaanist <textarea id="idea" name="idea" rows="4"></textarea></label>
         <button class="btn" type="submit">Küsi pakkumist</button>
         <p class="sent" id="sent" role="status"></p>
         <p>Võid ka otse kirjutada <a id="ask" href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a> või helistada <a href="tel:+37259089283">+372 5908 9283</a>.</p>
@@ -606,7 +613,7 @@ details.q summary::after{margin-top:0}
   </div>
 </footer>
 
-<script src="site.js?f0fa9c77"></script>
+<script src="site.js?ed87509e"></script>
 <script>
 document.documentElement.classList.add('js');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
@@ -638,7 +645,7 @@ function update(){
   $('count').value=n>450?'450+':n;
   $('answer').replaceChildren(...advice(n,m,$('kava').value).map(([k,t])=>{const p=Object.assign(document.createElement('p'),{className:k,textContent:t});p.prepend(Object.assign(document.createElement('span'),{className:'sr',textContent:WORD[k]}));return p}));
   document.querySelectorAll('[data-season]').forEach(li=>{const[a,b]=li.dataset.season.split(',').map(Number);li.classList.toggle('off',m<a||m>b)});
-  $('ask').href='mailto:botik@pohjalatehas.ee?subject='+encodeURIComponent(`Hinnapäring: ${n>450?'450+':n} külalist, ${months[m-1]}`)+'&body='+encodeURIComponent(`Tere!\n\nPlaanime sündmust: ${n>450?'450+':n} külalist, kuu: ${months[m-1]}.\nSündmus: ${$('kava').selectedOptions[0].text}\nToit: ${$('food').value}\nKuupäev: ${$('date').value}\nSisu: ${$('idea').value}\n${$('name').value} ${$('company').value} ${$('phone').value}`);
+  $('ask').href='mailto:botik@pohjalatehas.ee?subject='+encodeURIComponent(`Päring: ${n>450?'450+':n} külalist, ${months[m-1]}`)+'&body='+encodeURIComponent(`Tere!\n\nPlaanime sündmust: ${n>450?'450+':n} külalist, kuu: ${months[m-1]}.\nSündmus: ${$('kava').selectedOptions[0].text}\nToit: ${$('food').value}\nKuupäev: ${$('date').value}\nSisu: ${$('idea').value}\n${$('name').value} ${$('company').value} ${$('phone').value}`);
 }
 $('date').addEventListener('input',()=>{const m=+$('date').value.slice(5,7);if(m)$('month').value=m});
 $('planner').addEventListener('input',()=>{$('sent').textContent='';update()});

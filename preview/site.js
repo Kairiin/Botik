@@ -55,11 +55,11 @@ document.querySelectorAll('.jump').forEach(bar=>{
 
 // home hero video (YouTube, muted loop). Without JS or with reduced motion the photo stays.
 document.querySelectorAll('.hero[data-video]').forEach(hero=>{
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(matchMedia('(prefers-reduced-motion: reduce), (max-width:640px)').matches)return;
   const id=hero.dataset.video, img=hero.querySelector(':scope>img'), media=el('div',{className:'hero-media'});
   img.before(media);media.append(img);
   const frame=el('iframe',{title:'Taustavideo Botikust',tabIndex:-1,allow:'autoplay; encrypted-media',
-    src:`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&rel=0&playsinline=1&enablejsapi=1`});
+    src:`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&playsinline=1&enablejsapi=1`});
   media.append(frame);
   let on=true;
   const toggle=btn('Peata video','pause',()=>{

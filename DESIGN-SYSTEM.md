@@ -10,3 +10,9 @@ Allikas: `preview/index.html` (tokenid `:root`, lõpus plokk "8-süsteem"), `bui
 - **Värvid** ainult tokenitest: `--white --mist1..4 --ink --tint --muted --green --deepgreen --blush --pink --pink-soft --error --black`, joon tumedal `--line-on-dark`, varjud `--shadow`, `--shadow-s`, taustakate `--scrim`.
 - **Ruudustik**: 12 veergu, vahe 24, äär `--m` 24 / 40 (≥640) / 64 (≥1000) / 96 (≥1600). Puudutusala vähemalt 48.
 - **Kaardid**: info-kaart (`.tiles li`, `.glance>div`): hele `--mist1`, ikoon keskel üleval, tekst all. Kava-kaart (`.packs .cards>li`): tumeroheline, pilt, 3 punkti, "Rohkem infot".
+
+## Vorm ja olekud
+
+- Väljad: 48 px kõrged, raadius `--r`; viga: 2 px `--error` kontuur (`:user-invalid`).
+- Nupud: 48 px kõrged, raadius `--r`, üks täidetud ja üks kontuurnupp.
+- Kavade karussell: kaardi laius `min(344px,82vw)`, vahe `--s4`, nooled `.rail`.
