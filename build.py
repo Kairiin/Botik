@@ -141,7 +141,15 @@ def page(slug, title, body, form=False):
     if slug in HERO:
         img, lead = HERO[slug]
         top = f'<section class="hero"><img src="img/{img}" alt=""><div class="card"><h1>{title}</h1><p>{lead}</p><a class="btn" href="index.html#paring">Küsi pakkumist</a></div></section>'
-    doc = head.replace(re.search(r'<title>.*?</title>', head).group(0), f'<title>{title} · Botik (eelvaade)</title>')
+    doc = head.replace(re.search(r'<title>.*?</title>', head).group(0), f'<title>{title if title.startswith("Botik") else title + " · Botik"}</title>')
+    desc = re.sub(r'<[^>]+>', '', HERO[slug][1]) if slug in HERO else 'Botik: aiabaar ja sündmuskoht Põhjala tehases, Koplis, Marati 5a, Tallinnas.'
+    url = 'https://botikaed.ee/' + file.removesuffix('.html')
+    doc = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', doc)
+    doc = doc.replace('<link rel="canonical" href="https://botikaed.ee/">', f'<link rel="canonical" href="{url}">')
+    doc = doc.replace('<meta property="og:url" content="https://botikaed.ee/">', f'<meta property="og:url" content="{url}">')
+    doc = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{title}">', doc)
+    doc = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{desc}">', doc)
+    doc = re.sub(r'<script type="application/ld\+json">.*?</script>\n', '', doc, flags=re.S)
     extra = EXTRA.get(slug, '')
     doc += f'<link rel="stylesheet" href="sub.css?{ver}">\n</head>\n<body>\n{h}\n<main class="page" id="main" tabindex="-1">\n{top}\n{body}{extra}\n<p class="cta"><a class="btn" href="index.html#paring">Küsi pakkumist</a></p>\n</main>\n{footer}\n{MOTION.replace("site.js", "site.js?" + stamp("site.js"))}\n</body>\n</html>\n'
     if form:  # ask on this page instead of sending the visitor to the home page
@@ -149,7 +157,11 @@ def page(slug, title, body, form=False):
         doc = doc.replace('index.html?kava=', '?kava=').replace('index.html#paring', '#paring').replace('</body>', FORM_JS + '\n</body>')
         assert 'index.html#paring' not in doc and 'id="planner"' in doc and ' rise"' not in FORM
     if slug == 'en':
-        doc = doc.replace('<html lang="et">', '<html lang="en">', 1)
+        doc = doc.replace('<html lang="et">', '<html lang="en">', 1).replace('og:locale" content="et_EE"', 'og:locale" content="en_GB"')
+        doc = re.sub(r'<nav aria-label="Peamenüü">.*?</nav>', '<nav aria-label="Main"><span><a href="index.html" lang="et" hreflang="et">Eesti keeles</a></span><span><a href="en.html" aria-current="page" lang="en" hreflang="en">EN</a></span></nav>', doc, flags=re.S)
+        doc = re.sub(r'<details class="menu">.*?</details>', '', doc, flags=re.S)
+        for a, c in [('Mine põhisisu juurde', 'Skip to content'), ('aria-label="Helista +372 5908 9283"', 'aria-label="Call +372 5908 9283"'), ('>Helista<', '>Call<'), ('>Küsi pakkumist<', '>Request a quote<'), ('aria-label="Peamenüü"', 'aria-label="Main"')]:
+            doc = doc.replace(a, c)
     (out / file).write_text(doc)
 
 # curated photos from Desktop/BOTIK "Venueplace valik", resized copies in preview/img/g
@@ -215,7 +227,7 @@ intro = next(v for v in co if v.startswith('Firmasündmuste')).replace('meiegaUn
 nature = next(v for v in co if v.startswith('Botik on ootamatu'))
 rooms = next(v for v in co if v.startswith('Meile ei meeldi raamid'))
 page('ettevotetele', 'Ettevõtetele', block('clients') + '<div class="text">' + paras([intro]) + '</div>'
-     + block('packs', ['suvepaev', 'joulupidu', 'seminar', 'tiimipaev', 'klient'])
+     + block('packs', ['suvepaev', 'joulupidu', 'seminar', 'koolitus', 'tiimipaev', 'klient'])
      + split('g12.jpg', 'Õhtupäike aias', 'Ruumid ja korraldusabi', paras([rooms]) + tiles([('food', 'toit partnerilt (näiteks Kopli Köök) või ise kaasa'), ('mic', 'helisüsteem, mikrofon, projektor'), ('check', 'meisterdamise töötuba vanadest kummikutest')])
              + '<p><a href="https://media.voog.com/0000/0046/7833/files/Botik%20Booklet%20Web.pdf">Ava booklet (PDF)</a></p><p><a href="sinu-sundmus.html">Korduma kippuvad küsimused</a></p>')
      + block('how'), form=True)  # client story goes here once a client has agreed
@@ -333,9 +345,9 @@ assert not missing, missing
 # self-check: every local link and anchor resolves, no menu link still points at the live pages
 for f in ['index.html', *LINKS.values()]:
     s = (out / f).read_text()
-    for href in re.findall(r'href="([^"]+)"', s):
+    for href in re.findall(r'(?<!rel="canonical" )href="([^"]+)"', s):
         if href.startswith(('http', 'mailto', 'tel')):
-            assert href.rsplit('botikaed.ee/', 1)[-1] not in LINKS or f == 'en.html', (f, href)
+            assert href.rsplit('botikaed.ee/', 1)[-1] not in LINKS or f == 'en.html' or href == 'https://botikaed.ee/' + f.removesuffix('.html'), (f, href)
             continue
         file, _, anchor = href.partition('#')
         file = file.partition('?')[0]
