@@ -187,7 +187,7 @@ items = [f'<details class="q"><summary>{e(v)}</summary><p>{e(qa[i + 1][1])}</p><
 GROUPS = [('Sündmused ja mahutavus', range(0, 6)), ('Ruumid', [6, 7, 8, 9, 14]), ('Toit, joogid ja tehnika', [10, 11, 12, 13, 17, 18, 19, 20, 21]), ('Hind, broneerimine ja asukoht', [15, 16, 22, 23, 24, 25])]
 assert sorted(i for _, g in GROUPS for i in g) == list(range(len(items))), len(items)
 faq = ''.join(f'<h2>{n}</h2>' + ''.join(items[i] for i in g) for n, g in GROUPS)
-page('sinu-sundmus', 'Sinu sündmus', split('g15.jpg', 'Seltskond laua ümber', 'Sinu inimesed, sinu õhtu', paras(['Sünnipäevad, juubelid, pulmad ja muud erapeod. Üldjuhul on kogu Botik privaatselt sinu päralt.'])) + block('packs', ['naisteohtu', 'pidu', 'pulm', 'pikklaud', 'teema', 'djpidu', 'yhispidu', 'lopupidu', 'piletiohtu']) + '<div class="text">'
+page('sinu-sundmus', 'Sinu sündmus', split('g15.jpg', 'Seltskond laua ümber', 'Sinu inimesed, sinu õhtu', paras(['Sünnipäevad, juubelid, pulmad ja muud erapeod. Üldjuhul on kogu Botik privaatselt sinu päralt.'])) + block('packs', ['naisteohtu', 'pidu', 'juubel', 'noored', 'yllatus', 'pere', 'pulm', 'pikklaud', 'teema', 'djpidu', 'yhispidu', 'lopupidu', 'piletiohtu']) + '<div class="text">'
      + paras(['Pakume unikaalset ja inspireerivat keskkonda mistahes sündmuse korraldamiseks. Botikus on 7 aasta jooksul toimunud üle 1000 sündmuse.',
               'Aega saab veeta nii siseruumides kui ka privaatses aias. Baar on avatud ning koos partneri Kopli Köögiga pakume värsket kõhutäidet.',
               'Mahume vastu võtma 15–450+ külalist: väiksem seltskond klaasmajja, suurem saali ja aeda.'])
@@ -200,7 +200,7 @@ intro = next(v for v in co if v.startswith('Firmasündmuste')).replace('meiegaUn
 nature = next(v for v in co if v.startswith('Botik on ootamatu'))
 rooms = next(v for v in co if v.startswith('Meile ei meeldi raamid'))
 page('ettevotetele', 'Ettevõtetele', block('clients') + '<div class="text">' + paras([intro]) + '</div>'
-     + block('packs', ['suvepaev', 'joulupidu', 'seminar', 'tiimipaev'])
+     + block('packs', ['suvepaev', 'joulupidu', 'seminar', 'tiimipaev', 'klient'])
      + split('g12.jpg', 'Õhtupäike aias', 'Ruumid ja korraldusabi', paras([rooms]) + tiles([('food', 'toit partnerilt (näiteks Kopli Köök) või ise kaasa'), ('mic', 'helisüsteem, mikrofon, projektor'), ('check', 'meisterdamise töötuba vanadest kummikutest')])
              + '<p><a href="https://media.voog.com/0000/0046/7833/files/Botik%20Booklet%20Web.pdf">Ava booklet (PDF)</a></p><p><a href="sinu-sundmus.html">Korduma kippuvad küsimused</a></p>')
      + block('how'), form=True)  # client story goes here once a client has agreed
