@@ -38,7 +38,7 @@ blockquote .by{margin-top:var(--s2);color:var(--tint);font-size:var(--small)}
 .page>.clients,.page>.packs{padding-inline:var(--m);margin-block:var(--s8) 0}
 .page>.plan{margin:var(--s8) calc(var(--m) * -1) 0}
 .hero .card{min-height:424px}
-.facts{background:var(--green);color:var(--on);list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--s5);padding:var(--s6) var(--m);margin-block:var(--s7)}
+.facts{background:var(--green);color:var(--on);list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:var(--s5);padding:var(--s6) var(--m);margin-block:var(--s7)}
 .facts b{display:block;font:700 var(--head)/var(--lh-head) var(--head-font)}
 .facts span{font-family:var(--type)}
 .story{background:var(--ink);color:var(--on);padding:var(--s8) var(--m);margin-top:var(--s8);display:grid;gap:var(--s4)}
@@ -48,6 +48,10 @@ blockquote .by{margin-top:var(--s2);color:var(--tint);font-size:var(--small)}
 .page .text{font-size:var(--body);line-height:var(--lh)}
 .page .text ul{columns:2 16em}
 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s7);align-items:center;margin-top:var(--s8)}
+.page .split .text{gap:var(--s3)}.page .split .text h2{margin:0}
+@media (max-width:400px){header{gap:var(--s2);padding-inline:var(--s3)}header>a:first-child img{width:96px;height:auto}header .btn{padding:0 var(--s2)}.right{gap:0}}
+@media (max-width:340px){header a[href^="tel"]{display:none}}
+html,body{overflow-x:clip}
 .split h2{margin:0}
 .split>img{aspect-ratio:4/3;object-fit:cover}
 .split:nth-of-type(even)>:is(img,.gal){order:-1}
