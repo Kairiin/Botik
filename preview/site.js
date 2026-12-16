@@ -125,3 +125,8 @@ document.querySelectorAll('.quick-form').forEach(f=>f.addEventListener('submit',
  location.href='mailto:botik@pohjalatehas.ee?subject='+encodeURIComponent('Sõnum Botiku kodulehelt')+'&body='+encodeURIComponent(`Tere!\n\n${v('msg')}\n\nNimi: ${v('name')}\nKontakt: ${v('contact')}`);
  st.textContent='Avasime sinu e-posti programmi. Vajuta seal "Saada".'}));
 })();
+
+// Kaart laaditakse alles klõpsul
+document.querySelectorAll('[data-gmap]').forEach(g=>g.querySelector('button').addEventListener('click',()=>{
+ const f=document.createElement('iframe');f.src=g.dataset.gmap;f.title='Botiku asukoht kaardil: Marati 5a, Tallinn';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';
+ g.replaceChildren(f);g.classList.add('on')}));

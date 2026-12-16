@@ -146,7 +146,7 @@ SEO = {
  'seminariruum': dict(title='Seminariruum ja koolituspaik Tallinnas | Botik', h1='Seminariruum ja koolituspaik Tallinnas', desc='Seminar, koolitus ja töötuba Botikus Koplis: projektor, heli, soe saal aastaringselt, toit Kopli Köögist. Päevast võib saada õhtu.'),
  'kogukond': dict(title='Kogukonnabaar ja ruum väikestele loojatele | Botik', h1='Botik ja kogukond', desc='Botik on Kopli kogukonnabaar: ruum alustavatele loojatele, naabritele ning kõigile, kes tahavad pidada sünnipäeva, firmapidu või tiimipäeva.'),
  'toimumas': dict(title='Sündmused Koplis: kontserdid, komöödia, mälumäng | Botik', h1='Avalikud sündmused', desc='Botiku avalik kava: kontserdid, stand-up, mälumäng, tantsuõhtud ja laadad Põhjala tehases Koplis, Tallinnas.'),
- 'kontakt': dict(title='Kontakt ja asukoht: Marati 5a, Kopli, Tallinn | Botik', h1='Kontakt', desc='Botik, Marati 5a, Põhjala tehas, Kopli, Tallinn. Telefon +372 5908 9283, botik@pohjalatehas.ee. Trammid 1 ja 2, bussid 32 ja 72.'),
+ 'kontakt': dict(title='Kontakt ja asukoht: Marati 5a, Kopli, Tallinn | Botik', h1='Kontakt', desc='Botik, Marati 5a, Põhjala tehas, Kopli, Tallinn. Telefon +372 5908 9283, botik@pohjalatehas.ee. Trammid 1, 2 ja 6, bussid 32 ja 72.'),
  'galerii': dict(title='Galerii: Botiku aed, saalid ja õhtud | Botik', h1='Galerii', desc='Pildid Botiku aiast, saalidest ja sündmustest Põhjala tehases Koplis.'),
  'blogi': dict(title='Botiku lood ja teemapeo ideed | Botik', h1='Botiku lood', desc='Lood ja teemapeo ideed Botikust: inimesed, aed ja nõu sündmuse planeerimiseks.'),
 }
@@ -157,7 +157,8 @@ FAQS = {
   ('Kas ruum on talvel soe?', 'Jah. Väike saal on soe aastaringselt ja klaasmajas on kamin. Talvel mahub Botikusse kokku umbes sada inimest.'),
   ('Kuidas toitlustus käib?', 'Toidu pakub meie partner Kopli Köök üle ukse, suvel aiaköök või sinu oma toitlustaja kokkuleppel.'),
   ('Kas päevase seminari järel saab õhtu jätkata?', 'Jah. Sama koht sobib päevaks ja õhtuks, pidu võib kesta kella kaheni ja kokkuleppel kauem.'),
-  ('Kuidas Botikusse jõuab?', 'Aadress on Marati 5a, Põhjala tehas, Kopli, Tallinn. Kohale viivad trammid 1 ja 2 ning bussid 32 ja 72.'),
+  ('Kuhu saab parkida?', 'Parkida saab tasuta Botikust mere poole.'),
+  ('Kuidas Botikusse jõuab?', 'Aadress on Marati 5a, Põhjala tehas, Kopli, Tallinn. Kohale viivad trammid 1, 2 ja 6 ning bussid 32 ja 72.'),
  ],
  'ettevotetele': [
   ('Mida ettevõtted Botikus korraldavad?', 'Päevakoolitusi ja seminare, tiimipäevi, suvepäevi, firmaõhtuid ja jõulupidusid. Botikus on 7 aasta jooksul toimunud üle 1000 sündmuse.'),
@@ -383,11 +384,22 @@ for (title, start, slug), pics in zip(stories, STORY_PICS):
 body += split(gal('Botik kogukonnas', ['6-3_kontsert9']), '', 'Botik ja kogukond', '<p>Ruum väikestele loojatele, alustajatele ja naabritele.</p><p><a href="kogukond.html">Loe lähemalt</a></p>')
 page('blogi', 'Botiku lood', body)
 
+PARK = ('<figure class="park"><svg viewBox="0 0 640 200" role="img" aria-label="Skeem: Botik, selle ja mere vahel tasuta parkimine">'
+        '<rect x="16" y="64" width="144" height="72" rx="4" fill="var(--green)"/><text x="88" y="107" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">Botik</text>'
+        '<rect x="224" y="64" width="192" height="72" rx="4" fill="var(--mist2)"/><circle cx="268" cy="100" r="20" fill="var(--deepgreen)"/><text x="268" y="108" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">P</text><text x="296" y="94" fill="var(--ink)" font-size="16">Tasuta</text><text x="296" y="116" fill="var(--ink)" font-size="16">parkimine</text>'
+        '<path d="M176 100h32m-10-8 10 8-10 8M432 100h32m-10-8 10 8-10 8" fill="none" stroke="var(--green)" stroke-width="2"/>'
+        '<rect x="480" y="64" width="144" height="72" rx="4" fill="var(--mist3)"/><path d="M496 92q12-10 24 0t24 0 24 0 24 0 24 0M496 116q12-10 24 0t24 0 24 0 24 0 24 0" fill="none" stroke="var(--deepgreen)" stroke-width="2"/><text x="552" y="164" text-anchor="middle" fill="var(--ink)" font-size="16">Meri</text>'
+        '</svg><figcaption>Skeem, mitte täpne kaart: Botikust mere poole saab tasuta parkida.</figcaption></figure>')
+WHERE = ('<section class="where"><h2>Kuidas Botikusse jõuab</h2><div class="where-grid"><div class="route"><ul>'
+         '<li><strong>Tramm</strong> 1, 2 ja 6</li><li><strong>Buss</strong> 32 ja 72</li><li><strong>Parkimine</strong> tasuta Botikust mere poole</li><li><strong>Aadress</strong> Marati 5a, Põhjala tehas, Kopli, Tallinn</li></ul>'
+         '<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Marati+5a+Tallinn">Ava kaardil</a></p></div>'
+         '<div class="gmap" data-gmap="https://www.google.com/maps?q=Marati+5a,+Tallinn&amp;output=embed"><p>Kaardi laadimisel kasutame Google Mapsi, mis võib seada küpsiseid. Vt <a href="privaatsus.html#kupsised">privaatsustingimusi</a>.</p><button type="button" class="btn">Näita kaarti</button></div></div>'
+         + PARK + '</section>\n')
+
 page('kontakt', 'Kontakt', '<div class="text"><p>Mõni küsimus jäi õhku? Võta meiega ühendust.</p>'
      '<p>Juula<br><a href="tel:+37259089283">+372 5908 9283</a><br><a href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a></p>'
      '<p>Botik ja aed OÜ, reg 14717492<br>Marati 5a, 11712 Tallinn</p>'
-     '<p>Trammid 1 ja 2, bussid 32 ja 72.</p><p>Tahad ruume enne näha? Kirjuta või helista, siis lepime kokku aja, millal saad tulla.</p>'
-     '<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Marati+5a+Tallinn">Ava kaardil</a></p></div>' + photos('kontakt') + QUICK)
+     '<p>Tahad ruume enne näha? Kirjuta või helista, siis lepime kokku aja, millal saad tulla.</p></div>' + WHERE + photos('kontakt') + QUICK)
 
 page('privaatsus', 'Privaatsustingimused', '<div class="text"><p>Kehtivad alates 10. novembrist 2026. Siin on kirjas, milliseid andmeid Botik sinu kohta kogub, milleks neid kasutame ja millised on sinu õigused.</p>'
  '<h2>Kes andmeid töötleb</h2><p>Botik ja Aed OÜ (registrikood 14717492)<br>Registriaadress: Ketta tn 2, Tallinn<br>Botiku asukoht: Marati 5a, Tallinn (Põhjala tehas)<br>E-post: <a href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a></p>'
@@ -427,7 +439,7 @@ EN = ('<div class="text" lang="en"><p><strong>Botik is a hidden garden bar and e
  '<li>DJ nights, concerts, stand-up and ticketed shows by outside organisers</li></ul>'
  '<blockquote><p>“Our garden, rooms and team are designed to let events unfold naturally, without excessive staging or forced formats. You simply show up. The rest comes to life with us.”</p><p class="by">Botik</p></blockquote>'
  '<h2>Come and see</h2><p>Write or call and we will agree a time when you can visit.</p>'
- '<p>Juula<br><a href="tel:+37259089283">+372 5908 9283</a><br><a href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a><br>Marati 5a, 11712 Tallinn. Trams 1 and 2, buses 32 and 72.</p>'
+ '<p>Juula<br><a href="tel:+37259089283">+372 5908 9283</a><br><a href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a><br>Marati 5a, 11712 Tallinn. Trams 1, 2 and 6, buses 32 and 72.</p>'
  '<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Marati+5a+Tallinn">Open map</a> · <a href="index.html">Eesti keeles (Estonian)</a></p></div>')
 page('en', 'Botik: garden bar and event venue in Tallinn', EN)
 
@@ -457,7 +469,7 @@ pages = ['https://botikaed.ee/'] + ['https://botikaed.ee/' + f.removesuffix('.ht
 - [Kontakt](https://botikaed.ee/kontakt)
 
 ## Faktid
-- Aadress: Marati 5a, 11712 Tallinn (Põhjala tehas, Kopli). Trammid 1 ja 2, bussid 32 ja 72.
+- Aadress: Marati 5a, 11712 Tallinn (Põhjala tehas, Kopli). Trammid 1, 2 ja 6, bussid 32 ja 72. Tasuta parkimine Botikust mere poole. Tasuta parkimine Botikust mere poole.
 - Telefon +372 5908 9283, e-post botik@pohjalatehas.ee.
 - Ruumid: suur saal 200 m², väike saal 45 m², torni terrass 20 m², aia klaasmaja 20 m², katuseaed 200 m².
 - Mahutavus: 15–450+ külalist, talvel umbes 100. Seminariks suures saalis kuni 200 istekohta.

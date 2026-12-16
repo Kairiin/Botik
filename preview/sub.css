@@ -496,6 +496,17 @@ footer .linkbtn:hover{color:var(--blush)}
 @media(max-width:560px){.cc{left:0;right:0;bottom:0;max-width:none;border-radius:var(--r) var(--r) 0 0}}
 .flexi ul{list-style:none;display:grid;gap:var(--s3);max-width:66ch;padding:0}
 .flexi ul li{padding:0}
+.where{margin-top:var(--s7)}
+.where-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5);align-items:start}
+.route ul{list-style:none;display:grid;gap:var(--s3);padding:0;margin:0 0 var(--s3)}
+.gmap{background:var(--mist1);border-radius:var(--r);min-height:320px;display:grid;gap:var(--s3);align-content:center;justify-items:start;padding:var(--s4)}
+.gmap p{margin:0;font-size:var(--small)}
+.gmap iframe{width:100%;height:100%;min-height:320px;border:0;border-radius:var(--r);grid-column:1/-1}
+.gmap.on{padding:0;background:none}
+.park{margin:var(--s5) 0 0}
+.park svg{display:block;width:100%;max-width:640px;height:auto;font-family:var(--type)}
+.park figcaption{font-size:var(--small);margin-top:var(--s2)}
+@media(max-width:800px){.where-grid{grid-template-columns:minmax(0,1fr)}}
 
 header nav a[aria-current],.menu a[aria-current]{text-decoration:underline}
 .tbl{width:100%;border-collapse:collapse;margin:var(--s4) 0}
