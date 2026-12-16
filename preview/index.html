@@ -501,6 +501,12 @@ header nav>span{border-left:0}
 /* päise menüü: ühtne vahe, ilma rühmitamiseta */
 header nav{column-gap:var(--s4)}
 header nav>span{padding-inline:0;gap:var(--s4)}
+footer .flogo{display:block;width:min(100%,480px);height:auto;align-self:end;filter:brightness(0) invert(1)}
+.team{padding:var(--s7) var(--m)}.team h2{margin-bottom:var(--s5)}
+.team ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.team li{background:var(--mist1);border-radius:var(--r);padding:var(--s4);display:grid;gap:var(--s2);align-content:start}
+.comm{margin-top:var(--s7);max-width:66ch}
+@media(max-width:800px){.team ul{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -521,9 +527,9 @@ header nav>span{padding-inline:0;gap:var(--s4)}
     <div class="card shutter-card">
       <h1>Oma rütm. Oma inimesed. Botik.</h1>
       <div>
-        <p>Aiabaar ja sündmuskoht Põhjala tehases, Koplis, Marati 5a. Korralda firmapäev, koolitus, seminar, pidu või pulm: 15–450+ külalist.</p>
-        <a class="btn" href="ettevotetele.html">Firmaüritus Botikus</a>
-        <a class="firm" href="sinu-sundmus.html">Korraldad eraüritust?</a>
+        <p>Sala-aed ja kogukonnabaar Põhjala tehases, Koplis. Siin kohtuvad naabrid, alustavad loojad ja head seltskonnad. Tule kuulama, mängima ja jutustama.</p>
+        <a class="btn" href="sundmused.html">Vaata, mis toimub</a>
+        <a class="firm" href="kogukond.html">Oled looja ja otsid ruumi?</a>
       </div>
     </div>
   </section>
@@ -584,8 +590,17 @@ header nav>span{padding-inline:0;gap:var(--s4)}
     <h2 class="rise">Botik on kogukonna maja</h2>
     <div class="duo">
       <div class="rise"><img src="img/g13.jpg" alt="Rahvarohke kontsert saalis" width="1600" height="1066" loading="lazy"><h3>Ruum väikestele loojatele</h3><p>Alustavad muusikud, humoristid ja ideede autorid saavad siin lava, ruumi ja abikäe. Sina tood sisu.</p><a href="kogukond.html">Loe, kuidas alustada</a></div>
-      <div class="rise"><img src="img/g44.jpg" alt="Valgustatud õhtune aed" width="1600" height="1066" loading="lazy"><h3>Meie inimesed</h3><p>Juula, Iriin ja Kairiin räägivad, mida nad Botikus teevad ja milline näeb välja päev siin.</p><a href="lood.html">Tutvu meeskonnaga</a></div>
+      <div class="rise"><img src="img/g44.jpg" alt="Valgustatud õhtune aed" width="1600" height="1066" loading="lazy"><h3>Üks päev Botikus</h3><p>Päeval tiimipäev ja grill, õhtul laternad, tants ja lõke.</p><a href="blogi-botik-paeval-ja-ohtul.html">Loe, kuidas päev kulgeb</a></div>
     </div>
+  </section>
+
+  <section class="team">
+    <h2 class="rise">Botiku inimesed</h2>
+    <ul>
+      <li class="rise"><h3>Juula</h3><p>Tema kõnele vastad, kui helistad Botikusse.</p><a href="lugu-juula.html">Tutvu Juulaga</a></li>
+      <li class="rise"><h3>Tanel</h3><p>Mõtleb koos Juulaga kaasa ja otsib sinu sündmusele sobiva lahenduse.</p><a href="lugu-tanel.html">Tutvu Taneliga</a></li>
+      <li class="rise"><h3>Kairiin</h3><p>Räägib, mida ta Botikus teeb ja mis talle siin meeldib.</p><a href="lugu-kairiin.html">Tutvu Kairiiniga</a></li>
+    </ul>
   </section>
 
   <section class="public">
@@ -633,7 +648,7 @@ header nav>span{padding-inline:0;gap:var(--s4)}
   </div>
   <div></div>
   <div>
-    <svg viewBox="0 0 500 130" role="img" aria-label="Botik"><text x="0" y="125" textLength="500" lengthAdjust="spacingAndGlyphs" font-family="Intro Alt,Nunito,sans-serif" font-weight="700" font-size="172">BOTIK</text></svg>
+    <img class="flogo" src="img/Untitled-5_block.png" alt="Botik, baar ja aed" width="600" height="241">
     <p class="legal">© Botik ja aed OÜ, reg 14717492</p>
   </div>
 </footer>

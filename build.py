@@ -5,7 +5,7 @@ root = pathlib.Path(__file__).parent
 out = root / 'preview'
 data = json.loads((root / 'pages.json').read_text())
 LINKS = {'baar': 'siseruumid.html', 'aed': 'aed.html', 'sinu-sundmus': 'sinu-sundmus.html', 'ettevotetele': 'ettevotetele.html',
-         'toimumas': 'sundmused.html', 'galerii': 'galerii.html', 'blogi': 'lood.html', 'kontakt': 'kontakt.html', 'en': 'en.html', 'teemad': 'teemad.html', 'lugu-kairiin': 'lugu-kairiin.html', 'kogukond': 'kogukond.html', 'lugu-juula': 'lugu-juula.html', 'lugu-iriin': 'lugu-iriin.html', 'teema-disko': 'teema-disko.html', 'teema-pikk-laud': 'teema-pikk-laud.html', 'teema-talvine-loke': 'teema-talvine-loke.html', 'teema-aiapidu': 'teema-aiapidu.html', 'teema-tanavatoit': 'teema-tanavatoit.html', 'teema-kevadlaat': 'teema-kevadlaat.html'}
+         'toimumas': 'sundmused.html', 'galerii': 'galerii.html', 'blogi': 'lood.html', 'kontakt': 'kontakt.html', 'en': 'en.html', 'teemad': 'teemad.html', 'lugu-kairiin': 'lugu-kairiin.html', 'kogukond': 'kogukond.html', 'lugu-juula': 'lugu-juula.html', 'lugu-tanel': 'lugu-tanel.html', 'teema-disko': 'teema-disko.html', 'teema-pikk-laud': 'teema-pikk-laud.html', 'teema-talvine-loke': 'teema-talvine-loke.html', 'teema-aiapidu': 'teema-aiapidu.html', 'teema-tanavatoit': 'teema-tanavatoit.html', 'teema-kevadlaat': 'teema-kevadlaat.html'}
 
 index = (out / 'index.html').read_text()
 for slug, file in LINKS.items():
@@ -134,6 +134,7 @@ QUOTE = ('<h2>Mida kliendid ütlevad</h2>'
          '<blockquote><p>„Õhtuleht Kirjastuse suvepäev sujus tänu professionaalsele ja vastutulelikule korraldustiimile väga ladusalt. Tanel ja Juula Botikust mõtlevad kaasa ja leiavad just sinu ettevõttele kõige sobilikuma variandi, et päev oleks meeleolukas ja põnevate tegevustega sisustatud.“</p><p class="by">Õhtuleht Kirjastus</p></blockquote>')
 EXTRA = {'sinu-sundmus': '<div class="text">' + SEASON + GOOD2 + '</div>', 'ettevotetele': '<div class="text">' + QUOTE + SEASON + GOOD2 + '</div>'}
 
+COMM = '<p class="comm">Botik on kogukonna maja: lisaks sinu sündmusele on siin ruumi alustavatele loojatele ja naabritele. <a href="kogukond.html">Loe, kuidas</a>.</p>\n'
 def page(slug, title, body, form=False):
     file = LINKS[slug]
     h = header.replace(f'href="{file}"', f'href="{file}" aria-current="page"')
@@ -151,7 +152,8 @@ def page(slug, title, body, form=False):
     doc = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{desc}">', doc)
     doc = re.sub(r'<script type="application/ld\+json">.*?</script>\n', '', doc, flags=re.S)
     extra = EXTRA.get(slug, '')
-    doc += f'<link rel="stylesheet" href="sub.css?{ver}">\n</head>\n<body>\n{h}\n<main class="page" id="main" tabindex="-1">\n{top}\n{body}{extra}\n<p class="cta"><a class="btn" href="index.html#paring">Küsi pakkumist</a></p>\n</main>\n{footer}\n{MOTION.replace("site.js", "site.js?" + stamp("site.js"))}\n</body>\n</html>\n'
+    comm = '' if slug in ('en', 'kogukond') else COMM
+    doc += f'<link rel="stylesheet" href="sub.css?{ver}">\n</head>\n<body>\n{h}\n<main class="page" id="main" tabindex="-1">\n{top}\n{body}{extra}\n{comm}<p class="cta"><a class="btn" href="index.html#paring">Küsi pakkumist</a></p>\n</main>\n{footer}\n{MOTION.replace("site.js", "site.js?" + stamp("site.js"))}\n</body>\n</html>\n'
     if form:  # ask on this page instead of sending the visitor to the home page
         doc = doc.replace(f'<p class="cta"><a class="btn" href="index.html#paring">Küsi pakkumist</a></p>', FORM)
         doc = doc.replace('index.html?kava=', '?kava=').replace('index.html#paring', '#paring').replace('</body>', FORM_JS + '\n</body>')
@@ -301,13 +303,13 @@ def person(slug, name, extra):
          '<h2>Minu lemmiknurk</h2><p>[Koht Botikus, mis sulle kõige rohkem meeldib, ja miks.]</p>'
          '<h2>Kellele ma tahaksin ust avada</h2><p>[Missugust alustajat, loojat või kogukonnaprojekti tahaksid siin näha?]</p></div>')
 person('lugu-juula', 'Juula', '<h2>Mida ma teen</h2><p>[Sinu ülesanded: päringud, kokkulepped, päev kohapeal. Telefoni +372 5908 9283 vastad sina.]</p>')
-person('lugu-iriin', 'Iriin', '<h2>Mida ma teen</h2><p>[Iriini ülesanded Botikus, tavaliste sõnadega.]</p>')
+person('lugu-tanel', 'Tanel', '<h2>Mida ma teen</h2><p>[Taneli ülesanded Botikus ja lugu sellest, miks Botik tehti.]</p>')
 page('kogukond', 'Botik ja kogukond', '<div class="text"><p><strong>Mustand: kontrolli ja täienda enne avaldamist.</strong></p>'
      '<p>Botik ei ole ainult sündmuskoht. Avasime 2019. aasta kevadel, kui Põhjala tehas oli alles ärkamas, ja tahtsime baari, kuhu saab tulla kogu perega. Tehas oli kunagi kummivabrik, nüüd on see koht, kus inimesed teevad, näevad ja kohtuvad.</p>'
      '<h2>Ruum väikestele loojatele</h2><p>Meie ruumid, aed ja lava on mõeldud ka neile, kes alles alustavad: muusikud, humoristid, mälumängurid, käsitöölised, moe- ja kunstiinimesed. Sina tood sisu, meie ruumi, tehnika ja kohapealse abi. [Täida: mis tingimustel alustajaid toetame, näiteks soodsam hind, ühine pilet, tehnika, reklaam.]</p>'
      '<h2>Mida siin juba on juhtunud</h2><ul><li>Komöödia ja stand-up õhtud (Comedy Estonia).</li><li>Mälupuravik ja teised mängud.</li><li>Aiakontserdid ja Sofar Soundsi õhtud.</li><li>Moeshow (ERKI) ja kokteiliõhtud (World Class).</li><li>Koerte sõbrapäev, kus tutvusid inimesed ja nende koerad.</li></ul>'
      '<h2>Kuidas alustada</h2><p>Räägi meile oma ideest, kasvõi poolikust. Vaatame koos, mis formaat ja kuupäev sobib. Vaata ka kaarti <a href="sinu-sundmus.html">Korralda oma piletiõhtu</a> või <a href="index.html#paring">kirjuta meile</a>.</p>'
-     '<h2>Meie inimesed</h2><p>Botikus on näod, mitte kontor: <a href="lugu-juula.html">Juula</a>, <a href="lugu-iriin.html">Iriin</a> ja <a href="lugu-kairiin.html">Kairiin</a> räägivad, mida nad siin teevad. [Lisa ka Tanel.]</p>'
+     '<h2>Meie inimesed</h2><p>Botikus on näod, mitte kontor: <a href="lugu-juula.html">Juula</a>, <a href="lugu-tanel.html">Tanel</a> ja <a href="lugu-kairiin.html">Kairiin</a> räägivad, mida nad siin teevad.</p>'
      '<h2>Üks päev Botikus</h2><p>Loe, <a href="blogi-botik-paeval-ja-ohtul.html">kuidas üks reede võib siin kulgeda</a>.</p></div>' + gal('Botik kogukonnas', ['h12-19', '6-3_kontsert9', '6-5_Aed_ohtu']))
 
 from posts import POSTS, DRAFT
@@ -326,7 +328,7 @@ for (title, start, slug), pics in zip(stories, STORY_PICS):
     first = next(v for t, v in data['blogi'] if v.startswith(start))
     teaser = first[:220].rsplit(' ', 1)[0] + ' …'
     body += split(gal(e(title), pics), '', e(title), f'<p>{e(teaser)}</p><p><a href="https://botikaed.ee/blogi/{slug}">Loe kogu lugu (praegusel saidil)</a></p>')
-body += split(gal('Juula', ['h12-05']), '', 'Juula: mida ma Botikus teen', '<p>Mustand: lugu ootab täiendamist.</p><p><a href="lugu-juula.html">Loe mustandit</a></p>') + split(gal('Iriin', ['h12-19']), '', 'Iriin: mida ma Botikus teen', '<p>Mustand: lugu ootab täiendamist.</p><p><a href="lugu-iriin.html">Loe mustandit</a></p>') + split(gal('Botik kogukonnas', ['6-3_kontsert9']), '', 'Botik ja kogukond', '<p>Ruum väikestele loojatele, alustajatele ja naabritele.</p><p><a href="kogukond.html">Loe lähemalt</a></p>')
+body += split(gal('Tanel', ['h12-19']), '', 'Tanel: mida ma Botikus teen', '<p>Mustand: lugu ootab täiendamist.</p><p><a href="lugu-tanel.html">Loe mustandit</a></p>') + split(gal('Juula', ['h12-05']), '', 'Juula: mida ma Botikus teen', '<p>Mustand: lugu ootab täiendamist.</p><p><a href="lugu-juula.html">Loe mustandit</a></p>') + split(gal('Botik kogukonnas', ['6-3_kontsert9']), '', 'Botik ja kogukond', '<p>Ruum väikestele loojatele, alustajatele ja naabritele.</p><p><a href="kogukond.html">Loe lähemalt</a></p>')
 page('blogi', 'Botiku lood', body)
 
 page('kontakt', 'Kontakt', '<div class="text"><p>Mõni küsimus jäi õhku? Võta meiega ühendust.</p>'

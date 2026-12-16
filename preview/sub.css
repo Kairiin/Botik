@@ -479,6 +479,12 @@ header nav>span{border-left:0}
 /* päise menüü: ühtne vahe, ilma rühmitamiseta */
 header nav{column-gap:var(--s4)}
 header nav>span{padding-inline:0;gap:var(--s4)}
+footer .flogo{display:block;width:min(100%,480px);height:auto;align-self:end;filter:brightness(0) invert(1)}
+.team{padding:var(--s7) var(--m)}.team h2{margin-bottom:var(--s5)}
+.team ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.team li{background:var(--mist1);border-radius:var(--r);padding:var(--s4);display:grid;gap:var(--s2);align-content:start}
+.comm{margin-top:var(--s7);max-width:66ch}
+@media(max-width:800px){.team ul{grid-template-columns:1fr}}
 
 header nav a[aria-current],.menu a[aria-current]{text-decoration:underline}
 .tbl{width:100%;border-collapse:collapse;margin:var(--s4) 0}
