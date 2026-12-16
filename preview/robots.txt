@@ -1,0 +1,14 @@
+# Eelvaade on noindex. Päris saidil: lase otsingu- ja tehisintellekti-robotid sisse.
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://botikaed.ee/sitemap.xml

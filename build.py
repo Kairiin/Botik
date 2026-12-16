@@ -5,7 +5,7 @@ root = pathlib.Path(__file__).parent
 out = root / 'preview'
 data = json.loads((root / 'pages.json').read_text())
 LINKS = {'baar': 'siseruumid.html', 'aed': 'aed.html', 'sinu-sundmus': 'sinu-sundmus.html', 'ettevotetele': 'ettevotetele.html',
-         'toimumas': 'sundmused.html', 'galerii': 'galerii.html', 'blogi': 'lood.html', 'kontakt': 'kontakt.html', 'en': 'en.html', 'teemad': 'teemad.html', 'kogukond': 'kogukond.html', 'privaatsus': 'privaatsus.html', 'teema-disko': 'teema-disko.html', 'teema-pikk-laud': 'teema-pikk-laud.html', 'teema-talvine-loke': 'teema-talvine-loke.html', 'teema-aiapidu': 'teema-aiapidu.html', 'teema-tanavatoit': 'teema-tanavatoit.html', 'teema-kevadlaat': 'teema-kevadlaat.html'}
+         'toimumas': 'sundmused.html', 'galerii': 'galerii.html', 'blogi': 'lood.html', 'kontakt': 'kontakt.html', 'en': 'en.html', 'teemad': 'teemad.html', 'kogukond': 'kogukond.html', 'privaatsus': 'privaatsus.html', 'seminariruum': 'seminariruum.html', 'teema-disko': 'teema-disko.html', 'teema-pikk-laud': 'teema-pikk-laud.html', 'teema-talvine-loke': 'teema-talvine-loke.html', 'teema-aiapidu': 'teema-aiapidu.html', 'teema-tanavatoit': 'teema-tanavatoit.html', 'teema-kevadlaat': 'teema-kevadlaat.html'}
 
 index = (out / 'index.html').read_text()
 for slug, file in LINKS.items():
@@ -108,7 +108,7 @@ def block(name, only=None):
         assert len(cards) == len(only)
         s = re.sub(r'(<ul class="cards">\n).*?(    </ul>)', lambda m: m.group(1) + ''.join(cards) + m.group(2), s, flags=re.S)
     return s
-HERO = {'baar': ('g4.jpg', 'Peo- ja üritusruumid Tallinnas Koplis.'), 'aed': ('g5.jpg', 'Metsik sala-aed, lõke ja klaasmaja.'),
+HERO = {'seminariruum': ('g4.jpg', 'Seminariruum ja koolituspaik Tallinnas Koplis: projektor, heli ja soe saal, toit Kopli Köögist, 15–200 osalejat.'), 'baar': ('g4.jpg', 'Peo- ja üritusruumid Tallinnas Koplis.'), 'aed': ('g5.jpg', 'Metsik sala-aed, lõke ja klaasmaja.'),
         'sinu-sundmus': ('g15.jpg', 'Sünnipäevast kontserdini, 15–450+ külalist.'), 'ettevotetele': ('g55.jpg', 'Suvepäev, jõulupidu või seminar. Tulete kohale, ülejäänu sünnib koos meiega.'),
         'toimumas': ('g13.jpg', 'Muusika, komöödia ja kogukonnaõhtud.'), 'blogi': ('g44.jpg', 'Inimesed, aed ja õhtud.'),
         'kontakt': ('g21.jpg', 'Marati 5a, Põhjala tehas, Kopli.')}
@@ -137,27 +137,97 @@ EXTRA = {'sinu-sundmus': '<div class="text">' + SEASON + GOOD2 + '</div>', 'ette
 
 COMM = '<p class="comm">Botik on kogukonna maja: siia on teretulnud nii alustavad loojad kui need, kes tahavad lihtsalt oma sünnipäeva, firmapidu või tiimipäeva pidada. <a href="kogukond.html">Loe, kuidas</a>.</p>\n'
 FLEX = '<div class="text"><h2>Teeme asja sinu moodi</h2><ul><li><strong>Üks kokkulepitud summa.</strong> Varem sättima tulemine, ukse avamine ja ruumi seadmine ei maksa juurde.</li><li><strong>Mõtleme koos läbi ruumiplaani.</strong> Meil on kogemust ja teame, kuidas teised on seda teinud.</li><li><strong>Oleme koha peal abivalmid.</strong></li><li><strong>Joogid sinu maitse järgi.</strong> Kui sind huvitab jook, mida baaris pole, ostame selle sisse.</li></ul></div>\n'
+
+SEO = {
+ 'baar': dict(title='Saalid ja peoruum Tallinnas Koplis | Botik', h1='Siseruumid: saalid ja klaasmaja', desc='Suur saal 200 m², väike saal 45 m² ja klaasmaja Põhjala tehases Koplis. Peoruum, seminariruum ja kontserdipaik Tallinnas, 15–450+ külalist.'),
+ 'aed': dict(title='Sala-aed ja aiapidu Tallinnas | Botik', h1='Sala-aed Koplis', desc='Metsik sala-aed, lõke, klaasmaja ja aknabaar Põhjala tehases Tallinnas. Aiapidu, suvepäev ja aiakontsert suvel ja talvel.'),
+ 'sinu-sundmus': dict(title='Peoruum Tallinnas: sünnipäev, juubel, pulm | Botik', h1='Peoruum Tallinnas: sünnipäev, juubel ja pulm', desc='Sünnipäevad, juubelid, pulmad ja teemapeod Botikus Koplis. Üks kokkulepitud summa, abi ruumiplaaniga, toit Kopli Köögist, 15–450+ külalist.'),
+ 'ettevotetele': dict(title='Firmaüritus, jõulupidu ja seminar Tallinnas | Botik', h1='Firmaüritused, koolitused ja suvepäevad Tallinnas', desc='Firmapäev, jõulupidu, seminar, koolitus ja tiimipäev Põhjala tehases Koplis. Üks kokkulepitud summa, soe saal aastaringselt, 15–450+ inimest.'),
+ 'seminariruum': dict(title='Seminariruum ja koolituspaik Tallinnas | Botik', h1='Seminariruum ja koolituspaik Tallinnas', desc='Seminar, koolitus ja töötuba Botikus Koplis: projektor, heli, soe saal aastaringselt, toit Kopli Köögist. Päevast võib saada õhtu.'),
+ 'kogukond': dict(title='Kogukonnabaar ja ruum väikestele loojatele | Botik', h1='Botik ja kogukond', desc='Botik on Kopli kogukonnabaar: ruum alustavatele loojatele, naabritele ning kõigile, kes tahavad pidada sünnipäeva, firmapidu või tiimipäeva.'),
+ 'toimumas': dict(title='Sündmused Koplis: kontserdid, komöödia, mälumäng | Botik', h1='Avalikud sündmused', desc='Botiku avalik kava: kontserdid, stand-up, mälumäng, tantsuõhtud ja laadad Põhjala tehases Koplis, Tallinnas.'),
+ 'kontakt': dict(title='Kontakt ja asukoht: Marati 5a, Kopli, Tallinn | Botik', h1='Kontakt', desc='Botik, Marati 5a, Põhjala tehas, Kopli, Tallinn. Telefon +372 5908 9283, botik@pohjalatehas.ee. Trammid 1 ja 2, bussid 32 ja 72.'),
+ 'galerii': dict(title='Galerii: Botiku aed, saalid ja õhtud | Botik', h1='Galerii', desc='Pildid Botiku aiast, saalidest ja sündmustest Põhjala tehases Koplis.'),
+ 'blogi': dict(title='Botiku lood ja teemapeo ideed | Botik', h1='Botiku lood', desc='Lood ja teemapeo ideed Botikust: inimesed, aed ja nõu sündmuse planeerimiseks.'),
+}
+FAQS = {
+ 'seminariruum': [
+  ('Kui palju inimesi mahub seminarile?', 'Suures saalis (200 m²) mahub seminariks kuni 200 istekohta. Väike saal (45 m²) sobib väiksemale koolitusele või töötoale, täpse kohtade arvu sõltuvalt paigutusest ütleme pakkumises.'),
+  ('Mis tehnika on olemas?', 'Botikus on projektor ja ekraan, helisüsteem, mikrofon ja meeleoluvalgustus.'),
+  ('Kas ruum on talvel soe?', 'Jah. Väike saal on soe aastaringselt ja klaasmajas on kamin. Talvel mahub Botikusse kokku umbes sada inimest.'),
+  ('Kuidas toitlustus käib?', 'Toidu pakub meie partner Kopli Köök üle ukse, suvel aiaköök või sinu oma toitlustaja kokkuleppel.'),
+  ('Kas päevase seminari järel saab õhtu jätkata?', 'Jah. Sama koht sobib päevaks ja õhtuks, pidu võib kesta kella kaheni ja kokkuleppel kauem.'),
+  ('Kuidas Botikusse jõuab?', 'Aadress on Marati 5a, Põhjala tehas, Kopli, Tallinn. Kohale viivad trammid 1 ja 2 ning bussid 32 ja 72.'),
+ ],
+ 'ettevotetele': [
+  ('Mida ettevõtted Botikus korraldavad?', 'Päevakoolitusi ja seminare, tiimipäevi, suvepäevi, firmaõhtuid ja jõulupidusid. Botikus on 7 aasta jooksul toimunud üle 1000 sündmuse.'),
+  ('Mitu inimest Botikusse mahub?', 'Alates 15 inimesest klaasmajas kuni 450+ suvel saali ja aiaga. Talvel mahub umbes sada.'),
+  ('Kuidas hinnakujundus käib?', 'Teeme eraldi pakkumise: renditasu või baari minimaalne käive. Summa lepime kokku üks kord ja varem sättima tulemine ei maksa juurde.'),
+  ('Kuidas pakkumist küsida?', 'Täida lehel olev vorm, kirjuta botik@pohjalatehas.ee või helista +372 5908 9283.'),
+ ],
+ 'sinu-sundmus': [
+  ('Mitu külalist Botikusse mahub?', 'Klaasmajas alates 15 inimesest, suure peo jaoks saal ja aed kokku kuni 450+. Talvel umbes sada.'),
+  ('Kui kaua võib pidu kesta?', 'Kuni kella kaheni ja erikokkuleppel kauem.'),
+  ('Kas toitu ja jooki võib ise tuua?', 'Toitu saad Kopli Köögist üle ukse või suvel aiaköögist. Oma toitlustaja saab tuua kokkuleppel. Joogi osas aitame tellida ka sinu lemmikud.'),
+  ('Kas koerad on lubatud?', 'Jah, koerad on lubatud ja ratastooliga pääseb ligi.'),
+ ],
+ 'kogukond': [
+  ('Kas alustav looja saab Botikus ruumi?', 'Jah. Räägi meile oma ideest, kasvõi poolikust, ja vaatame koos, mis formaat ja kuupäev sobib.'),
+  ('Kas Botikus saab korraldada oma avaliku sündmuse?', 'Jah: stand-up, mälumäng, kontsert, laat või tantsuõhtu. Sina tood sisu, meie ruumi, tehnika ja abikäe.'),
+ ],
+}
+ORG = {'@type': 'Organization', '@id': 'https://botikaed.ee/#org', 'name': 'Botik ja Aed OÜ', 'legalName': 'Botik ja Aed OÜ', 'url': 'https://botikaed.ee/', 'email': 'botik@pohjalatehas.ee', 'telephone': '+372 5908 9283',
+       'sameAs': ['https://www.instagram.com/botik_bar', 'https://www.facebook.com/botikbar', 'https://open.spotify.com/playlist/0K9u1KE7qdhgULZRkHGKU1']}
+ROOMS = [('Suur saal', 200), ('Väike saal', 45), ('Torni terrass', 20), ('Aia klaasmaja', 20), ('Katuseaed ja -terrass', 200)]
+VENUE = {'@type': ['EventVenue', 'BarOrPub'], '@id': 'https://botikaed.ee/#venue', 'name': 'Botik', 'alternateName': 'Botik baar ja aed',
+         'description': 'Aiabaar ja sündmuskoht Põhjala tehases Koplis, Tallinnas: firmapäevad, koolitused ja seminarid, peod, pulmad ja avalikud kontserdid.',
+         'url': 'https://botikaed.ee/', 'telephone': '+372 5908 9283', 'email': 'botik@pohjalatehas.ee', 'image': 'https://botikaed.ee/preview/img/g4.jpg',
+         'address': {'@type': 'PostalAddress', 'streetAddress': 'Marati 5a', 'addressLocality': 'Tallinn', 'postalCode': '11712', 'addressCountry': 'EE'},
+         'maximumAttendeeCapacity': 450, 'parentOrganization': {'@id': 'https://botikaed.ee/#org'},
+         'amenityFeature': [{'@type': 'LocationFeatureSpecification', 'name': 'Ratastooliga ligipääs', 'value': True}, {'@type': 'LocationFeatureSpecification', 'name': 'Koerad lubatud', 'value': True}, {'@type': 'LocationFeatureSpecification', 'name': 'Projektor ja ekraan', 'value': True}, {'@type': 'LocationFeatureSpecification', 'name': 'Helisüsteem ja mikrofon', 'value': True}],
+         'containsPlace': [{'@type': 'Room', 'name': n, 'floorSize': {'@type': 'QuantitativeValue', 'value': a, 'unitCode': 'MTK'}} for n, a in ROOMS],
+         'sameAs': ORG['sameAs']}
+def ld_script(slug, title, url):
+    graph = []
+    if slug == 'index':
+        graph = [ORG, VENUE, {'@type': 'WebSite', '@id': 'https://botikaed.ee/#site', 'url': 'https://botikaed.ee/', 'name': 'Botik', 'inLanguage': 'et', 'publisher': {'@id': 'https://botikaed.ee/#org'}}]
+    else:
+        graph.append({'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Botik', 'item': 'https://botikaed.ee/'}, {'@type': 'ListItem', 'position': 2, 'name': title, 'item': url}]})
+    if slug in FAQS:
+        graph.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQS[slug]]})
+    return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, separators=(',', ':')) + '</script>\n'
+def faq_html(slug):
+    if slug not in FAQS: return ''
+    return '<div class="text"><h2>Korduma kippuvad küsimused</h2>' + ''.join(f'<details class="q"><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQS[slug]) + '</div>\n'
+_i = (out / 'index.html').read_text()
+_i = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', '', _i, flags=re.S)
+_i = _i.replace('</head>', ld_script('index', 'Botik', 'https://botikaed.ee/') + '</head>', 1)
+(out / 'index.html').write_text(_i)
 def page(slug, title, body, form=False):
     file = LINKS[slug]
     h = header.replace(f'href="{file}"', f'href="{file}" aria-current="page"')
-    top = f'<h1>{title}</h1>'
+    seo = SEO.get(slug, {})
+    h1 = seo.get('h1', title)
+    top = f'<h1>{h1}</h1>'
     if slug in HERO:
         img, lead = HERO[slug]
-        top = f'<section class="hero"><img src="img/{img}" alt=""><div class="card"><h1>{title}</h1><p>{lead}</p><a class="btn" href="index.html#paring">Küsi pakkumist</a></div></section>'
-    doc = head.replace(re.search(r'<title>.*?</title>', head).group(0), f'<title>{title if title.startswith("Botik") else title + " · Botik"}</title>')
-    desc = re.sub(r'<[^>]+>', '', HERO[slug][1]) if slug in HERO else 'Botik: aiabaar ja sündmuskoht Põhjala tehases, Koplis, Marati 5a, Tallinnas.'
+        top = f'<section class="hero"><img src="img/{img}" alt=""><div class="card"><h1>{h1}</h1><p>{lead}</p><a class="btn" href="index.html#paring">Küsi pakkumist</a></div></section>'
+    doc = head.replace(re.search(r'<title>.*?</title>', head).group(0), f'<title>{seo.get("title") or (title if title.startswith("Botik") else title + " · Botik")}</title>')
+    desc = seo.get('desc') or (re.sub(r'<[^>]+>', '', HERO[slug][1]) if slug in HERO else 'Botik: aiabaar ja sündmuskoht Põhjala tehases, Koplis, Marati 5a, Tallinnas.')
     url = 'https://botikaed.ee/' + file.removesuffix('.html')
     doc = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', doc)
     doc = doc.replace('<link rel="canonical" href="https://botikaed.ee/">', f'<link rel="canonical" href="{url}">')
     doc = doc.replace('<meta property="og:url" content="https://botikaed.ee/">', f'<meta property="og:url" content="{url}">')
-    doc = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{title}">', doc)
+    doc = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{seo.get("title", title)}">', doc)
     doc = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{desc}">', doc)
     doc = re.sub(r'<script type="application/ld\+json">.*?</script>\n', '', doc, flags=re.S)
     extra = EXTRA.get(slug, '')
     comm = '' if slug in ('en', 'kogukond') else COMM
     flex = FLEX if slug in ('sinu-sundmus', 'ettevotetele') else ''
     cta = '' if slug in ('kontakt', 'kogukond') else '<p class="cta"><a class="btn" href="index.html#paring">Küsi pakkumist</a></p>\n'
-    doc += f'<link rel="stylesheet" href="sub.css?{ver}">\n</head>\n<body>\n{h}\n<main class="page" id="main" tabindex="-1">\n{top}\n{body}{extra}\n{flex}{comm}{cta}</main>\n{footer}\n{MOTION.replace("site.js", "site.js?" + stamp("site.js"))}\n</body>\n</html>\n'
+    ldx = '' if slug == 'en' else ld_script(slug, seo.get('h1', title), url)
+    alt = '<link rel="alternate" hreflang="et" href="https://botikaed.ee/">\n<link rel="alternate" hreflang="en" href="https://botikaed.ee/en">\n<link rel="alternate" hreflang="x-default" href="https://botikaed.ee/">\n' if slug == 'en' else ''
+    doc += f'{ldx}{alt}<link rel="stylesheet" href="sub.css?{ver}">\n</head>\n<body>\n{h}\n<main class="page" id="main" tabindex="-1">\n{top}\n{body}{extra}\n{faq_html(slug)}{flex}{comm}{cta}</main>\n{footer}\n{MOTION.replace("site.js", "site.js?" + stamp("site.js"))}\n</body>\n</html>\n'
     if form:  # ask on this page instead of sending the visitor to the home page
         doc = doc.replace('<p class="cta"><a class="btn" href="index.html#paring">Küsi pakkumist</a></p>\n', FORM)
         doc = doc.replace('index.html?kava=', '?kava=').replace('index.html#paring', '#paring').replace('</body>', FORM_JS + '\n</body>')
@@ -334,6 +404,11 @@ page('privaatsus', 'Privaatsustingimused', '<div class="text"><p>Kehtivad alates
  '<p>Kui leiad, et oleme sinu andmeid valesti kasutanud, võid pöörduda <a href="https://www.aki.ee">Andmekaitse Inspektsiooni</a> poole.</p>'
  '<h2 lang="en">Privacy policy (in English)</h2><p lang="en">Botik ja Aed OÜ (reg. code 14717492, registered address Ketta tn 2, Tallinn; Botik is located at Marati 5a, Tallinn; botik@pohjalatehas.ee) processes the data you give us when you send an enquiry or book an event (name, e-mail, phone, company, event details) to answer you and organise the event. We send newsletters only with your consent. Statistics and advertising cookies (Google Analytics, Meta Pixel, Google Ads) are used only with your consent; change your choice with the “Cookie settings” link at the bottom of the page. Our service providers are Zoho, Google, Meta, Voog and our accountant. We keep client data up to 7 years after the last event or contact, enquiries that did not lead to an event up to 5 years, invoices 7 years. You have the right to access, correct or delete your data, restrict or object to its use, and withdraw consent at any time. Contact us, or the Estonian Data Protection Inspectorate (aki.ee).</p></div>')
 
+page('seminariruum', 'Seminariruum', '<div class="text"><p><strong>Botik on seminari- ja koolituspaik Tallinnas Koplis.</strong> Päeval töötad soojas saalis või klaasmajas, pausid veedad aias ja kui töö on tehtud, võib päev minna sujuvalt õhtusse.</p>'
+     '<h2>Ruumid seminaril ja koolitusel</h2><ul><li><strong>Suur saal (200 m²).</strong> Seminariks kuni 200 istekohta.</li><li><strong>Väike saal (45 m²).</strong> Soe aastaringselt, sobib töötoale ja väiksemale koolitusele.</li><li><strong>Klaasmaja (20 m²).</strong> Kamin ja rahulik hoovinurk arutelu jaoks.</li></ul>'
+     '<h2>Mis on kohapeal</h2><ul><li>Projektor ja ekraan</li><li>Helisüsteem ja mikrofon</li><li>Meeleoluvalgustus</li><li>Baar ja kohvipausid</li><li>Lõuna Kopli Köögist üle ukse, suvel aiaköök või sinu oma toitlustaja</li></ul>'
+     '<h2>Päevast õhtusse</h2><p>Sama koht sobib päevaseks koolituseks ja õhtuseks peoks: üks kohalejõudmine, üks kokkulepe. Vaata ka <a href="ettevotetele.html">firmakavasid</a> ja <a href="siseruumid.html">ruume</a>.</p></div>' + gal('Seminariruum Botikus', ['1-4_Interjoor5', '3-1_Kasvuhoone2']))
+
 EN = ('<div class="text" lang="en"><p><strong>Botik is a hidden garden bar and event venue in the old Põhjala factory in Kopli, Tallinn (Marati 5a).</strong> '
  'Birthdays, weddings, company parties, seminars, concerts: your people, your evening.</p>'
  '<h2>At a glance</h2><ul><li>Capacity: 15 to 450+ guests. Small groups (from 15) fit the glasshouse; big parties use the hall and the garden. About 100 in winter.</li>'
@@ -361,6 +436,35 @@ missing = set(re.findall(r'data-kava="(\w+)"', (root / 'packs.html').read_text()
 assert not missing, missing
 
 # self-check: every local link and anchor resolves, no menu link still points at the live pages
+# SEO files for the real domain: sitemap, robots, llms.txt
+import datetime
+today = datetime.date.today().isoformat()
+pages = ['https://botikaed.ee/'] + ['https://botikaed.ee/' + f.removesuffix('.html') for f in LINKS.values() if f not in ('privaatsus.html',)]
+(out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in pages) + '</urlset>\n')
+(out / 'robots.txt').write_text('# Eelvaade on noindex. Päris saidil: lase otsingu- ja tehisintellekti-robotid sisse.\nUser-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: https://botikaed.ee/sitemap.xml\n')
+(out / 'llms.txt').write_text("""# Botik
+
+> Botik on aiabaar ja sündmuskoht Põhjala tehases Koplis, Tallinnas (Marati 5a). Seminari- ja koolituspaik, firmaürituste ja erapidude koht ning kogukonnabaar alustavatele loojatele. 15–450+ külalist.
+
+## Olulisemad lehed
+- [Firmaüritused, koolitused ja suvepäevad](https://botikaed.ee/ettevotetele)
+- [Seminariruum ja koolituspaik](https://botikaed.ee/seminariruum)
+- [Peoruum: sünnipäev, juubel, pulm](https://botikaed.ee/sinu-sundmus)
+- [Siseruumid](https://botikaed.ee/siseruumid)
+- [Sala-aed](https://botikaed.ee/aed)
+- [Kogukond ja väikesed loojad](https://botikaed.ee/kogukond)
+- [Avalikud sündmused](https://botikaed.ee/sundmused)
+- [Kontakt](https://botikaed.ee/kontakt)
+
+## Faktid
+- Aadress: Marati 5a, 11712 Tallinn (Põhjala tehas, Kopli). Trammid 1 ja 2, bussid 32 ja 72.
+- Telefon +372 5908 9283, e-post botik@pohjalatehas.ee.
+- Ruumid: suur saal 200 m², väike saal 45 m², torni terrass 20 m², aia klaasmaja 20 m², katuseaed 200 m².
+- Mahutavus: 15–450+ külalist, talvel umbes 100. Seminariks suures saalis kuni 200 istekohta.
+- Hind: üks kokkulepitud summa (renditasu või baari minimaalne käive), varem sättima tulemine ei maksa juurde.
+- Toit: Kopli Köök, suvel aiaköök või oma toitlustaja kokkuleppel. Koerad lubatud, ratastooliga ligipääs.
+""")
+
 for f in ['index.html', *LINKS.values()]:
     s = (out / f).read_text()
     for href in re.findall(r'(?<!rel="canonical" )href="([^"]+)"', s):
