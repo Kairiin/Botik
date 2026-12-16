@@ -101,3 +101,27 @@ document.querySelectorAll('.packs ul.cards').forEach(list=>{
   list.addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);sync();
 });
 })();
+
+// Küpsised ja lihtne vorm
+(()=>{
+const KEY='botik-consent',TWO_Y=730*864e5;
+const read=()=>{try{const c=JSON.parse(localStorage.getItem(KEY));return c&&Date.now()-c.t<TWO_Y?c:null}catch(e){return null}};
+const save=(s,r)=>{try{localStorage.setItem(KEY,JSON.stringify({s,r,t:Date.now()}))}catch(e){}apply({s,r});box.hidden=true};
+// Siia laaditakse Google Analytics, Meta Pixel jms ainult siis, kui valik on true.
+const apply=c=>{document.dispatchEvent(new CustomEvent('botik-consent',{detail:c}))};
+const box=document.createElement('div');box.className='cc';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-labelledby','cc-h');
+box.innerHTML='<h2 id="cc-h">Küpsised</h2><p>Vajalikud küpsised hoiavad lehe töös. Statistika ja reklaami küpsised laaditakse ainult sinu nõusolekul. Vaata <a href="privaatsus.html#kupsised">privaatsustingimusi</a>.</p><div class="set" hidden><label><input type="checkbox" checked disabled> Vajalikud</label><label><input type="checkbox" name="s"> Statistika</label><label><input type="checkbox" name="r"> Reklaam</label></div><div class="row"><button type="button" class="btn" data-a="all">Nõustun kõigiga</button><button type="button" class="btn" data-a="min">Ainult vajalikud</button><button type="button" class="btn" data-a="set">Valin ise</button></div>';
+document.body.append(box);
+box.addEventListener('click',e=>{const a=e.target.dataset.a;if(!a)return;
+ if(a==='all')save(true,true);else if(a==='min')save(false,false);
+ else if(a==='set'){const set=box.querySelector('.set');if(set.hidden){set.hidden=false;e.target.textContent='Salvesta valik'}else save(box.querySelector('[name=s]').checked,box.querySelector('[name=r]').checked)}});
+const open=()=>{const c=read()||{};box.querySelector('[name=s]').checked=!!c.s;box.querySelector('[name=r]').checked=!!c.r;box.hidden=false;box.querySelector('.btn').focus()};
+document.addEventListener('click',e=>{if(e.target.closest('[data-cookies]'))open()});
+const c=read();if(c)apply(c);else box.hidden=false;
+// Lihtne vorm: avab e-kirja. Voogis asendub see päris vormiga.
+document.querySelectorAll('.quick-form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+ const st=f.querySelector('.sent'),v=n=>f.elements[n].value.trim();
+ if(!v('name')||!v('contact')){st.textContent='Palun lisa nimi ja e-post või telefon.';return}
+ location.href='mailto:botik@pohjalatehas.ee?subject='+encodeURIComponent('Sõnum Botiku kodulehelt')+'&body='+encodeURIComponent(`Tere!\n\n${v('msg')}\n\nNimi: ${v('name')}\nKontakt: ${v('contact')}`);
+ st.textContent='Avasime sinu e-posti programmi. Vajuta seal "Saada".'}));
+})();

@@ -5,7 +5,7 @@ root = pathlib.Path(__file__).parent
 out = root / 'preview'
 data = json.loads((root / 'pages.json').read_text())
 LINKS = {'baar': 'siseruumid.html', 'aed': 'aed.html', 'sinu-sundmus': 'sinu-sundmus.html', 'ettevotetele': 'ettevotetele.html',
-         'toimumas': 'sundmused.html', 'galerii': 'galerii.html', 'blogi': 'lood.html', 'kontakt': 'kontakt.html', 'en': 'en.html', 'teemad': 'teemad.html', 'lugu-kairiin': 'lugu-kairiin.html', 'kogukond': 'kogukond.html', 'lugu-juula': 'lugu-juula.html', 'lugu-tanel': 'lugu-tanel.html', 'teema-disko': 'teema-disko.html', 'teema-pikk-laud': 'teema-pikk-laud.html', 'teema-talvine-loke': 'teema-talvine-loke.html', 'teema-aiapidu': 'teema-aiapidu.html', 'teema-tanavatoit': 'teema-tanavatoit.html', 'teema-kevadlaat': 'teema-kevadlaat.html'}
+         'toimumas': 'sundmused.html', 'galerii': 'galerii.html', 'blogi': 'lood.html', 'kontakt': 'kontakt.html', 'en': 'en.html', 'teemad': 'teemad.html', 'lugu-kairiin': 'lugu-kairiin.html', 'kogukond': 'kogukond.html', 'privaatsus': 'privaatsus.html', 'lugu-juula': 'lugu-juula.html', 'lugu-tanel': 'lugu-tanel.html', 'teema-disko': 'teema-disko.html', 'teema-pikk-laud': 'teema-pikk-laud.html', 'teema-talvine-loke': 'teema-talvine-loke.html', 'teema-aiapidu': 'teema-aiapidu.html', 'teema-tanavatoit': 'teema-tanavatoit.html', 'teema-kevadlaat': 'teema-kevadlaat.html'}
 
 index = (out / 'index.html').read_text()
 for slug, file in LINKS.items():
@@ -114,6 +114,7 @@ HERO = {'baar': ('g4.jpg', 'Peo- ja üritusruumid Tallinnas Koplis.'), 'aed': ('
         'kontakt': ('g21.jpg', 'Marati 5a, Põhjala tehas, Kopli.')}
 # the enquiry form and its script live only in index.html; the company page gets a copy
 FORM = re.search(r'<section class="plan block" id="paring">.*?</section>', index, re.S).group(0).replace(' class="rise"', '')
+QUICK = re.search(r'<section class="plan quick" id="kirjuta">.*?</section>', index, re.S).group(0).replace(' class="rise quick-form"', ' class="quick-form"').replace(' class="rise"', '')
 FORM_JS = '<script>\n' + index[index.index('// Planner'):index.rindex('</script>')] + '</script>'
 
 # practical facts: only what the owners confirmed (wheelchair yes, dogs yes, viewing by agreement). Unknowns live in TANEL.md, not on the site.
@@ -335,7 +336,22 @@ page('kontakt', 'Kontakt', '<div class="text"><p>Mõni küsimus jäi õhku? Võt
      '<p>Juula<br><a href="tel:+37259089283">+372 5908 9283</a><br><a href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a></p>'
      '<p>Botik ja aed OÜ, reg 14717492<br>Marati 5a, 11712 Tallinn</p>'
      '<p>Trammid 1 ja 2, bussid 32 ja 72.</p><p>Tahad ruume enne näha? Kirjuta või helista, siis lepime kokku aja, millal saad tulla.</p>'
-     '<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Marati+5a+Tallinn">Ava kaardil</a></p></div>' + photos('kontakt'), form=True)
+     '<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Marati+5a+Tallinn">Ava kaardil</a></p></div>' + photos('kontakt') + QUICK, form=True)
+
+page('privaatsus', 'Privaatsustingimused', '<div class="text"><p>Kehtivad alates 10. novembrist 2026. Siin on kirjas, milliseid andmeid Botik sinu kohta kogub, milleks neid kasutame ja millised on sinu õigused.</p>'
+ '<h2>Kes andmeid töötleb</h2><p>Botik ja Aed OÜ (registrikood 14717492)<br>Registriaadress: Ketta tn 2, Tallinn<br>Botiku asukoht: Marati 5a, Tallinn (Põhjala tehas)<br>E-post: <a href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a></p>'
+ '<h2>Milliseid andmeid kogume ja milleks</h2><ul><li><strong>Päringud ja broneeringud.</strong> Kui küsid pakkumist või broneerid ürituse, kogume nime, e-posti, telefoni, ettevõtte nime ja ürituse andmed. Neid on vaja, et vastata, teha pakkumine ja korraldada üritus.</li>'
+ '<li><strong>Tagasiside.</strong> Tagasiside vormis kogume hinnangu ja kommentaari. E-posti küsime ainult siis, kui soovid meilt uudiseid.</li>'
+ '<li><strong>Uudised ja pakkumised.</strong> Saadame e-kirju ainult neile, kes on selleks nõusoleku andnud. Klientidele võime saata pakkumisi sarnaste teenuste kohta. Igas kirjas saab loobuda.</li>'
+ '<li><strong>Kodulehe külastus.</strong> Statistika- ja reklaamiküpsiseid kasutame ainult sinu nõusolekul. Vt lõiku „Küpsised“.</li></ul>'
+ '<h2>Kellega andmeid jagame</h2><p>Kasutame usaldusväärseid teenusepakkujaid, kes töötlevad andmeid meie juhiste järgi:</p><ul><li>Zoho (Bigin): kliendihaldus</li><li>Google (Workspace, Forms, Analytics, Ads): e-post, vormid, statistika ja reklaam</li><li>Meta (Facebook, Instagram): reklaam</li><li>Voog: kodulehe majutus</li><li>raamatupidaja: arved</li></ul>'
+ '<p>Mõni neist teenustest võib andmeid töödelda väljaspool Euroopa Liitu. Sel juhul kaitsevad andmeid Euroopa Komisjoni kinnitatud lepingutingimused või EL–USA andmekaitseraamistik.</p>'
+ '<h2>Kui kaua andmeid hoiame</h2><ul><li>Kliendiandmed (kes on Botikus ürituse korraldanud): kuni 7 aastat pärast viimast üritust või suhtlust.</li><li>Päringud, millest üritust ei tulnud: kuni 5 aastat pärast viimast suhtlust.</li><li>Arved: 7 aastat, nagu nõuab raamatupidamise seadus.</li><li>Turundusnõusolek: kuni võtad selle tagasi.</li><li>Küpsised: kuni 2 aastat või kuni muudad oma valikut.</li></ul>'
+ '<h2 id="kupsised">Küpsised</h2><ul><li><strong>Vajalikud:</strong> hoiavad lehe töös ja jätavad meelde sinu küpsisevaliku.</li><li><strong>Statistika:</strong> Google Analytics, et näha, kuidas lehte kasutatakse.</li><li><strong>Reklaam:</strong> Meta Pixel ja Google\'i küpsised, et näidata Botiku reklaami inimestele, kes on lehte külastanud.</li></ul>'
+ '<p>Statistika- ja reklaamiküpsised laaditakse ainult sinu nõusolekul. Valikut saad igal ajal muuta lehe allosas lingiga „Küpsiste seaded“. <button type="button" class="linkbtn" data-cookies>Ava küpsiste seaded</button></p>'
+ '<h2>Sinu õigused</h2><p>Sul on õigus oma andmetega tutvuda, neid parandada, lasta need kustutada, piirata nende kasutamist ja esitada vastuväide. Nõusoleku saad igal ajal tagasi võtta. Kirjuta meile: <a href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a>.</p>'
+ '<p>Kui leiad, et oleme sinu andmeid valesti kasutanud, võid pöörduda <a href="https://www.aki.ee">Andmekaitse Inspektsiooni</a> poole.</p>'
+ '<h2 lang="en">Privacy policy (in English)</h2><p lang="en">Botik ja Aed OÜ (reg. code 14717492, registered address Ketta tn 2, Tallinn; Botik is located at Marati 5a, Tallinn; botik@pohjalatehas.ee) processes the data you give us when you send an enquiry or book an event (name, e-mail, phone, company, event details) to answer you and organise the event. We send newsletters only with your consent. Statistics and advertising cookies (Google Analytics, Meta Pixel, Google Ads) are used only with your consent; change your choice with the “Cookie settings” link at the bottom of the page. Our service providers are Zoho, Google, Meta, Voog and our accountant. We keep client data up to 7 years after the last event or contact, enquiries that did not lead to an event up to 5 years, invoices 7 years. You have the right to access, correct or delete your data, restrict or object to its use, and withdraw consent at any time. Contact us, or the Estonian Data Protection Inspectorate (aki.ee).</p></div>')
 
 EN = ('<div class="text" lang="en"><p><strong>Botik is a hidden garden bar and event venue in the old Põhjala factory in Kopli, Tallinn (Marati 5a).</strong> '
  'Birthdays, weddings, company parties, seminars, concerts: your people, your evening.</p>'

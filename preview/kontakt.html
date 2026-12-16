@@ -19,7 +19,7 @@
 
 <title>Kontakt · Botik</title>
 <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="sub.css?ac3dec80">
+<link rel="stylesheet" href="sub.css?50e7be44">
 </head>
 <body>
 <header>
@@ -34,7 +34,18 @@
 </header>
 <main class="page" id="main" tabindex="-1">
 <section class="hero"><img src="img/g21.jpg" alt=""><div class="card"><h1>Kontakt</h1><p>Marati 5a, Põhjala tehas, Kopli.</p><a class="btn" href="#paring">Küsi pakkumist</a></div></section>
-<div class="text"><p>Mõni küsimus jäi õhku? Võta meiega ühendust.</p><p>Juula<br><a href="tel:+37259089283">+372 5908 9283</a><br><a href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a></p><p>Botik ja aed OÜ, reg 14717492<br>Marati 5a, 11712 Tallinn</p><p>Trammid 1 ja 2, bussid 32 ja 72.</p><p>Tahad ruume enne näha? Kirjuta või helista, siis lepime kokku aja, millal saad tulla.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Marati+5a+Tallinn">Ava kaardil</a></p></div><div class="shots"><div><img src="https://media.voog.com/0000/0046/7833/photos/kontakt_block.jpg" alt="Foto Botikust" loading="lazy"></div></div>
+<div class="text"><p>Mõni küsimus jäi õhku? Võta meiega ühendust.</p><p>Juula<br><a href="tel:+37259089283">+372 5908 9283</a><br><a href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a></p><p>Botik ja aed OÜ, reg 14717492<br>Marati 5a, 11712 Tallinn</p><p>Trammid 1 ja 2, bussid 32 ja 72.</p><p>Tahad ruume enne näha? Kirjuta või helista, siis lepime kokku aja, millal saad tulla.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Marati+5a+Tallinn">Ava kaardil</a></p></div><div class="shots"><div><img src="https://media.voog.com/0000/0046/7833/photos/kontakt_block.jpg" alt="Foto Botikust" loading="lazy"></div></div><section class="plan quick" id="kirjuta">
+    <h2>Kirjuta meile</h2>
+    <p>Kirjuta lühidalt oma mõtted või jäta kontakt, siis võtame ühendust.</p>
+    <form class="quick-form" novalidate>
+      <label for="q-name">Nimi <input id="q-name" name="name" autocomplete="name" required></label>
+      <label for="q-contact">E-post või telefon <input id="q-contact" name="contact" autocomplete="email" required></label>
+      <label for="q-msg">Sinu sõnum <textarea id="q-msg" name="msg" rows="4"></textarea></label>
+      <button class="btn" type="submit">Saada sõnum</button>
+      <p class="sent" role="status"></p>
+      <p class="fine">Kasutame sinu andmeid ainult vastamiseks. Vaata <a href="privaatsus.html">privaatsustingimusi</a>.</p>
+    </form>
+  </section>
 <p class="comm">Botik on kogukonna maja: lisaks sinu sündmusele on siin ruumi alustavatele loojatele ja naabritele. <a href="kogukond.html">Loe, kuidas</a>.</p>
 <section class="plan block" id="paring">
     <h2>Milline sündmus sul mõttes on?</h2>
@@ -68,7 +79,7 @@
     <ul><li>Botik ja aed OÜ</li><li>Marati 5a</li><li>11712 Tallinn</li></ul>
     <ul><li><a href="siseruumid.html">Siseruumid</a></li><li><a href="aed.html">Aed</a></li><li><a href="sinu-sundmus.html">Sinu sündmus</a></li><li><a href="ettevotetele.html">Ettevõtetele</a></li><li><a href="sundmused.html">Avalikud sündmused</a></li><li><a href="galerii.html">Galerii</a></li><li><a href="lood.html">Botiku lood</a></li><li><a href="kontakt.html">Kontakt</a></li></ul>
     <ul><li><a href="https://www.instagram.com/botik_bar">Instagram</a></li><li><a href="https://www.facebook.com/botikbar">Facebook</a></li><li><a href="https://open.spotify.com/playlist/0K9u1KE7qdhgULZRkHGKU1">Spotify</a></li></ul>
-    <ul><li><a href="tel:+37259089283">+372 5908 9283</a></li><li><a href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a></li><li><a href="https://botikaed.ee/privaatsus">Privaatsus</a></li></ul>
+    <ul><li><a href="tel:+37259089283">+372 5908 9283</a></li><li><a href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a></li><li><a href="privaatsus.html">Privaatsus</a></li><li><button type="button" class="linkbtn" data-cookies>Küpsiste seaded</button></li></ul>
   </div>
   <div></div>
   <div>
@@ -76,7 +87,7 @@
     <p class="legal">© Botik ja aed OÜ, reg 14717492</p>
   </div>
 </footer>
-<script src="site.js?ed87509e"></script>
+<script src="site.js?30834d80"></script>
 <script>
 document.documentElement.classList.add('js');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
