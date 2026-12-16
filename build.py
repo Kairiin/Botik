@@ -258,7 +258,7 @@ VESTLUS = ['R10', 'R09', 'R11', 'R12']
 LUULE = ['M55', 'M57', 'M54', 'M58']
 VAIKE = ['g3', 'B01', 'B02', 'B03', 'B10', 'B11', 'B07', 'V15', 'V16']
 BAAR = ['big_baar1', 'B14', 'B09', '0-05_Baar2', '1-6_Linamae78_baar']
-SUUR += H['suur']; VAIKE += H['vaike']; BAAR += H['baar']; VESTLUS += H['vestlus']; LUULE += H['luule']
+SUUR += H['suur'] + ['b5460','b5413','b5281','b5487']; VAIKE += H['vaike']; BAAR += H['baar']; VESTLUS += H['vestlus']; LUULE += H['luule']
 def split(img, alt, title, inner):
     picture = img if img.startswith('<') else f'<img src="img/{img}" alt="{alt}" loading="lazy">'
     return f'<div class="split"><div class="text"><h2>{title}</h2>{inner}</div>{picture}</div>'
@@ -322,7 +322,7 @@ page('toimumas', 'Avalikud sündmused', '<div class="text">'
      + '<div class="text"><h2>Too oma idee Botikusse</h2><p>Kontsert, mänguõhtu, näitus või vestlusring: sina tood sisu ja eestvedamise, meie ruumi ja kokkulepitud toe. Piletid, turundus, tehnika ja kulud lepime enne kokku.</p><p><a href="index.html#paring">Räägi oma ideest</a></p></div>')
 
 ALBUMS = [('Aed', AED), ('Katuseaed', KATUS), ('Klaasmaja', KLAAS), ('Suur saal', SUUR), ('Väike saal ja baar', VAIKE + BAAR + [f for f in SAAL if f not in BAAR]),
-          ('Aiaköök ja toit', H['aiakook']), ('DJ-peod', H['djpidu']), ('Kontserdid ja peod', PEOD), ('Teemapeod ja festivalid', H['teema']),
+          ('Aiaköök ja toit', H['aiakook']), ('DJ-peod', H['djpidu'] + ['b6189','b5147']), ('Bombossa x Tiks', H['bombossa']), ('Kontserdid ja peod', PEOD), ('Teemapeod ja festivalid', H['teema']),
           ('Suvepäevad ja koosviibimised', H['suvi']), ('Jõulud ja talv', H['joulud']), ('Vestlus- ja luuleõhtud', VESTLUS + LUULE),
           ('Komöödia, töötoad ja mälumängud', H['komoodia'] + H['tootuba'] + H['malumang']), ('Botik taevast', H['taevast'])]
 jump = '<p class="jump">' + ''.join(f'<a href="#a{i}">{n}</a>' for i, (n, _) in enumerate(ALBUMS)) + '</p>'
