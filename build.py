@@ -157,7 +157,7 @@ FAQS = {
   ('Kas ruum on talvel soe?', 'Jah. Väike saal on soe aastaringselt ja klaasmajas on kamin. Talvel mahub Botikusse kokku umbes sada inimest.'),
   ('Kuidas toitlustus käib?', 'Toidu pakub meie partner Kopli Köök üle ukse, suvel aiaköök või sinu oma toitlustaja kokkuleppel.'),
   ('Kas päevase seminari järel saab õhtu jätkata?', 'Jah. Sama koht sobib päevaks ja õhtuks, pidu võib kesta kella kaheni ja kokkuleppel kauem.'),
-  ('Kuhu saab parkida?', 'Parkida saab tasuta Botikust mere poole.'),
+  ('Kuhu saab parkida?', 'Meil on tasuta parkimine.'),
   ('Kuidas Botikusse jõuab?', 'Aadress on Marati 5a, Põhjala tehas, Kopli, Tallinn. Kohale viivad trammid 1, 2 ja 6 ning bussid 32 ja 72.'),
  ],
  'ettevotetele': [
@@ -384,17 +384,11 @@ for (title, start, slug), pics in zip(stories, STORY_PICS):
 body += split(gal('Botik kogukonnas', ['6-3_kontsert9']), '', 'Botik ja kogukond', '<p>Ruum väikestele loojatele, alustajatele ja naabritele.</p><p><a href="kogukond.html">Loe lähemalt</a></p>')
 page('blogi', 'Botiku lood', body)
 
-PARK = ('<figure class="park"><svg viewBox="0 0 640 200" role="img" aria-label="Skeem: Botik, selle ja mere vahel tasuta parkimine">'
-        '<rect x="16" y="64" width="144" height="72" rx="4" fill="var(--green)"/><text x="88" y="107" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">Botik</text>'
-        '<rect x="224" y="64" width="192" height="72" rx="4" fill="var(--mist2)"/><circle cx="268" cy="100" r="20" fill="var(--deepgreen)"/><text x="268" y="108" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">P</text><text x="296" y="94" fill="var(--ink)" font-size="16">Tasuta</text><text x="296" y="116" fill="var(--ink)" font-size="16">parkimine</text>'
-        '<path d="M176 100h32m-10-8 10 8-10 8M432 100h32m-10-8 10 8-10 8" fill="none" stroke="var(--green)" stroke-width="2"/>'
-        '<rect x="480" y="64" width="144" height="72" rx="4" fill="var(--mist3)"/><path d="M496 92q12-10 24 0t24 0 24 0 24 0 24 0M496 116q12-10 24 0t24 0 24 0 24 0 24 0" fill="none" stroke="var(--deepgreen)" stroke-width="2"/><text x="552" y="164" text-anchor="middle" fill="var(--ink)" font-size="16">Meri</text>'
-        '</svg><figcaption>Skeem, mitte täpne kaart: Botikust mere poole saab tasuta parkida.</figcaption></figure>')
 WHERE = ('<section class="where"><h2>Kuidas Botikusse jõuab</h2><div class="where-grid"><div class="route"><ul>'
-         '<li><strong>Tramm</strong> 1, 2 ja 6</li><li><strong>Buss</strong> 32 ja 72</li><li><strong>Parkimine</strong> tasuta Botikust mere poole</li><li><strong>Aadress</strong> Marati 5a, Põhjala tehas, Kopli, Tallinn</li></ul>'
+         '<li><strong>Tramm</strong> 1, 2 ja 6</li><li><strong>Buss</strong> 32 ja 72</li><li><strong>Parkimine</strong> meil on tasuta parkimine</li><li><strong>Aadress</strong> Marati 5a, Põhjala tehas, Kopli, Tallinn</li></ul>'
          '<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Marati+5a+Tallinn">Ava kaardil</a></p></div>'
          '<div class="gmap" data-gmap="https://www.google.com/maps?q=Marati+5a,+Tallinn&amp;output=embed"><p>Kaardi laadimisel kasutame Google Mapsi, mis võib seada küpsiseid. Vt <a href="privaatsus.html#kupsised">privaatsustingimusi</a>.</p><button type="button" class="btn">Näita kaarti</button></div></div>'
-         + PARK + '</section>\n')
+         + '</section>\n')
 
 page('kontakt', 'Kontakt', '<div class="text"><p>Mõni küsimus jäi õhku? Võta meiega ühendust.</p>'
      '<p>Juula<br><a href="tel:+37259089283">+372 5908 9283</a><br><a href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a></p>'
@@ -469,7 +463,7 @@ pages = ['https://botikaed.ee/'] + ['https://botikaed.ee/' + f.removesuffix('.ht
 - [Kontakt](https://botikaed.ee/kontakt)
 
 ## Faktid
-- Aadress: Marati 5a, 11712 Tallinn (Põhjala tehas, Kopli). Trammid 1, 2 ja 6, bussid 32 ja 72. Tasuta parkimine Botikust mere poole. Tasuta parkimine Botikust mere poole.
+- Aadress: Marati 5a, 11712 Tallinn (Põhjala tehas, Kopli). Trammid 1, 2 ja 6, bussid 32 ja 72. Meil on tasuta parkimine. Meil on tasuta parkimine.
 - Telefon +372 5908 9283, e-post botik@pohjalatehas.ee.
 - Ruumid: suur saal 200 m², väike saal 45 m², torni terrass 20 m², aia klaasmaja 20 m², katuseaed 200 m².
 - Mahutavus: 15–450+ külalist, talvel umbes 100. Seminariks suures saalis kuni 200 istekohta.
