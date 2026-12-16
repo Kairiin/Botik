@@ -523,6 +523,8 @@ footer .linkbtn:hover{color:var(--blush)}
 .cc .set{display:grid;gap:var(--s2)}.cc .set[hidden]{display:none}
 .cc label{display:flex;gap:var(--s2);align-items:center;min-height:32px}
 @media(max-width:560px){.cc{left:0;right:0;bottom:0;max-width:none;border-radius:var(--r) var(--r) 0 0}}
+.flexi ul{list-style:none;display:grid;gap:var(--s3);max-width:66ch;padding:0}
+.flexi ul li{padding:0}
 </style>
 </head>
 <body>
@@ -531,7 +533,7 @@ footer .linkbtn:hover{color:var(--blush)}
   <a class="logo" href="index.html"><img src="img/Untitled-5_block.png" alt="Botik, baar ja aed" width="600" height="241"></a>
   <nav aria-label="Peamenüü"><span><a href="siseruumid.html">Siseruumid</a><a href="aed.html">Aed</a></span><span><a href="sinu-sundmus.html">Sinu sündmus</a><a href="ettevotetele.html">Ettevõtetele</a><a href="sundmused.html">Avalikud sündmused</a></span><span><a href="galerii.html">Galerii</a><a href="lood.html">Botiku lood</a><a href="kontakt.html">Kontakt</a></span><span><a href="en.html" lang="en" hreflang="en" lang="en">EN</a></span></nav>
   <div class="right">
-    <details class="menu"><summary aria-label="Menüü"><span class="ico ico-menu" aria-hidden="true"></span><span class="t">Menüü</span></summary><div><section><b>Ruumid</b><a href="siseruumid.html">Siseruumid</a><a href="aed.html">Aed</a></section><section><b>Sündmused</b><a href="sinu-sundmus.html">Sinu sündmus</a><a href="ettevotetele.html">Ettevõtetele</a><a href="sundmused.html">Avalikud sündmused</a></section><section><b>Botikust</b><a href="galerii.html">Galerii</a><a href="lood.html">Botiku lood</a><a href="kontakt.html">Kontakt</a><a href="en.html" lang="en" hreflang="en" lang="en">EN</a></section></div></details>
+    <details class="menu"><summary aria-label="Menüü"><span class="ico ico-menu" aria-hidden="true"></span><span class="t">Menüü</span></summary><div><section><b>Ruumid</b><a href="siseruumid.html">Siseruumid</a><a href="aed.html">Aed</a><a href="joogid.html">Joogid</a></section><section><b>Sündmused</b><a href="sinu-sundmus.html">Sinu sündmus</a><a href="ettevotetele.html">Ettevõtetele</a><a href="sundmused.html">Avalikud sündmused</a></section><section><b>Botikust</b><a href="galerii.html">Galerii</a><a href="lood.html">Botiku lood</a><a href="kontakt.html">Kontakt</a><a href="en.html" lang="en" hreflang="en" lang="en">EN</a></section></div></details>
     <a class="call" href="tel:+37259089283" aria-label="Helista +372 5908 9283"><span class="ico ico-phone" aria-hidden="true"></span><span class="t">Helista</span></a>
     <a class="btn" href="#paring">Küsi pakkumist</a>
   </div>
@@ -563,7 +565,7 @@ footer .linkbtn:hover{color:var(--blush)}
       <div><dt><span class="ico ico-users" aria-hidden="true"></span>Mahutavus</dt><dd><strong>15–450+ külalist</strong>Klaasmajas alates 15, suure peo jaoks saal ja aed. Talvel umbes 100, seminar suures saalis kuni 200 istekohta.</dd></div>
       <div><dt><span class="ico ico-house" aria-hidden="true"></span>Ruumid</dt><dd><strong>Saalid, aed ja klaasmaja</strong>Suur ja väike saal, sala-aed, klaasmaja, torni terrass ning katuseaed juunist septembrini.</dd></div>
       <div><dt><span class="ico ico-cal" aria-hidden="true"></span>Sündmused</dt><dd><strong>Tööpäevast pulmani</strong>Firmapäevad, koolitused ja seminarid, suve- ja jõulupeod, sünnipäevad, juubelid, pulmad ja kontserdid.</dd></div>
-      <div><dt><span class="ico ico-tag" aria-hidden="true"></span>Hind</dt><dd><strong>Eraldi pakkumine</strong>Renditasu või baari minimaalne käive.</dd></div>
+      <div><dt><span class="ico ico-tag" aria-hidden="true"></span>Hind</dt><dd><strong>Üks kokkulepitud summa</strong>Renditasu või baari minimaalne käive. Varem sättima tulemine ei maksa juurde.</dd></div>
     </dl>
   </section>
 
@@ -608,21 +610,23 @@ footer .linkbtn:hover{color:var(--blush)}
     <ul class="logos rise"><li><img src="img/klient/2.webp" alt="Pipedrive" loading="lazy" width="200" height="64"></li><li><img src="img/klient/4.webp" alt="Swissôtel" loading="lazy" width="200" height="64"></li><li><img src="img/klient/1.webp" alt="Õhtuleht" loading="lazy" width="200" height="64"></li><li><img src="img/klient/0.svg" alt="Wedia" loading="lazy" width="200" height="64"></li><li><img src="img/klient/3.webp" alt="Sofar Sounds" loading="lazy" width="200" height="64"></li><li><img src="img/klient/6.webp" alt="World Class" loading="lazy" width="200" height="64"></li><li><img src="img/klient/5.webp" alt="ERKI moeshow" loading="lazy" width="200" height="64"></li><li><img src="img/klient/7.webp" alt="Jolos" loading="lazy" width="200" height="64"></li></ul>
   </section>
 
+  <section class="welcome flexi">
+    <h2 class="rise">Teeme asja sinu moodi</h2>
+    <ul class="rise">
+      <li><strong>Üks kokkulepitud summa.</strong> Varem sättima tulemine, ukse avamine ja ruumi seadmine ei maksa juurde.</li>
+      <li><strong>Mõtleme koos läbi ruumiplaani.</strong> Meil on kogemust ja teame, kuidas teised on seda teinud.</li>
+      <li><strong>Oleme koha peal abivalmid.</strong> Kui midagi on vaja, siis küsi.</li>
+      <li><strong>Joogid sinu maitse järgi.</strong> Kui sind huvitab jook, mida baaris pole, ostame selle sisse.</li>
+    </ul>
+    <p class="rise"><a href="joogid.html">Vaata joogivalikut ja näidismenüüsid</a></p>
+  </section>
+
   <section class="community">
     <h2 class="rise">Botik on kogukonna maja</h2>
     <div class="duo">
       <div class="rise"><img src="img/g13.jpg" alt="Rahvarohke kontsert saalis" width="1600" height="1066" loading="lazy"><h3>Ruum väikestele loojatele</h3><p>Alustavad muusikud, humoristid ja ideede autorid saavad siin lava, ruumi ja abikäe. Sina tood sisu.</p><a href="kogukond.html">Loe, kuidas alustada</a></div>
-      <div class="rise"><img src="img/g44.jpg" alt="Valgustatud õhtune aed" width="1600" height="1066" loading="lazy"><h3>Üks päev Botikus</h3><p>Päeval tiimipäev ja grill, õhtul laternad, tants ja lõke.</p><a href="blogi-botik-paeval-ja-ohtul.html">Loe, kuidas päev kulgeb</a></div>
+      <div class="rise"><img src="img/g15.jpg" alt="Seltskond laua ümber ülalt vaadatuna" width="1600" height="1066" loading="lazy"><h3>Ruum sinu päevale</h3><p>Sünnipäev, juubel, firmapidu või tiimipäev: tule oma inimestega, meie hoiame ruumi soojana.</p><a href="sinu-sundmus.html">Vaata, kuidas õhtu võiks kulgeda</a></div>
     </div>
-  </section>
-
-  <section class="team">
-    <h2 class="rise">Botiku inimesed</h2>
-    <ul>
-      <li class="rise"><h3>Juula</h3><p>Tema kõnele vastad, kui helistad Botikusse.</p><a href="lugu-juula.html">Tutvu Juulaga</a></li>
-      <li class="rise"><h3>Tanel</h3><p>Mõtleb koos Juulaga kaasa ja otsib sinu sündmusele sobiva lahenduse.</p><a href="lugu-tanel.html">Tutvu Taneliga</a></li>
-      <li class="rise"><h3>Kairiin</h3><p>Räägib, mida ta Botikus teeb ja mis talle siin meeldib.</p><a href="lugu-kairiin.html">Tutvu Kairiiniga</a></li>
-    </ul>
   </section>
 
   <section class="public">
@@ -659,24 +663,12 @@ footer .linkbtn:hover{color:var(--blush)}
       </div>
     </form>
   </section>
-  <section class="plan quick" id="kirjuta">
-    <h2 class="rise">Kirjuta meile</h2>
-    <p class="rise">Kirjuta lühidalt oma mõtted või jäta kontakt, siis võtame ühendust.</p>
-    <form class="rise quick-form" novalidate>
-      <label for="q-name">Nimi <input id="q-name" name="name" autocomplete="name" required></label>
-      <label for="q-contact">E-post või telefon <input id="q-contact" name="contact" autocomplete="email" required></label>
-      <label for="q-msg">Sinu sõnum <textarea id="q-msg" name="msg" rows="4"></textarea></label>
-      <button class="btn" type="submit">Saada sõnum</button>
-      <p class="sent" role="status"></p>
-      <p class="fine">Kasutame sinu andmeid ainult vastamiseks. Vaata <a href="privaatsus.html">privaatsustingimusi</a>.</p>
-    </form>
-  </section>
 </main>
 
 <footer>
   <div class="cols">
     <ul><li>Botik ja aed OÜ</li><li>Marati 5a</li><li>11712 Tallinn</li></ul>
-    <ul><li><a href="siseruumid.html">Siseruumid</a></li><li><a href="aed.html">Aed</a></li><li><a href="sinu-sundmus.html">Sinu sündmus</a></li><li><a href="ettevotetele.html">Ettevõtetele</a></li><li><a href="sundmused.html">Avalikud sündmused</a></li><li><a href="galerii.html">Galerii</a></li><li><a href="lood.html">Botiku lood</a></li><li><a href="kontakt.html">Kontakt</a></li></ul>
+    <ul><li><a href="siseruumid.html">Siseruumid</a></li><li><a href="aed.html">Aed</a></li><li><a href="joogid.html">Joogid</a></li><li><a href="sinu-sundmus.html">Sinu sündmus</a></li><li><a href="ettevotetele.html">Ettevõtetele</a></li><li><a href="sundmused.html">Avalikud sündmused</a></li><li><a href="galerii.html">Galerii</a></li><li><a href="lood.html">Botiku lood</a></li><li><a href="kontakt.html">Kontakt</a></li></ul>
     <ul><li><a href="https://www.instagram.com/botik_bar">Instagram</a></li><li><a href="https://www.facebook.com/botikbar">Facebook</a></li><li><a href="https://open.spotify.com/playlist/0K9u1KE7qdhgULZRkHGKU1">Spotify</a></li></ul>
     <ul><li><a href="tel:+37259089283">+372 5908 9283</a></li><li><a href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a></li><li><a href="privaatsus.html">Privaatsus</a></li><li><button type="button" class="linkbtn" data-cookies>Küpsiste seaded</button></li></ul>
   </div>

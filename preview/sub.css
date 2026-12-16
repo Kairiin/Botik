@@ -501,6 +501,8 @@ footer .linkbtn:hover{color:var(--blush)}
 .cc .set{display:grid;gap:var(--s2)}.cc .set[hidden]{display:none}
 .cc label{display:flex;gap:var(--s2);align-items:center;min-height:32px}
 @media(max-width:560px){.cc{left:0;right:0;bottom:0;max-width:none;border-radius:var(--r) var(--r) 0 0}}
+.flexi ul{list-style:none;display:grid;gap:var(--s3);max-width:66ch;padding:0}
+.flexi ul li{padding:0}
 
 header nav a[aria-current],.menu a[aria-current]{text-decoration:underline}
 .tbl{width:100%;border-collapse:collapse;margin:var(--s4) 0}

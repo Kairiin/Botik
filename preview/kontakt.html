@@ -19,7 +19,7 @@
 
 <title>Kontakt · Botik</title>
 <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="sub.css?50e7be44">
+<link rel="stylesheet" href="sub.css?1ae0c009">
 </head>
 <body>
 <header>
@@ -27,57 +27,20 @@
   <a class="logo" href="index.html"><img src="img/Untitled-5_block.png" alt="Botik, baar ja aed" width="600" height="241"></a>
   <nav aria-label="Peamenüü"><span><a href="siseruumid.html">Siseruumid</a><a href="aed.html">Aed</a></span><span><a href="sinu-sundmus.html">Sinu sündmus</a><a href="ettevotetele.html">Ettevõtetele</a><a href="sundmused.html">Avalikud sündmused</a></span><span><a href="galerii.html">Galerii</a><a href="lood.html">Botiku lood</a><a href="kontakt.html" aria-current="page">Kontakt</a></span><span><a href="en.html" lang="en" hreflang="en" lang="en">EN</a></span></nav>
   <div class="right">
-    <details class="menu"><summary aria-label="Menüü"><span class="ico ico-menu" aria-hidden="true"></span><span class="t">Menüü</span></summary><div><section><b>Ruumid</b><a href="siseruumid.html">Siseruumid</a><a href="aed.html">Aed</a></section><section><b>Sündmused</b><a href="sinu-sundmus.html">Sinu sündmus</a><a href="ettevotetele.html">Ettevõtetele</a><a href="sundmused.html">Avalikud sündmused</a></section><section><b>Botikust</b><a href="galerii.html">Galerii</a><a href="lood.html">Botiku lood</a><a href="kontakt.html" aria-current="page">Kontakt</a><a href="en.html" lang="en" hreflang="en" lang="en">EN</a></section></div></details>
+    <details class="menu"><summary aria-label="Menüü"><span class="ico ico-menu" aria-hidden="true"></span><span class="t">Menüü</span></summary><div><section><b>Ruumid</b><a href="siseruumid.html">Siseruumid</a><a href="aed.html">Aed</a><a href="joogid.html">Joogid</a></section><section><b>Sündmused</b><a href="sinu-sundmus.html">Sinu sündmus</a><a href="ettevotetele.html">Ettevõtetele</a><a href="sundmused.html">Avalikud sündmused</a></section><section><b>Botikust</b><a href="galerii.html">Galerii</a><a href="lood.html">Botiku lood</a><a href="kontakt.html" aria-current="page">Kontakt</a><a href="en.html" lang="en" hreflang="en" lang="en">EN</a></section></div></details>
     <a class="call" href="tel:+37259089283" aria-label="Helista +372 5908 9283"><span class="ico ico-phone" aria-hidden="true"></span><span class="t">Helista</span></a>
-    <a class="btn" href="#paring">Küsi pakkumist</a>
+    <a class="btn" href="index.html#paring">Küsi pakkumist</a>
   </div>
 </header>
 <main class="page" id="main" tabindex="-1">
-<section class="hero"><img src="img/g21.jpg" alt=""><div class="card"><h1>Kontakt</h1><p>Marati 5a, Põhjala tehas, Kopli.</p><a class="btn" href="#paring">Küsi pakkumist</a></div></section>
-<div class="text"><p>Mõni küsimus jäi õhku? Võta meiega ühendust.</p><p>Juula<br><a href="tel:+37259089283">+372 5908 9283</a><br><a href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a></p><p>Botik ja aed OÜ, reg 14717492<br>Marati 5a, 11712 Tallinn</p><p>Trammid 1 ja 2, bussid 32 ja 72.</p><p>Tahad ruume enne näha? Kirjuta või helista, siis lepime kokku aja, millal saad tulla.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Marati+5a+Tallinn">Ava kaardil</a></p></div><div class="shots"><div><img src="https://media.voog.com/0000/0046/7833/photos/kontakt_block.jpg" alt="Foto Botikust" loading="lazy"></div></div><section class="plan quick" id="kirjuta">
-    <h2>Kirjuta meile</h2>
-    <p>Kirjuta lühidalt oma mõtted või jäta kontakt, siis võtame ühendust.</p>
-    <form class="quick-form" novalidate>
-      <label for="q-name">Nimi <input id="q-name" name="name" autocomplete="name" required></label>
-      <label for="q-contact">E-post või telefon <input id="q-contact" name="contact" autocomplete="email" required></label>
-      <label for="q-msg">Sinu sõnum <textarea id="q-msg" name="msg" rows="4"></textarea></label>
-      <button class="btn" type="submit">Saada sõnum</button>
-      <p class="sent" role="status"></p>
-      <p class="fine">Kasutame sinu andmeid ainult vastamiseks. Vaata <a href="privaatsus.html">privaatsustingimusi</a>.</p>
-    </form>
-  </section>
-<p class="comm">Botik on kogukonna maja: lisaks sinu sündmusele on siin ruumi alustavatele loojatele ja naabritele. <a href="kogukond.html">Loe, kuidas</a>.</p>
-<section class="plan block" id="paring">
-    <h2>Milline sündmus sul mõttes on?</h2>
-    <form id="planner">
-      <div>
-        <label for="guests">Külaliste arv <output class="n" id="count" for="guests">50</output>
-          <input id="guests" name="guests" type="range" min="15" max="500" step="5" value="50">
-        </label>
-        <label for="month">Millal toimub <select id="month" name="month"></select></label>
-        <div class="answer" aria-live="polite" id="answer"></div>
-      </div>
-      <div>
-        <label for="kava">Sündmuse liik <select id="kava" name="kava"><option value="">Muu või veel otsustamata</option><option value="suvepaev">Firma suvepäev</option><option value="joulupidu">Firma jõulu- või tänupidu</option><option value="seminar">Seminar ja õhtu</option><option value="koolitus">Koolitus või töötuba päeval</option><option value="tiimipaev">Päevane tiimipäev</option><option value="naisteohtu">Naisteõhtu või väike seltskond</option>
-<option value="pidu">Sünnipäev tantsuga</option><option value="pulm">Pulm või tervitusõhtu</option><option value="pikklaud">Pika laua õhtu</option><option value="teema">Teemapidu</option><option value="djpidu">DJ-pidu</option><option value="yhispidu">Ühispidu sõbraga</option><option value="lopupidu">Lõpupidu</option><option value="juubel">Juubel</option><option value="noored">Noorte sünnipäev</option><option value="yllatus">Üllatuspidu</option><option value="pere">Aastapäev või pereüritus</option><option value="klient">Kliendiüritus</option><option value="piletiohtu">Piletiõhtu korraldajale</option></select></label>
-        <div class="pair"><label for="food">Toit <select id="food" name="food"><option>Veel ei tea</option><option>Soovime partnerilt</option><option>Toome ise</option></select></label>
-        <label for="date">Kuupäev, kui on teada <input id="date" name="date" type="date"></label></div>
-        <div class="pair"><label for="company">Ettevõte (kui on) <input id="company" name="company" autocomplete="organization"></label>
-        <label for="phone">Telefon <input id="phone" name="phone" type="tel" autocomplete="tel"></label></div>
-        <label for="name">Nimi <input id="name" name="name" autocomplete="name" required></label>
-        <label for="email">E-post <input id="email" name="email" type="email" autocomplete="email" required></label>
-        <label for="idea">Räägi oma plaanist <textarea id="idea" name="idea" rows="4"></textarea></label>
-        <button class="btn" type="submit">Küsi pakkumist</button>
-        <p class="sent" id="sent" role="status"></p>
-        <p>Võid ka otse kirjutada <a id="ask" href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a> või helistada <a href="tel:+37259089283">+372 5908 9283</a>.</p>
-      </div>
-    </form>
-  </section>
+<section class="hero"><img src="img/g21.jpg" alt=""><div class="card"><h1>Kontakt</h1><p>Marati 5a, Põhjala tehas, Kopli.</p><a class="btn" href="index.html#paring">Küsi pakkumist</a></div></section>
+<div class="text"><p>Mõni küsimus jäi õhku? Võta meiega ühendust.</p><p>Juula<br><a href="tel:+37259089283">+372 5908 9283</a><br><a href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a></p><p>Botik ja aed OÜ, reg 14717492<br>Marati 5a, 11712 Tallinn</p><p>Trammid 1 ja 2, bussid 32 ja 72.</p><p>Tahad ruume enne näha? Kirjuta või helista, siis lepime kokku aja, millal saad tulla.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Marati+5a+Tallinn">Ava kaardil</a></p></div><div class="shots"><div><img src="https://media.voog.com/0000/0046/7833/photos/kontakt_block.jpg" alt="Foto Botikust" loading="lazy"></div></div>  <section class="plan quick" id="kirjuta"><h2>Kirjuta meile</h2><p>Kirjuta lühidalt oma mõtted või jäta kontakt, siis võtame ühendust.</p><form class="quick-form" novalidate><label for="q-name">Nimi <input id="q-name" name="name" autocomplete="name" required></label><label for="q-contact">E-post või telefon <input id="q-contact" name="contact" autocomplete="email" required></label><label for="q-msg">Sinu sõnum <textarea id="q-msg" name="msg" rows="4"></textarea></label><button class="btn" type="submit">Saada sõnum</button><p class="sent" role="status"></p><p class="fine">Kasutame sinu andmeid ainult vastamiseks. Vaata <a href="privaatsus.html">privaatsustingimusi</a>.</p></form></section>
+<p class="comm">Botik on kogukonna maja: siia on teretulnud nii alustavad loojad kui need, kes tahavad lihtsalt oma sünnipäeva, firmapidu või tiimipäeva pidada. <a href="kogukond.html">Loe, kuidas</a>.</p>
 </main>
 <footer>
   <div class="cols">
     <ul><li>Botik ja aed OÜ</li><li>Marati 5a</li><li>11712 Tallinn</li></ul>
-    <ul><li><a href="siseruumid.html">Siseruumid</a></li><li><a href="aed.html">Aed</a></li><li><a href="sinu-sundmus.html">Sinu sündmus</a></li><li><a href="ettevotetele.html">Ettevõtetele</a></li><li><a href="sundmused.html">Avalikud sündmused</a></li><li><a href="galerii.html">Galerii</a></li><li><a href="lood.html">Botiku lood</a></li><li><a href="kontakt.html">Kontakt</a></li></ul>
+    <ul><li><a href="siseruumid.html">Siseruumid</a></li><li><a href="aed.html">Aed</a></li><li><a href="joogid.html">Joogid</a></li><li><a href="sinu-sundmus.html">Sinu sündmus</a></li><li><a href="ettevotetele.html">Ettevõtetele</a></li><li><a href="sundmused.html">Avalikud sündmused</a></li><li><a href="galerii.html">Galerii</a></li><li><a href="lood.html">Botiku lood</a></li><li><a href="kontakt.html">Kontakt</a></li></ul>
     <ul><li><a href="https://www.instagram.com/botik_bar">Instagram</a></li><li><a href="https://www.facebook.com/botikbar">Facebook</a></li><li><a href="https://open.spotify.com/playlist/0K9u1KE7qdhgULZRkHGKU1">Spotify</a></li></ul>
     <ul><li><a href="tel:+37259089283">+372 5908 9283</a></li><li><a href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a></li><li><a href="privaatsus.html">Privaatsus</a></li><li><button type="button" class="linkbtn" data-cookies>Küpsiste seaded</button></li></ul>
   </div>
@@ -94,46 +57,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelector('.hero .card')?.classList.add('shutter-card');
 document.querySelector('.hero>img')?.classList.add('drift-img');
 document.querySelectorAll('.page>:not(.hero) h2,.split>img,.split>.gal,.facts li,.cards>li,.logos li,.shots>div,.text>p,.page details.q,.story dl').forEach((el,i)=>{el.classList.add('rise');el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
-</script>
-<script>
-// Planner: only facts from botikaed.ee's own FAQ. No per-room capacities are published.
-const months='jaanuar veebruar märts aprill mai juuni juuli august september oktoober november detsember'.split(' ');
-const $=id=>document.getElementById(id);
-const isWinter=m=>m===12||m<=3;
-function advice(n,m,kava){
-  // [status, text]: yes = saab, no = ei saa, ask = lepime kokku
-  // Answer for the whole house first (halls and garden together), room limits only where they apply.
-  const out=[];
-  if(isWinter(m)) out.push(n<=100?['yes','Talvel mahub umbes sada inimest, sinu seltskond sobib.']:['no','Talvel mahub umbes sada inimest. Suurema seltskonnaga vaata aprilli kuni novembrit või kirjuta meile.']);
-  else if(n>450) out.push(['ask','Üle 450 külalise puhul lepime lahenduse koos kokku.']);
-  else if(n<50) out.push(['yes','Väiksemale seltskonnale sobivad klaasmaja, väike saal ja aed.']);
-  else out.push(['yes',n>200?`${n} külalist mahub: suur saal, väike saal ja aed koos.`:`${n} külalist mahub ära.`]);
-  if(kava==='seminar'&&n>200) out.push(['ask','Istudes seminariks on suures saalis kuni 200 kohta, suurema puhul räägime.']);
-  if(m>=6&&m<=9) out.push(['ask','Katuseaed on sel kuul hooajal, lepime eraldi kokku.']);
-  return out;
-}
-const states=(n,m,k)=>advice(n,m,k).map(a=>a[0]).join();
-console.assert(states(390,8,'teema')==='yes,ask'&&states(300,5,'seminar')==='yes,ask'&&states(300,5)==='yes'&&states(500,7)==='ask,ask'&&states(100,12)==='yes'&&states(110,3)==='no','planner');
-const WORD={yes:'Saab: ',no:'Ei saa: ',ask:'Lepime kokku: '};
-months.forEach((name,i)=>$('month').add(new Option(name,i+1)));
-$('month').value=new Date().getMonth()+1;
-function update(){
-  const n=+$('guests').value,m=+$('month').value;
-  $('count').value=n>450?'450+':n;
-  $('answer').replaceChildren(...advice(n,m,$('kava').value).map(([k,t])=>{const p=Object.assign(document.createElement('p'),{className:k,textContent:t});p.prepend(Object.assign(document.createElement('span'),{className:'sr',textContent:WORD[k]}));return p}));
-  document.querySelectorAll('[data-season]').forEach(li=>{const[a,b]=li.dataset.season.split(',').map(Number);li.classList.toggle('off',m<a||m>b)});
-  $('ask').href='mailto:botik@pohjalatehas.ee?subject='+encodeURIComponent(`Päring: ${n>450?'450+':n} külalist, ${months[m-1]}`)+'&body='+encodeURIComponent(`Tere!\n\nPlaanime sündmust: ${n>450?'450+':n} külalist, kuu: ${months[m-1]}.\nSündmus: ${$('kava').selectedOptions[0].text}\nToit: ${$('food').value}\nKuupäev: ${$('date').value}\nSisu: ${$('idea').value}\n${$('name').value} ${$('company').value} ${$('phone').value}`);
-}
-$('date').addEventListener('input',()=>{const m=+$('date').value.slice(5,7);if(m)$('month').value=m});
-$('planner').addEventListener('input',()=>{$('sent').textContent='';update()});
-// shortcut: preview sends nothing, replace with a Voog form when moving to Voog
-$('planner').addEventListener('submit',e=>{e.preventDefault();$('sent').textContent='See on eelvaade: päringut ei saadetud. Kirjuta või helista meile.'});
-const pick=k=>{$('kava').value=k;if(k==='joulupidu')$('month').value=12;update()};
-document.querySelectorAll('[data-kava]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();pick(a.dataset.kava);$('paring').scrollIntoView()}));
-const wanted=new URLSearchParams(location.search).get('kava');
-if([...$('kava').options].some(o=>o.value===wanted))pick(wanted);
-document.querySelectorAll('[data-month]').forEach(a=>a.addEventListener('click',()=>{$('month').value=a.dataset.month;$('date').value='';update()}));
-update();
 </script>
 </body>
 </html>
