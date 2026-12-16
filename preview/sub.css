@@ -188,8 +188,8 @@ footer{min-height:0}
 footer svg{max-width:424px;fill:var(--green)}
 .cards>li{background:none;padding:0}
 .winter{grid-template-columns:repeat(2,minmax(0,1fr))}
-.brief,.discover,.paths,.public{padding:var(--s9) var(--m)}
-.brief h2,.discover h2,.paths h2,.public h2{margin-bottom:var(--s6)}
+.brief,.discover,.paths,.public,.community{padding:var(--s9) var(--m)}
+.brief h2,.discover h2,.paths h2,.public h2,.community h2{margin-bottom:var(--s6)}
 .brief dl{display:grid;grid-template-columns:10em minmax(0,62ch);gap:var(--s3) var(--s5)}
 .brief dt{color:var(--deepgreen);font-weight:700}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s7)}
@@ -472,7 +472,7 @@ details.q summary::after{margin-top:0}
 /* puhastus: hero video ilma YouTube'i äärteta, vahed 64, ilma navigatsiooni joonteta */
 .hero-media iframe{width:max(125cqw,222.2cqh);height:max(125cqh,70.3cqw)}
 @media (max-width:640px){.hero>img{height:56svh}}
-.brief,.discover,.paths,.public,.clients,.winter,.plan,.packs,.how.block,.plan.block,.born.block,.faq.block{padding-block:var(--s7)}
+.brief,.discover,.paths,.public,.community,.clients,.winter,.plan,.packs,.how.block,.plan.block,.born.block,.faq.block{padding-block:var(--s7)}
 header nav>span{border-left:0}
 .menu div b{border-bottom:0}
 .plan input:user-invalid,.plan select:user-invalid,.plan textarea:user-invalid{outline:2px solid var(--error);outline-offset:2px}

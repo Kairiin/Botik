@@ -5,7 +5,7 @@ root = pathlib.Path(__file__).parent
 out = root / 'preview'
 data = json.loads((root / 'pages.json').read_text())
 LINKS = {'baar': 'siseruumid.html', 'aed': 'aed.html', 'sinu-sundmus': 'sinu-sundmus.html', 'ettevotetele': 'ettevotetele.html',
-         'toimumas': 'sundmused.html', 'galerii': 'galerii.html', 'blogi': 'lood.html', 'kontakt': 'kontakt.html', 'en': 'en.html', 'teemad': 'teemad.html', 'lugu-kairiin': 'lugu-kairiin.html', 'teema-disko': 'teema-disko.html', 'teema-pikk-laud': 'teema-pikk-laud.html', 'teema-talvine-loke': 'teema-talvine-loke.html', 'teema-aiapidu': 'teema-aiapidu.html', 'teema-tanavatoit': 'teema-tanavatoit.html', 'teema-kevadlaat': 'teema-kevadlaat.html'}
+         'toimumas': 'sundmused.html', 'galerii': 'galerii.html', 'blogi': 'lood.html', 'kontakt': 'kontakt.html', 'en': 'en.html', 'teemad': 'teemad.html', 'lugu-kairiin': 'lugu-kairiin.html', 'kogukond': 'kogukond.html', 'lugu-juula': 'lugu-juula.html', 'lugu-iriin': 'lugu-iriin.html', 'teema-disko': 'teema-disko.html', 'teema-pikk-laud': 'teema-pikk-laud.html', 'teema-talvine-loke': 'teema-talvine-loke.html', 'teema-aiapidu': 'teema-aiapidu.html', 'teema-tanavatoit': 'teema-tanavatoit.html', 'teema-kevadlaat': 'teema-kevadlaat.html'}
 
 index = (out / 'index.html').read_text()
 for slug, file in LINKS.items():
@@ -292,6 +292,24 @@ page('lugu-kairiin', 'Kairiin: mida ma Botikus teen', '<div class="text"><p><str
      '<h2>Üks tavaline päev</h2><p>[Mis hommikul esimesena ette võtad ja millega päev lõpeb.]</p>'
      '<h2>Minu lemmiknurk</h2><p>[Koht Botikus, mis sulle kõige rohkem meeldib, ja miks.]</p></div>')
 
+
+DR = '<p><strong>Mustand, mitte avaldamiseks.</strong> Kohad [nurksulgudes] täidab inimene ise; midagi ei ole tema kohta välja mõeldud.</p>'
+def person(slug, name, extra):
+    page(slug, name + ': mida ma Botikus teen', '<div class="text">' + DR
+         + f'<h2>Kes ma olen</h2><p>[Mina olen {name}. Üks-kaks lauset: kust tuled ja kuidas Botikusse jõudsid.]</p>'
+         + extra + '<h2>Üks tavaline päev</h2><p>[Mis hommikul esimesena ette võtad, mis päeval juhtub ja millega päev lõpeb. Näiteks: kes tuleb, mida valmis seada, mis kell uks lahti.]</p>'
+         '<h2>Minu lemmiknurk</h2><p>[Koht Botikus, mis sulle kõige rohkem meeldib, ja miks.]</p>'
+         '<h2>Kellele ma tahaksin ust avada</h2><p>[Missugust alustajat, loojat või kogukonnaprojekti tahaksid siin näha?]</p></div>')
+person('lugu-juula', 'Juula', '<h2>Mida ma teen</h2><p>[Sinu ülesanded: päringud, kokkulepped, päev kohapeal. Telefoni +372 5908 9283 vastad sina.]</p>')
+person('lugu-iriin', 'Iriin', '<h2>Mida ma teen</h2><p>[Iriini ülesanded Botikus, tavaliste sõnadega.]</p>')
+page('kogukond', 'Botik ja kogukond', '<div class="text"><p><strong>Mustand: kontrolli ja täienda enne avaldamist.</strong></p>'
+     '<p>Botik ei ole ainult sündmuskoht. Avasime 2019. aasta kevadel, kui Põhjala tehas oli alles ärkamas, ja tahtsime baari, kuhu saab tulla kogu perega. Tehas oli kunagi kummivabrik, nüüd on see koht, kus inimesed teevad, näevad ja kohtuvad.</p>'
+     '<h2>Ruum väikestele loojatele</h2><p>Meie ruumid, aed ja lava on mõeldud ka neile, kes alles alustavad: muusikud, humoristid, mälumängurid, käsitöölised, moe- ja kunstiinimesed. Sina tood sisu, meie ruumi, tehnika ja kohapealse abi. [Täida: mis tingimustel alustajaid toetame, näiteks soodsam hind, ühine pilet, tehnika, reklaam.]</p>'
+     '<h2>Mida siin juba on juhtunud</h2><ul><li>Komöödia ja stand-up õhtud (Comedy Estonia).</li><li>Mälupuravik ja teised mängud.</li><li>Aiakontserdid ja Sofar Soundsi õhtud.</li><li>Moeshow (ERKI) ja kokteiliõhtud (World Class).</li><li>Koerte sõbrapäev, kus tutvusid inimesed ja nende koerad.</li></ul>'
+     '<h2>Kuidas alustada</h2><p>Räägi meile oma ideest, kasvõi poolikust. Vaatame koos, mis formaat ja kuupäev sobib. Vaata ka kaarti <a href="sinu-sundmus.html">Korralda oma piletiõhtu</a> või <a href="index.html#paring">kirjuta meile</a>.</p>'
+     '<h2>Meie inimesed</h2><p>Botikus on näod, mitte kontor: <a href="lugu-juula.html">Juula</a>, <a href="lugu-iriin.html">Iriin</a> ja <a href="lugu-kairiin.html">Kairiin</a> räägivad, mida nad siin teevad. [Lisa ka Tanel.]</p>'
+     '<h2>Üks päev Botikus</h2><p>Loe, <a href="blogi-botik-paeval-ja-ohtul.html">kuidas üks reede võib siin kulgeda</a>.</p></div>' + gal('Botik kogukonnas', ['h12-19', '6-3_kontsert9', '6-5_Aed_ohtu']))
+
 from posts import POSTS, DRAFT
 LINKS.update({slug: slug + '.html' for slug, *_ in POSTS})
 for slug, title, pics, lead, secs in POSTS:
@@ -308,6 +326,7 @@ for (title, start, slug), pics in zip(stories, STORY_PICS):
     first = next(v for t, v in data['blogi'] if v.startswith(start))
     teaser = first[:220].rsplit(' ', 1)[0] + ' …'
     body += split(gal(e(title), pics), '', e(title), f'<p>{e(teaser)}</p><p><a href="https://botikaed.ee/blogi/{slug}">Loe kogu lugu (praegusel saidil)</a></p>')
+body += split(gal('Juula', ['h12-05']), '', 'Juula: mida ma Botikus teen', '<p>Mustand: lugu ootab täiendamist.</p><p><a href="lugu-juula.html">Loe mustandit</a></p>') + split(gal('Iriin', ['h12-19']), '', 'Iriin: mida ma Botikus teen', '<p>Mustand: lugu ootab täiendamist.</p><p><a href="lugu-iriin.html">Loe mustandit</a></p>') + split(gal('Botik kogukonnas', ['6-3_kontsert9']), '', 'Botik ja kogukond', '<p>Ruum väikestele loojatele, alustajatele ja naabritele.</p><p><a href="kogukond.html">Loe lähemalt</a></p>')
 page('blogi', 'Botiku lood', body)
 
 page('kontakt', 'Kontakt', '<div class="text"><p>Mõni küsimus jäi õhku? Võta meiega ühendust.</p>'
