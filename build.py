@@ -156,7 +156,7 @@ FAQS = {
   ('Kas ruum on talvel soe?', 'Jah. Väike saal on soe aastaringselt ja klaasmajas on kamin. Talvel mahub Botikusse kokku umbes sada inimest.'),
   ('Kuidas toitlustus käib?', 'Toidu pakub meie partner Kopli Köök üle ukse, suvel aiaköök või sinu oma toitlustaja kokkuleppel.'),
   ('Kas päevase seminari järel saab õhtu jätkata?', 'Jah. Sama koht sobib päevaks ja õhtuks, pidu võib kesta kella kaheni ja kokkuleppel kauem.'),
-  ('Kuhu saab parkida?', 'Meil on tasuta parkimine.'),
+  ('Kuhu saab parkida?', 'Meil on tasuta parkimine Botikust mere poole ning Põhjala tehase parklas saab parkida 3 tundi tasuta.'),
   ('Kuidas Botikusse jõuab?', 'Aadress on Marati 5a, Põhjala tehas, Kopli, Tallinn. Kohale viivad trammid 1, 2 ja 6 ning bussid 32 ja 72.'),
  ],
  'ettevotetele': [
@@ -384,9 +384,9 @@ body += split(gal('Botik kogukonnas', ['6-3_kontsert9']), '', 'Botik ja kogukond
 page('blogi', 'Botiku lood', body)
 
 WHERE = ('<section class="where"><h2>Kuidas Botikusse jõuab</h2><div class="where-grid"><div class="route"><ul>'
-         '<li><strong>Tramm</strong> 1, 2 ja 6</li><li><strong>Buss</strong> 32 ja 72</li><li><strong>Parkimine</strong> meil on tasuta parkimine</li><li><strong>Aadress</strong> Marati 5a, Põhjala tehas, Kopli, Tallinn</li></ul>'
+         '<li><strong>Tramm</strong> 1, 2 ja 6</li><li><strong>Buss</strong> 32 ja 72</li><li><strong>Parkimine</strong> tasuta Botikust mere poole ja 3 tundi tasuta Põhjala tehase parklas</li><li><strong>Aadress</strong> Marati 5a, Põhjala tehas, Kopli, Tallinn</li></ul>'
          '<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Marati+5a+Tallinn">Ava kaardil</a></p></div>'
-         '<div class="gmap" data-gmap="https://www.google.com/maps?q=Marati+5a,+Tallinn&amp;output=embed"><p>Kaardi laadimisel kasutame Google Mapsi, mis võib seada küpsiseid. Vt <a href="privaatsus.html#kupsised">privaatsustingimusi</a>.</p><button type="button" class="btn">Näita kaarti</button></div></div>'
+         '<div class="gmap on"><iframe src="https://www.google.com/maps?q=Marati+5a,+Tallinn&amp;output=embed" title="Botiku asukoht kaardil: Marati 5a, Tallinn" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div>'
          + '</section>\n')
 
 page('kontakt', 'Kontakt', '<div class="contact-top"><div class="text"><p>Mõni küsimus jäi õhku? Võta meiega ühendust.</p>'
@@ -404,7 +404,7 @@ page('privaatsus', 'Privaatsustingimused', '<div class="text"><p>Kehtivad alates
  '<p>Mõni neist teenustest võib andmeid töödelda väljaspool Euroopa Liitu. Sel juhul kaitsevad andmeid Euroopa Komisjoni kinnitatud lepingutingimused või EL–USA andmekaitseraamistik.</p>'
  '<h2>Kui kaua andmeid hoiame</h2><ul><li>Kliendiandmed (kes on Botikus ürituse korraldanud): kuni 7 aastat pärast viimast üritust või suhtlust.</li><li>Päringud, millest üritust ei tulnud: kuni 5 aastat pärast viimast suhtlust.</li><li>Arved: 7 aastat, nagu nõuab raamatupidamise seadus.</li><li>Turundusnõusolek: kuni võtad selle tagasi.</li><li>Küpsised: kuni 2 aastat või kuni muudad oma valikut.</li></ul>'
  '<h2 id="kupsised">Küpsised</h2><ul><li><strong>Vajalikud:</strong> hoiavad lehe töös ja jätavad meelde sinu küpsisevaliku.</li><li><strong>Statistika:</strong> Google Analytics, et näha, kuidas lehte kasutatakse.</li><li><strong>Reklaam:</strong> Meta Pixel ja Google\'i küpsised, et näidata Botiku reklaami inimestele, kes on lehte külastanud.</li></ul>'
- '<p>Statistika- ja reklaamiküpsised laaditakse ainult sinu nõusolekul. Valikut saad igal ajal muuta lehe allosas lingiga „Küpsiste seaded“. <button type="button" class="linkbtn" data-cookies>Ava küpsiste seaded</button></p>'
+ '<p>Kontakti lehel on Google Mapsi kaart, mis laetakse kohe ja mille kaudu Google võib seada oma küpsised.</p><p>Statistika- ja reklaamiküpsised laaditakse ainult sinu nõusolekul. Valikut saad igal ajal muuta lehe allosas lingiga „Küpsiste seaded“. <button type="button" class="linkbtn" data-cookies>Ava küpsiste seaded</button></p>'
  '<h2>Sinu õigused</h2><p>Sul on õigus oma andmetega tutvuda, neid parandada, lasta need kustutada, piirata nende kasutamist ja esitada vastuväide. Nõusoleku saad igal ajal tagasi võtta. Kirjuta meile: <a href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a>.</p>'
  '<p>Kui leiad, et oleme sinu andmeid valesti kasutanud, võid pöörduda <a href="https://www.aki.ee">Andmekaitse Inspektsiooni</a> poole.</p>'
  '<h2 lang="en">Privacy policy (in English)</h2><p lang="en">Botik ja Aed OÜ (reg. code 14717492, registered address Ketta tn 2, Tallinn; Botik is located at Marati 5a, Tallinn; botik@pohjalatehas.ee) processes the data you give us when you send an enquiry or book an event (name, e-mail, phone, company, event details) to answer you and organise the event. We send newsletters only with your consent. Statistics and advertising cookies (Google Analytics, Meta Pixel, Google Ads) are used only with your consent; change your choice with the “Cookie settings” link at the bottom of the page. Our service providers are Zoho, Google, Meta, Voog and our accountant. We keep client data up to 7 years after the last event or contact, enquiries that did not lead to an event up to 5 years, invoices 7 years. You have the right to access, correct or delete your data, restrict or object to its use, and withdraw consent at any time. Contact us, or the Estonian Data Protection Inspectorate (aki.ee).</p></div>')
@@ -462,7 +462,7 @@ pages = ['https://botikaed.ee/'] + ['https://botikaed.ee/' + f.removesuffix('.ht
 - [Kontakt](https://botikaed.ee/kontakt)
 
 ## Faktid
-- Aadress: Marati 5a, 11712 Tallinn (Põhjala tehas, Kopli). Trammid 1, 2 ja 6, bussid 32 ja 72. Meil on tasuta parkimine. Meil on tasuta parkimine.
+- Aadress: Marati 5a, 11712 Tallinn (Põhjala tehas, Kopli). Trammid 1, 2 ja 6, bussid 32 ja 72. Meil on tasuta parkimine Botikust mere poole ning Põhjala tehase parklas saab parkida 3 tundi tasuta. Meil on tasuta parkimine Botikust mere poole ning Põhjala tehase parklas saab parkida 3 tundi tasuta.
 - Telefon +372 5908 9283, e-post botik@pohjalatehas.ee.
 - Ruumid: suur saal 200 m², väike saal 45 m², torni terrass 20 m², aia klaasmaja 20 m², katuseaed 200 m².
 - Mahutavus: 15–450+ külalist, talvel umbes 100. Seminariks suures saalis kuni 200 istekohta.
