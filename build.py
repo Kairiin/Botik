@@ -267,6 +267,7 @@ page('baar', 'Siseruumid', '<div class="text">' + paras(v for t, v in texts('baa
      + split(gal('Suur saal', SUUR), '', 'Suur saal', tiles([('area', '200 m², lagi 4 m'), ('users', 'konverents kuni 200 istekohta'), ('music', 'kontsert 450+ inimesele aprillist novembrini'), ('mic', 'helisüsteem, mikrofon, projektor, meeleoluvalgus')]))
      + split(gal('Väike saal', VAIKE), '', 'Väike saal', tiles([('area', '45 m²'), ('users', 'hubane, väiksemale seltskonnale'), ('flame', 'soe ka talvel, päris kaminatuli')]))
      + split(gal('Baar', BAAR), '', 'Baar ja aed ühes', paras(['Kokteilid, veinid, õlu ja alkoholivabad joogid. Joogi saab ka otse aknabaarist aeda.']))
+     + split(gal('Tualetid', ['wc']), '', 'Tualetid', paras(['Valged plaadid, mustad uksed ja rohelus.']))
      + '<h2>Pildid saalidest ja baarist</h2>' + gal('Saalid ja baar', SAAL + PEOD, 'album'))
 aed = [v for t, v in texts('aed', ('p',))]
 page('aed', 'Aed', '<div class="text">' + paras(aed[:1]) + '</div>'
