@@ -110,8 +110,7 @@ def block(name, only=None):
     return s
 HERO = {'seminariruum': ('g4.jpg', 'Seminariruum ja koolituspaik Tallinnas Koplis: projektor, heli ja soe saal, toit Kopli Köögist, 15–200 osalejat.'), 'baar': ('g4.jpg', 'Peo- ja üritusruumid Tallinnas Koplis.'), 'aed': ('g5.jpg', 'Metsik sala-aed, lõke ja klaasmaja.'),
         'sinu-sundmus': ('g15.jpg', 'Sünnipäevast kontserdini, 15–450+ külalist.'), 'ettevotetele': ('g55.jpg', 'Suvepäev, jõulupidu või seminar. Tulete kohale, ülejäänu sünnib koos meiega.'),
-        'toimumas': ('g13.jpg', 'Muusika, komöödia ja kogukonnaõhtud.'), 'blogi': ('g44.jpg', 'Inimesed, aed ja õhtud.'),
-        'kontakt': ('g21.jpg', 'Marati 5a, Põhjala tehas, Kopli.')}
+        'toimumas': ('g13.jpg', 'Muusika, komöödia ja kogukonnaõhtud.'), 'blogi': ('g44.jpg', 'Inimesed, aed ja õhtud.')}
 # the enquiry form and its script live only in index.html; the company page gets a copy
 FORM = re.search(r'<section class="plan block" id="paring">.*?</section>', index, re.S).group(0).replace(' class="rise"', '')
 QUICK = '  <section class="plan quick" id="kirjuta"><h2>Kirjuta meile</h2><p>Kirjuta lühidalt oma mõtted või jäta kontakt, siis võtame ühendust.</p><form class="quick-form" novalidate><label for="q-name">Nimi <input id="q-name" name="name" autocomplete="name" required></label><label for="q-contact">E-post või telefon <input id="q-contact" name="contact" autocomplete="email" required></label><label for="q-msg">Sinu sõnum <textarea id="q-msg" name="msg" rows="4"></textarea></label><button class="btn" type="submit">Saada sõnum</button><p class="sent" role="status"></p><p class="fine">Kasutame sinu andmeid ainult vastamiseks. Vaata <a href="privaatsus.html">privaatsustingimusi</a>.</p></form></section>'
@@ -390,10 +389,10 @@ WHERE = ('<section class="where"><h2>Kuidas Botikusse jõuab</h2><div class="whe
          '<div class="gmap" data-gmap="https://www.google.com/maps?q=Marati+5a,+Tallinn&amp;output=embed"><p>Kaardi laadimisel kasutame Google Mapsi, mis võib seada küpsiseid. Vt <a href="privaatsus.html#kupsised">privaatsustingimusi</a>.</p><button type="button" class="btn">Näita kaarti</button></div></div>'
          + '</section>\n')
 
-page('kontakt', 'Kontakt', '<div class="text"><p>Mõni küsimus jäi õhku? Võta meiega ühendust.</p>'
+page('kontakt', 'Kontakt', '<div class="contact-top"><div class="text"><p>Mõni küsimus jäi õhku? Võta meiega ühendust.</p>'
      '<p>Juula<br><a href="tel:+37259089283">+372 5908 9283</a><br><a href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a></p>'
      '<p>Botik ja aed OÜ, reg 14717492<br>Marati 5a, 11712 Tallinn</p>'
-     '<p>Tahad ruume enne näha? Kirjuta või helista, siis lepime kokku aja, millal saad tulla.</p></div>' + WHERE + photos('kontakt') + QUICK)
+     '<p>Tahad ruume enne näha? Kirjuta või helista, siis lepime kokku aja, millal saad tulla.</p></div><figure class="contact-photo"><img src="img/kontakt.jpg" alt="Juula ja Tanel Botikus" width="1600" height="1600"></figure></div>' + WHERE + QUICK)
 
 page('privaatsus', 'Privaatsustingimused', '<div class="text"><p>Kehtivad alates 10. novembrist 2026. Siin on kirjas, milliseid andmeid Botik sinu kohta kogub, milleks neid kasutame ja millised on sinu õigused.</p>'
  '<h2>Kes andmeid töötleb</h2><p>Botik ja Aed OÜ (registrikood 14717492)<br>Registriaadress: Ketta tn 2, Tallinn<br>Botiku asukoht: Marati 5a, Tallinn (Põhjala tehas)<br>E-post: <a href="mailto:botik@pohjalatehas.ee">botik@pohjalatehas.ee</a></p>'
