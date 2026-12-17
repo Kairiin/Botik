@@ -565,7 +565,7 @@ html,body{overflow-x:clip}
 .split h2{margin:0}
 .split>img{aspect-ratio:4/3;object-fit:cover}
 .split:nth-of-type(even)>:is(img,.gal){order:-1}
-@media (max-width:1000px){.split{grid-template-columns:minmax(0,1fr);gap:var(--s5);margin-top:var(--s7)}.split>:is(img,.gal),.split:nth-of-type(even)>:is(img,.gal){order:-1}}
+@media (max-width:1000px){.split{grid-template-columns:minmax(0,1fr);gap:var(--s4);margin-top:var(--s7)}.split>:is(img,.gal),.split:nth-of-type(even)>:is(img,.gal){order:0}}
 .page h2{margin:var(--s7) 0 var(--s4);font-size:var(--head)}
 .page .cards h3,.page .steps li{font-size:var(--lead)}
 .text{max-width:62ch;display:grid;gap:var(--s4)}

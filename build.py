@@ -55,7 +55,7 @@ html,body{overflow-x:clip}
 .split h2{margin:0}
 .split>img{aspect-ratio:4/3;object-fit:cover}
 .split:nth-of-type(even)>:is(img,.gal){order:-1}
-@media (max-width:1000px){.split{grid-template-columns:minmax(0,1fr);gap:var(--s5);margin-top:var(--s7)}.split>:is(img,.gal),.split:nth-of-type(even)>:is(img,.gal){order:-1}}
+@media (max-width:1000px){.split{grid-template-columns:minmax(0,1fr);gap:var(--s4);margin-top:var(--s7)}.split>:is(img,.gal),.split:nth-of-type(even)>:is(img,.gal){order:0}}
 .page h2{margin:var(--s7) 0 var(--s4);font-size:var(--head)}
 .page .cards h3,.page .steps li{font-size:var(--lead)}
 .text{max-width:62ch;display:grid;gap:var(--s4)}
@@ -315,7 +315,7 @@ page('ettevotetele', 'Ettevõtetele', block('clients') + '<div class="text">' + 
 
 page('toimumas', 'Avalikud sündmused', '<div class="text">'
      + paras(['Botik on aeg-ajalt lahti kõikidele meie sõpradele: kogukonnaüritused, komöödiaõhtud, muusikaüritused ja muudki.',
-              'Kinnitatud sündmused kuupäeva, algusaja ja piletilingiga lisame siia. Praegu leiad need sotsiaalmeediast.'])
+              'Kogu info tulevate sündmuste kohta leiad meie sotsiaalmeediast.'])
      + '<p><a href="https://www.facebook.com/botikbar/events">Facebooki sündmused</a> · <a href="https://www.instagram.com/botik_bar">Instagram</a></p>'
      + '</div><h2>Mis meil on olnud</h2><p class="text">Botik on lava ka loomeinimestele.</p>'
      + split(gal('Näitus', NAITUS), '', 'Näitused', paras(['Fotod ja kunst saalis, akende ja seinte peal, aed taustaks.']))
@@ -366,9 +366,9 @@ for name, pics, txt, q in THEMES:
 page('teemad', 'Teemapeo ideed', '<div class="text"><p>Ei oska peole teemat valida? Siit saad hoogu. Pildid on Botikust ja näitavad meeleolu, mitte valmis kujundust.</p></div>'
      + ''.join(split(gal(n, p), '', n, f'<p>{txt}</p><p><a href="{ARTICLES[n][0]}.html">Loe lähemalt: {n}</a></p>') for n, p, txt, q in THEMES))
 
-page('kogukond', 'Botik ja kogukond', '<div class="text"><p><strong>Mustand: kontrolli ja täienda enne avaldamist.</strong></p>'
+page('kogukond', 'Botik ja kogukond', '<div class="text">'
      '<p>Botik ei ole ainult sündmuskoht. Avasime 2019. aasta kevadel, kui Põhjala tehas oli alles ärkamas, ja tahtsime baari, kuhu saab tulla kogu perega. Tehas oli kunagi kummivabrik, nüüd on see koht, kus inimesed teevad, näevad ja kohtuvad. Siin on ruumi igaühele, kellel on plaan: väikesel loojal ja sünnipäevalapsel, tiimil ja naabril.</p>'
-     '<h2>Alustavale loojale</h2><p>Meie ruumid, aed ja lava on mõeldud ka neile, kes alles alustavad: muusikud, humoristid, mälumängurid, käsitöölised, moe- ja kunstiinimesed. Sina tood sisu, meie ruumi, tehnika ja abikäe. [Täida: mis tingimustel alustajaid toetame.]</p>'
+     '<h2>Alustavale loojale</h2><p>Meie ruumid, aed ja lava on mõeldud ka neile, kes alles alustavad: muusikud, humoristid, mälumängurid, käsitöölised, moe- ja kunstiinimesed. Sina tood sisu, meie ruumi, tehnika ja abikäe. Kirjuta, mida plaanid, ja lepime tingimused koos kokku.</p>'
      '<h2>Sinu päevale ja õhtule</h2><p>Sünnipäev, juubel, pulm, firmapidu, tiimipäev või koolitus: tule oma inimestega ja tunne end koduselt. Aitame läbi mõelda ruumi ja päeva kulgu, meil on kogemust ning oleme koha peal abivalmid. Summa lepime kokku ühe korraga ja varem sättima tulemine ei maksa juurde.</p>'
      '<h2>Mida siin juba on juhtunud</h2><ul><li>Komöödia ja stand-up õhtud (Comedy Estonia).</li><li>Mälupuravik ja teised mängud.</li><li>Aiakontserdid ja Sofar Soundsi õhtud.</li><li>Moeshow (ERKI) ja kokteiliõhtud (World Class).</li><li>Koerte sõbrapäev, kus tutvusid inimesed ja nende koerad.</li></ul>'
      '</div>' + gal('Botik kogukonnas', ['h12-19', '6-3_kontsert9', '6-5_Aed_ohtu']) + QUICK.replace('Kirjuta meile', 'Räägi meile oma ideest').replace('Kirjuta lühidalt oma mõtted või jäta kontakt, siis võtame ühendust.', 'Kas oled looja, korraldad oma päeva või ei tea veel? Kirjuta lühidalt, siis mõtleme koos.'))
