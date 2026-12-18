@@ -153,6 +153,12 @@ SEO = {
  'galerii': dict(title='Galerii: Botiku aed, saalid ja õhtud | Botik', h1='Galerii', desc='Pildid Botiku aiast, saalidest ja sündmustest Põhjala tehases Koplis.'),
  'blogi': dict(title='Botiku lood ja teemapeo ideed | Botik', h1='Botiku lood', desc='Lood ja teemapeo ideed Botikust: inimesed, aed ja nõu sündmuse planeerimiseks.'),
 }
+# longer meta descriptions (audit 17 Dec: some pages were under 80 characters)
+SEO['galerii']['desc'] = 'Pildid Botiku aiast, saalidest, klaasmajast ja õhtutest Põhjala tehases Koplis: peod, kontserdid, firmapäevad ja Bombossa õhtud.'
+SEO['blogi']['desc'] = 'Lood ja teemapeo ideed Botikust: firmasuvepäevade korraldamine, loodus linna keskel ja Botiku sünnipäev. Inspiratsiooni sinu sündmuseks Koplis.'
+SEO['teemad'] = dict(desc='Kuus teemapeo ideed Botikust: disko, pikk laud kasvuhoones, talvine lõkkeõhtu, aiapidu, tänavatoit ja kevadlaat. Pildid Botikust Koplis.')
+SEO['privaatsus'] = dict(desc='Botiku privaatsustingimused: milliseid andmeid kogume, milleks neid kasutame, kellega jagame ja millised on sinu õigused.')
+SEO['en'] = dict(desc='Botik: garden bar and event venue in the old Põhjala factory, Kopli, Tallinn. Parties, weddings, company events, seminars, concerts; 15 to 450+ guests.')
 FAQS = {
  'seminariruum': [
   ('Kui palju inimesi mahub seminarile?', 'Suures saalis (200 m²) mahub seminariks kuni 200 istekohta. Väike saal (45 m²) sobib väiksemale koolitusele või töötoale, täpse kohtade arvu sõltuvalt paigutusest ütleme pakkumises.'),
@@ -217,7 +223,7 @@ def page(slug, title, body, form=False):
         img, lead = HERO[slug]
         top = f'<section class="hero"><img src="img/{img}" alt=""><div class="card"><h1>{h1}</h1><p>{lead}</p><a class="btn" href="index.html#paring">Küsi pakkumist</a></div></section>'
     doc = head.replace(re.search(r'<title>.*?</title>', head).group(0), f'<title>{seo.get("title") or (title if title.startswith("Botik") else title + " · Botik")}</title>')
-    desc = seo.get('desc') or (re.sub(r'<[^>]+>', '', HERO[slug][1]) if slug in HERO else 'Botik: aiabaar ja sündmuskoht Põhjala tehases, Koplis, Marati 5a, Tallinnas.')
+    desc = seo.get('desc') or (f'{title}: teemapeo idee Botikus Koplis. Sobiv ruum, mida kaasa võtta ja kuidas pidu Põhjala tehases korraldada.' if slug.startswith('teema-') else None) or (re.sub(r'<[^>]+>', '', HERO[slug][1]) if slug in HERO else 'Botik: aiabaar ja sündmuskoht Põhjala tehases, Koplis, Marati 5a, Tallinnas.')
     url = 'https://botikaed.ee/' + file.removesuffix('.html')
     doc = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', doc)
     doc = doc.replace('<link rel="canonical" href="https://botikaed.ee/">', f'<link rel="canonical" href="{url}">')
@@ -289,10 +295,24 @@ def cap(x):
     for a, b in CAP:
         x = x.replace(a, b)
     return x
+TECH = [('DJ-mängijaid ei ole, need toob DJ kaasa.', 'DJ-laud on olemas, DJ-mängijad toob DJ kaasa. Olemas on ka klassikaline peegeldiskokera.')]
+def cap(x, _c=cap):
+    x = _c(x)
+    for a, b in TECH:
+        x = x.replace(a, b)
+    return x
 qa = [(t, cap(v)) for t, v in ev[faq_at + 1:]]
 assert not any('900' in v for _, v in qa)
 items = [f'<details class="q"><summary>{e(v)}</summary><p>{e(qa[i + 1][1])}</p></details>' for i, (t, v) in enumerate(qa) if t == 'h3']
-GROUPS = [('Sündmused ja mahutavus', range(0, 6)), ('Ruumid', [6, 7, 8, 9, 14]), ('Toit, joogid ja tehnika', [10, 11, 12, 13, 17, 18, 19, 20, 21]), ('Hind, broneerimine ja asukoht', [15, 16, 22, 23, 24, 25])]
+# Tanel's FAQ additions, 18 Dec (week 51 customer questions); age limit, date-hold time and tables/stage left out until confirmed
+NEWQ = [('Kas võime oma joogid või alkoholi kaasa võtta?', 'Erasündmustel tulevad kõik joogid Botiku baarist, oma jooke kaasa ei tohi tuua. Kui sul on lemmikvein või -šampus, tellime selle hea meelega sinu peoks, anna lihtsalt aegsasti teada.'),
+        ('Mida erasündmuse hind sisaldab?', 'Iga pakkumine tehakse ürituse järgi, seega tasub saata päring. Sageli lepime renditasu asemel kokku baari minimaalse joogikäibe: kui see õhtu jooksul täis ei tule, kaetakse vahe rendina. Hinna sisse kuulub kogu Botiku ja aia privaatne kasutus, baariteenindus, kohapealne tehnika, ettevalmistusaeg ja koristus.'),
+        ('Kas saame külalistele avada peo arve ja kokku leppida joogimenüü?', 'Jah! Saame avada peo arve, millelt külalised kokkulepitud piires tellivad, ja soovi korral valite välja lühendatud joogimenüü, mille prindime letile ilma hindadeta. Mida menüüs pole, saavad külalised ise juurde osta. Soovi korral pakume ka tervitusjooki ja kohvi.'),
+        ('Mis toitu saab tellida, kas ka vegantoitu?', 'Botik ise toitu ei valmista, aga küsime pakkumise naabritelt Kopli Köögilt, kes teeb ka vegantoitu: puhvetina või lauateenindusega. Suvel tegutseb aias tänavatoidustiilis aiaköök ja saab teha aiagrilli. Toidu võid tellida ka mujalt või ise kaasa tuua.'),
+        ('Kas saab tulla varem sisse sättima ja tuua oma teenusepakkujaid, näiteks fotoboksi?', 'Jah, asju saab tuua ja kaunistada enne pidu, anna palun enne tulekut telefoni teel märku. Ka sinu enda teenusepakkujad, näiteks fotoboks või DJ, saavad samal ajal üles seada.'),
+        ('Kas saab rentida ka Põhjala tehase angaare või teisi ruume?', 'Botik haldab ainult enda ruume ja aeda. Põhjala tehase angaaride ja teiste ruumide kohta palun pöördu otse Põhjala tehase meeskonna poole.')]
+items += [f'<details class="q"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in NEWQ]
+GROUPS = [('Sündmused ja mahutavus', range(0, 6)), ('Ruumid', [6, 7, 8, 9, 14, 30, 31]), ('Toit, joogid ja tehnika', [10, 11, 12, 13, 17, 18, 19, 20, 21, 26, 28, 29]), ('Hind, broneerimine ja asukoht', [15, 16, 22, 23, 24, 25, 27])]
 assert sorted(i for _, g in GROUPS for i in g) == list(range(len(items))), len(items)
 faq = ''.join(f'<h2>{n}</h2>' + ''.join(items[i] for i in g) for n, g in GROUPS)
 page('sinu-sundmus', 'Sinu sündmus', split('g15.jpg', 'Seltskond laua ümber', 'Sinu inimesed, sinu õhtu', paras(['Sünnipäevad, juubelid, pulmad ja muud erapeod. Üldjuhul on kogu Botik privaatselt sinu päralt.'])) + block('packs', ['naisteohtu', 'pidu', 'juubel', 'poisid', 'yllatus', 'pere', 'pulm', 'pikklaud', 'teema', 'djpidu', 'yhispidu', 'lopupidu', 'piletiohtu']) + '<div class="text">'
